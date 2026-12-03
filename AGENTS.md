@@ -1,3 +1,15 @@
+# Nuit de l'Info 2026 — Le Musée des Réussites 2006 → 2046
+
+Plusieurs agents (Claude Code, Antigravity…) et humains travaillent en parallèle sur ce dépôt, cette nuit.
+
+- **Visuel et interaction (fait loi)** : `design.md`. **Récit, mascotte, défis et contrats techniques** : `SPEC.md`.
+  Lis les sections citées par ta tâche avant de coder.
+- **Coordination** : `tasks/README.md`. Ne travaille que sur une tâche prise avec `php tasks/cli.php next --claim`
+  et suis la « Boucle de l'agent » jusqu'au bout (`done`, puis tâche suivante).
+- Ne modifie que les fichiers listés dans ta tâche ; si tu changes un contrat (route, schéma, événement), mets à
+  jour `SPEC.md § 9` dans le même commit.
+- Interface et contenus en français. Accessibilité (clavier, `prefers-reduced-motion`) et éco-conception partout.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
