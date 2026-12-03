@@ -1,6 +1,6 @@
 ---
 id: CNT-02
-title: Fiches objets ère 2 (2016–2025 « Flat & Néon »)
+title: Fiches objets époque 2 (2016–2025, galerie bois)
 status: todo
 priority: P1
 track: CNT

@@ -1,6 +1,6 @@
 ---
 id: CNT-01
-title: Fiches objets ère 1 (2006–2015 « Web 2.0 »)
+title: Fiches objets époque 1 (2006–2015, salon pop)
 status: todo
 priority: P1
 track: CNT

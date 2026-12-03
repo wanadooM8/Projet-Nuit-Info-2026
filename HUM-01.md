@@ -1,6 +1,6 @@
 ---
 id: HUM-01
-title: Valider SPEC.md v0 (nom, mascotte, ères, 41 objets, finale)
+title: Valider SPEC.md v0 (nom, mascotte, 41 objets, finale 2046)
 status: todo
 priority: P0
 track: HUM

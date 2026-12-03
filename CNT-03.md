@@ -1,6 +1,6 @@
 ---
 id: CNT-03
-title: Fiches objets ère 3 (2026–2035 « Solarpunk »)
+title: Fiches objets époque 3 (2026–2035, néon bleu)
 status: todo
 priority: P0
 track: CNT

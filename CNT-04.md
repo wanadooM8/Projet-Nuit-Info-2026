@@ -1,6 +1,6 @@
 ---
 id: CNT-04
-title: Fiches objets ère 4 (2036–2046 « Chrome & Silicium »)
+title: Fiches objets époque 4 (2036–2046, salle cosmique)
 status: todo
 priority: P1
 track: CNT
