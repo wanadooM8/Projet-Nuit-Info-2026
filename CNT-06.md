@@ -1,0 +1,28 @@
+---
+id: CNT-06
+title: Catalogue de la boutique caméléon (JSON Decathlon + souvenirs du musée)
+status: todo
+priority: P1
+track: CNT
+assignee: agent
+deps: []
+files: [resources/content/shop]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Défi Decathlon : une fiche produit qui se métamorphose selon l'article. Base fournie : https://github.com/Weamix/nuit_info_2026_decathlon_smart_description (chaussettes + vélo gravel).
+
+## À faire
+- Récupérer le JSON Decathlon et le conserver tel quel dans `resources/content/shop/decathlon.json` (+ licence si présente).
+- `resources/content/shop/catalog.json` : les 2 produits Decathlon + 4 à 6 souvenirs du musée (répliques d'objets d'ères différentes), chacun avec un `profile` caméléon (`everyday` | `technical` | `collector` | `futuristic`), son ère, ses sections propres (tailles, géométrie, compatibilités, seconde vie…), un prix en jetons (jamais d'argent réel) et quelques avis.
+- Ajouter une section « Boutique » à DESIGN.md §9 décrivant ce schéma.
+
+## Fini quand
+- [ ] JSON valides, schéma documenté dans DESIGN.md.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-03 21:20 — créée (découpage initial)

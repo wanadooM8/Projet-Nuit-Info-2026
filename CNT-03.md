@@ -1,0 +1,32 @@
+---
+id: CNT-03
+title: Fiches objets ère 3 (2026–2035 « Solarpunk »)
+status: todo
+priority: P0
+track: CNT
+assignee: agent
+deps: []
+files: [resources/content/exhibits/era-3]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET par curl.
+
+## À faire
+- `resources/content/exhibits/era-3/2026.json` … `2035.json` : 10 fiches au schéma DESIGN.md §9.2, objets de DESIGN.md §5 (tu peux remplacer un objet par un meilleur en mettant §5 à jour).
+- Ton : accessible à tous (du collège aux grands-parents), phrases courtes, aucun jargon non expliqué, texte reformulé (jamais copié).
+- `mascot.comment` écrit au niveau de malice de l'année (DESIGN.md §4 et §6) ; `mascot.bluff` = fausse affirmation plausible (casino « Vrai ou Bluff ? »).
+- `ascii` : petite illustration ≤ 40 colonnes × 10 lignes pour la version curl.
+- `image_alt` décrit l'illustration attendue (ART-03 s'en sert).
+- Objets imaginés : plausibles, reliés à une tendance réelle, et qui préparent l'arc narratif vers la prise de contrôle de 2046 (DESIGN.md §1, §6).
+- 2026 est spécial (`kind: present`) : « Le Prompt », la 20ᵉ Nuit de l'Info et l'IA obscure du sujet — c'est là que tout commence.
+
+## Fini quand
+- [ ] `php artisan museum:check-content` (si FND-01 est fini) ne signale rien pour ces années ; sinon chaque fichier est un JSON valide.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-03 21:20 — créée (découpage initial)

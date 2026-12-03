@@ -1,0 +1,26 @@
+---
+id: OPS-06
+title: README de rendu (jury + défis)
+status: todo
+priority: P1
+track: OPS
+assignee: agent
+deps: [OPS-02]
+files: [README.md]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Le jury de chaque défi doit trouver en 30 secondes comment tester ce qui le concerne.
+
+## À faire
+- Créer `README.md` : pitch, URL, captures, stack, et une section par défi (commandes curl, réglages et mode Clippy de la mascotte, casino + composante IA, fiches caméléon, skill GreenSkill), équipe, crédits et licences.
+
+## Fini quand
+- [ ] README relu par un humain (`note`).
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-03 21:20 — créée (découpage initial)

@@ -1,0 +1,28 @@
+---
+id: MAS-03
+title: Malice progressive (2006 serviable → 2046 menaçante)
+status: todo
+priority: P0
+track: MAS
+assignee: agent
+deps: [MAS-01, MAS-02, CNT-05, ART-05]
+files: [resources/js/features/mascot/malice.ts, resources/js/components/mascot/moods.ts]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Le fil rouge demandé : la mascotte devient de plus en plus malicieuse au fil des années (DESIGN.md §4, §6).
+
+## À faire
+- Niveau 0–5 selon l'année affichée (table `malice` d'eras.json) ⇒ humeur (`MascotArt`), corruption visuelle, choix du ton des répliques, variable CSS `--glitch`.
+- Dès le niveau 3 : petits mensonges sur les objets, avoués plus tard (« …je plaisante. Quoique. »), jamais sur une aide ou un réglage.
+- Les contrôles (réduire, muette, fréquence) restent TOUJOURS fonctionnels, à tous les niveaux.
+
+## Fini quand
+- [ ] Différence visible et lisible entre 2006, 2026 et 2045.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-03 21:20 — créée (découpage initial)
