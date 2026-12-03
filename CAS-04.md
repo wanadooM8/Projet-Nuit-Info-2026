@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Composante IA du défi CGI, et niveau 4 du défi Decathlon. Fournisseur, clé et dépendances : décidés en HUM-03 (lire son journal).
+Niveau 4 du défi Decathlon (et, plus tard, le casino s'il est relancé). Fournisseur, clé et dépendances : décidés en HUM-03 (lire son journal).
 
 ## À faire
 - Service `App\Ai\MascotBrain` : prompt système = persona de Kairo + niveau de malice + contexte (objet, année) ; méthodes `bluffAbout(Exhibit)`, `explainFor(string $level, string $text)`, `rankReviews(array $reviews, string $level)`.

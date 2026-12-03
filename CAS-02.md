@@ -1,13 +1,13 @@
 ---
 id: CAS-02
 title: « Vrai ou Bluff ? » : parier contre Kairo-croupier
-status: todo
+status: blocked
 priority: P1
 track: CAS
 assignee: agent
 deps: [CAS-01, FND-01]
 files: [app/Casino/TrueOrBluff, app/Http/Controllers/Casino/CasinoController.php, resources/js/pages/casino/index.tsx, resources/js/components/casino, tests/Feature/Casino/TrueOrBluffTest.php]
-owner:
+owner: equipe
 claimed_at:
 done_at:
 ---
@@ -28,3 +28,4 @@ Défi CGI : mécanique casino + IA, intégrée et utile (« une machine à sous 
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-03 21:46 — BLOQUÉE par equipe — casino mis de côté pour l'instant (unblock pour le relancer)

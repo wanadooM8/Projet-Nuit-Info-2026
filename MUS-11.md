@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Bonus du défi CGI (+1 point par référence casino : 404 thématisée, mode aléatoire…) et plaisir du visiteur.
+Plaisir du visiteur (et bonus du défi CGI si le casino est relancé).
 
 ## À faire
 - Pages d'erreur Inertia (404/500/503) : « Cette salle n'existe pas… encore », mascotte moqueuse, bouton « année au hasard ».

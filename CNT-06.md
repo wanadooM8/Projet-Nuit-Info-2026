@@ -17,11 +17,11 @@ Défi Decathlon : une fiche produit qui se métamorphose selon l'article. Base f
 
 ## À faire
 - Récupérer le JSON Decathlon et le conserver tel quel dans `resources/content/shop/decathlon.json` (+ licence si présente).
-- `resources/content/shop/catalog.json` : les 2 produits Decathlon + 4 à 6 souvenirs du musée (répliques d'objets d'ères différentes), chacun avec un `profile` caméléon (`everyday` | `technical` | `collector` | `futuristic`), son ère, ses sections propres (tailles, géométrie, compatibilités, seconde vie…), un prix en jetons (jamais d'argent réel) et quelques avis.
-- Ajouter une section « Boutique » à DESIGN.md §9 décrivant ce schéma.
+- `resources/content/shop/catalog.json` : les 2 produits Decathlon + 4 à 6 souvenirs du musée (répliques d'objets d'ères différentes), chacun avec un `profile` caméléon (`everyday` | `technical` | `collector` | `futuristic`), son ère, ses sections propres (tailles, géométrie, compatibilités, seconde vie…), un prix fictif affiché (jamais de paiement réel) et quelques avis.
+- Ajouter une section « Boutique » à SPEC.md §9 décrivant ce schéma.
 
 ## Fini quand
-- [ ] JSON valides, schéma documenté dans DESIGN.md.
+- [ ] JSON valides, schéma documenté dans SPEC.md.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

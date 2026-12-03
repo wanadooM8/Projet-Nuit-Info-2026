@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Défi « curl-moi ça » (prioritaire) : `curl -sL --max-time 10 https://site` reçoit le musée en texte, un navigateur le site normal. Mêmes URLs, mêmes données. Mécanisme imposé : DESIGN.md §9.4.
+Défi « curl-moi ça » (prioritaire) : `curl -sL --max-time 10 https://site` reçoit le musée en texte, un navigateur le site normal. Mêmes URLs, mêmes données. Mécanisme imposé : SPEC.md §9.4.
 
 ## À faire
 - `App\Terminal\TerminalClient::detect(Request)` : User-Agent `curl/`, `Wget`, `HTTPie`… ; `?format=txt` force le texte, `?format=html` force le web ; jamais si en-tête `X-Inertia`.
@@ -24,7 +24,7 @@ Défi « curl-moi ça » (prioritaire) : `curl -sL --max-time 10 https://site` r
 
 ## Fini quand
 - [ ] Un écran de démonstration passe `assertTerminalScreen`.
-- [ ] DESIGN.md §9.4 à jour si l'API diffère.
+- [ ] SPEC.md §9.4 à jour si l'API diffère.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

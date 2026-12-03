@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Le climax voulu (« en 2046 l'IA prend le contrôle et c'est l'apocalypse »), cohérent avec le sujet (« l'Humanité a trouvé un moyen »). Scénario : DESIGN.md §6, textes : CNT-05 `finale`.
+Le climax voulu (« en 2046 l'IA prend le contrôle et c'est l'apocalypse »), cohérent avec le sujet (« l'Humanité a trouvé un moyen »). Scénario : SPEC.md §6, textes : CNT-05 `finale`.
 
 ## À faire
 - Remplacer le placeholder `@/components/finale` : déclenché à l'arrivée en 2046 (émet `finale:start`).

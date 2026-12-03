@@ -13,11 +13,11 @@ done_at:
 ---
 
 ## Contexte
-Défi CESI : réagir à au moins 3 situations réelles. Répliques : `resources/content/mascot/lines.json` (CNT-05, format DESIGN.md §9.6 — utiliser quelques répliques de test si le fichier n'existe pas encore).
+Défi CESI : réagir à au moins 3 situations réelles. Répliques : `resources/content/mascot/lines.json` (CNT-05, format SPEC.md §9.6 — utiliser quelques répliques de test si le fichier n'existe pas encore).
 
 ## À faire
 - `engine.ts` (logique pure) + hook `useMascotEngine` (monté par le composant de MAS-01, ou par le layout via le placeholder).
-- S'abonne au bus (DESIGN.md §9.5) : arrivée dans une salle, voyage, objet ouvert, erreurs, succès ; détecte l'inactivité (30 s / 90 s) et émet `user:idle`.
+- S'abonne au bus (SPEC.md §9.5) : arrivée dans une salle, changement d'époque, saut via le menu, objet ouvert, erreurs, succès ; détecte l'inactivité (30 s / 90 s) et émet `user:idle`.
 - Erreurs globales : écouter les événements Inertia `httpException` / `networkError` ⇒ `app:error`.
 - Choisit une réplique selon contexte + niveau de malice (eras.json) ; remplace les variables ; évite de répéter la dernière.
 - Respecte les réglages : cooldown selon fréquence (bavarde ~10 s … discrète ~60 s), muette = rien, mode Clippy = à chaque événement.

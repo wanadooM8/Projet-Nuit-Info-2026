@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Alternative textuelle complète au couloir (lecteurs d'écran, mobile, reduced-motion) — DESIGN.md §2.
+Alternative textuelle complète au couloir (lecteurs d'écran, mobile, reduced-motion) — SPEC.md §2.
 
 ## À faire
 - `MapController` (route `museum.map`) + page `museum/map` : 41 objets groupés par ère (titres h2), année, titre, accroche, type (réel/présent/imaginé), liens vers les salles.

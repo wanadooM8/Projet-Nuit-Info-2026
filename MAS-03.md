@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Le fil rouge demandé : la mascotte devient de plus en plus malicieuse au fil des années (DESIGN.md §4, §6).
+Le fil rouge demandé : la mascotte devient de plus en plus malicieuse au fil des années (SPEC.md §4, §6).
 
 ## À faire
 - Niveau 0–5 selon l'année affichée (table `malice` d'eras.json) ⇒ humeur (`MascotArt`), corruption visuelle, choix du ton des répliques, variable CSS `--glitch`.

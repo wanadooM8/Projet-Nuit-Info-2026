@@ -1,29 +1,29 @@
 ---
 id: MUS-02
-title: Moteur de parallaxe multi-plans + EraBackdrop
+title: Parallaxe des murs : calques d'époque, plafond en perspective, fondus
 status: todo
 priority: P0
 track: MUS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/components/parallax, resources/js/components/eras/index.tsx]
-owner:
+owner: 
 claimed_at:
 done_at:
 ---
 
 ## Contexte
-La « semi-3D » : DESIGN.md §3 (Parallaxe).
+Règle n°1 de design.md : la profondeur vient des vitesses différentes des calques (design.md §2, §3.1, §3.2, §5 « Transition », §8 `#bg`).
 
 ## À faire
-- Composant générique `ParallaxScene` : plans empilés avec facteur de profondeur (0.2 / 0.5 / 1 / 1.3), piloté par une prop `progress` (position dans le couloir).
-- Perf/éco : uniquement `transform: translate3d`, un seul rAF, listeners passifs, pause hors écran (IntersectionObserver), aucun recalcul de layout.
-- `prefers-reduced-motion` ⇒ plans figés.
-- Implémenter `EraBackdrop` (placeholder de FND-02) : charge `./era-{n}/index.tsx` par convention via `import.meta.glob` (les décors MUS-03…06 s'y branchent sans toucher ce fichier) ; repli = dégradé de l'ère.
-- Un décor de démonstration à 4 plans.
+- `EraBackdrop` (placeholder FND-02) : 4 calques `.wl` superposés (un par époque), opacité selon la position `x` ⇒ fondu en traversant la frontière entre deux époques.
+- Chaque calque : mur (facteur 0.5), lambris (0.5), plafond de néons en `perspective(220px) rotateX(-52deg)` (0.9), vignettage fixe — via la variable CSS `--x`.
+- Le contenu propre à chaque époque est chargé par convention depuis `./era-{n}/index.tsx` via `import.meta.glob` (MUS-03…06 s'y branchent sans toucher ce fichier) ; repli = motifs de design.md §5 en CSS pur.
+- Perf/éco : uniquement `transform`/`background-position` pilotés par `--x`, un seul rAF partagé avec le couloir, pause hors écran.
+- `prefers-reduced-motion` ⇒ calques figés (fondu d'époque conservé).
 
 ## Fini quand
-- [ ] La démo défile en parallaxe fluide, et reste figée en reduced-motion.
+- [ ] Effet de profondeur visible en glissant ; figé en reduced-motion.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

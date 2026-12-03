@@ -13,12 +13,12 @@ done_at:
 ---
 
 ## Contexte
-La scène d'ouverture du sujet (DESIGN.md §1) : on tape n'importe quoi dans le prompt d'une IA obscure et on est projeté dans le futur.
+La scène d'ouverture du sujet (SPEC.md §1) : on tape n'importe quoi dans le prompt d'une IA obscure et on est projeté dans le futur.
 
 ## À faire
 - Remplacer le placeholder `@/components/intro` : à la première visite de `/`, écran façon prompt (« Tapez n'importe quoi… ») ⇒ glitch ⇒ arrivée dans le couloir en 2026.
 - Sautable (bouton + Échap), une seule fois (localStorage), lien « revoir l'intro » dans /aide.
-- Le texte tapé est mémorisé (`{prompt}` pour la mascotte, DESIGN.md §9.6).
+- Le texte tapé est mémorisé (`{prompt}` pour la mascotte, SPEC.md §9.6).
 - Reduced-motion : transition sobre.
 
 ## Fini quand

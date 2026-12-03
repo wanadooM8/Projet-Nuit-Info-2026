@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Défi Decathlon : la fiche change d'interface, de discours et de fonctionnalités selon l'article (chaussettes ≠ vélo gravel). Chez nous : la boutique du musée, où chaque produit adopte aussi le style de son ère.
+Défi Decathlon : la fiche change d'interface, de discours et de fonctionnalités selon l'article (chaussettes ≠ vélo gravel). Chez nous : la boutique du musée, où chaque produit adopte aussi le style de son époque (design.md §5).
 
 ## À faire
 - `App\Shop\Catalog` (lit `resources/content/shop/catalog.json`) ; `ShopController` (routes `shop.index`, `shop.show`).

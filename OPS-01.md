@@ -1,27 +1,26 @@
 ---
 id: OPS-01
-title: CI GitHub sur master
-status: todo
+title: CI GitHub (faite par l'équipe)
+status: done
 priority: P1
 track: OPS
 assignee: agent
 deps: []
-files: [.github/workflows/tests.yml]
-owner:
+files: [.github/workflows]
+owner: equipe
 claimed_at:
-done_at:
+done_at: 2026-12-03 21:46
 ---
 
 ## Contexte
-Le workflow existant ne se déclenche que sur `main` ; notre branche est `master`.
+`ci-cd.yml` lance lint, PHPStan, tests et build à chaque push, et déploie master.
 
 ## À faire
-- Déclencher sur `master` (push + PR), PHP 8.4, cache composer/npm.
-- Ne pas déclencher sur la branche `tasks`.
+- Rien : les commits du CLI de tâches portent `[skip ci]` pour ne pas lancer la CI sur la branche `tasks`.
 
 ## Fini quand
-- [ ] Un push sur master lance la CI.
-- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+- [ ] CI en place.
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-03 21:46 — terminée : remplacée par ci-cd.yml de l'équipe

@@ -1,27 +1,28 @@
 ---
 id: MUS-06
-title: Décor parallaxe de l'ère 4 (2036–2046 « Chrome & Silicium »)
+title: Décor de l'époque 4 (2036–2046)
 status: todo
 priority: P1
 track: MUS
 assignee: agent
 deps: [MUS-02, FND-03]
 files: [resources/js/components/eras/era-4]
-owner:
+owner: 
 claimed_at:
 done_at:
 ---
 
 ## Contexte
-Ambiance : chrome, hologrammes, scanlines ; le glitch augmente de 2036 à 2046 (2046 : décor « corrompu » par l'IA). Style : DESIGN.md §4.
+Ambiance imposée par design.md §5 : Salle cosmique : violet profond + étoiles, podium violet sombre, lumière or ; glitch croissant jusqu'à 2046. Style « blocs plastique façon Roblox, un peu plus réaliste » (design.md §4).
 
 ## À faire
-- `resources/js/components/eras/era-4/index.tsx` : 4 plans (fond, lointain, salle, premier plan) en SVG inline/CSS, tokens de FND-03.
-- Légère variation d'une salle à l'autre selon la prop `year` (éviter la monotonie sur 10 salles).
-- ≤ 60 Ko au total, aucune image bitmap, aucune animation en boucle sans garde `prefers-reduced-motion`.
+- `resources/js/components/eras/era-4/index.tsx` : mur, lambris et plafond de l'époque, chacun avec son facteur de vitesse (design.md §2).
+- Décor propre à l'époque (lampes, plantes en blocs, portes de salle… design.md §11), chaque élément avec un facteur cohérent avec sa distance.
+- Interdits (design.md §4) : pas de sol visible, pas de cadres au mur derrière le podium, pas de décor extérieur.
+- ≤ 60 Ko, CSS/SVG uniquement, aucune animation en boucle sans garde `prefers-reduced-motion`.
 
 ## Fini quand
-- [ ] Le décor s'affiche dans le couloir (ou la démo de MUS-02) pour toutes les années de l'ère.
+- [ ] Le décor s'affiche pour toutes les années de l'époque, avec un fondu propre aux frontières.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

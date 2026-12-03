@@ -1,30 +1,30 @@
 ---
 id: FND-03
-title: Thèmes des 4 ères (design tokens CSS + Tailwind)
+title: Thèmes des 4 époques (design tokens CSS + Tailwind, d'après design.md)
 status: todo
 priority: P1
 track: FND
 assignee: agent
 deps: []
 files: [resources/css]
-owner:
+owner: 
 claimed_at:
 done_at:
 ---
 
 ## Contexte
-Identité visuelle de chaque ère (DESIGN.md §4). Décors, mascotte, boutique et casino consomment ces variables. Activer le skill tailwindcss-development.
+Palettes et ambiance de chaque époque : design.md §4, §5 et §9 (fait loi). Décors, podiums, mascotte et boutique consomment ces variables. Activer le skill tailwindcss-development.
 
 ## À faire
-- `resources/css/eras.css` importé dans `app.css` : variables sous `[data-era="1"]`…`[data-era="4"]` (fond, surface, texte, accent, bordure, rayons, ombres, polices titres/texte, effets).
-- Exposer dans Tailwind v4 (`@theme` ⇒ `bg-era-surface`, `text-era-accent`…).
-- Effets signature : ère I glossy/reflets ; II flat + néon ; III organique (verts, arrondis, grain léger) ; IV chrome + scanlines, classe `.era-glitch` dont l'intensité suit `--glitch` (0 → 1).
-- Contrastes AA vérifiés pour chaque ère ; polices système ou ≤ 2 woff2 sous-ensemblées.
-- Transition douce quand `data-era` change, désactivée si `prefers-reduced-motion`.
+- `resources/css/eras.css` importé dans `app.css` : variables sous `[data-era="1"]`…`[data-era="4"]` reprenant design.md §5 (mur, motif, lambris, podium, lumière) + couleurs de texte/accent pour l'interface.
+- Polices de design.md §9 (Share Tech Mono, Dela Gothic One, Zen Maru Gothic, Zen Old Mincho), chargées avec `display=swap` et uniquement les graisses utiles (éco).
+- Exposer dans Tailwind v4 (`@theme` ⇒ `bg-era-wall`, `text-era-accent`…).
+- Variable `--glitch` (0 → 1) et classe `.era-glitch` pour la corruption de la mascotte en fin d'époque 4.
+- Contrastes AA vérifiés pour le texte de chaque époque (plaque laiton comprise).
 
 ## Fini quand
-- [ ] Les 4 thèmes existent et sont documentés en tête de fichier.
-- [ ] Couples de couleurs et ratios de contraste notés dans le journal.
+- [ ] Les 4 thèmes existent, documentés en tête de fichier.
+- [ ] Ratios de contraste notés dans le journal.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

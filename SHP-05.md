@@ -1,13 +1,13 @@
 ---
 id: SHP-05
 title: Acheter en jetons + « Mes souvenirs »
-status: todo
+status: blocked
 priority: P2
 track: SHP
 assignee: agent
 deps: [SHP-01, CAS-01]
 files: [app/Http/Controllers/Shop/PurchaseController.php, resources/js/components/shop/purchase, tests/Feature/Shop/PurchaseTest.php]
-owner:
+owner: equipe
 claimed_at:
 done_at:
 ---
@@ -26,3 +26,4 @@ Ferme la boucle visite → jetons → boutique (jamais d'argent réel).
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-03 21:46 — BLOQUÉE par equipe — casino mis de côté pour l'instant (unblock pour le relancer)

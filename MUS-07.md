@@ -1,29 +1,29 @@
 ---
 id: MUS-07
-title: Ascenseur temporel : menu de choix de l'année
+title: Menu des années (menu classique, style anime)
 status: todo
 priority: P1
 track: MUS
 assignee: agent
 deps: [FND-02]
-files: [resources/js/components/time-elevator]
-owner:
+files: [resources/js/components/year-menu]
+owner: 
 claimed_at:
 done_at:
 ---
 
 ## Contexte
-Concept ORIGINAL (DESIGN.md §7) : ni DeLorean ni cabine de Doctor Who (droits d'auteur).
+Décision d'équipe : un menu classique plutôt qu'une machine à remonter le temps (SPEC.md §7). Style : design.md §6.2.
 
 ## À faire
-- Remplacer le placeholder `@/components/time-elevator` : bouton fixe « Ascenseur temporel » ⇒ dialog accessible (focus piégé, Échap, retour du focus).
-- Panneau de boutons groupés par ère, compteur mécanique façon odomètre, voyant de l'ère.
-- Choix ⇒ navigation vers `/annee/{year}`, émet `museum:travel`, animation de portes (réduite si reduced-motion).
-- Bouton « destination au hasard » (clin d'œil casino).
-- Raccourci `T` hors champ de saisie, désactivable (DESIGN.md §9.7).
+- Remplacer le placeholder `@/components/year-menu` : menu à gauche, fond crème, bordures épaisses, ombres dures, boutons légèrement inclinés.
+- Un bouton par époque (couleur différente) qui déplie la grille de ses années ; année courante en rose.
+- Choix ⇒ défilement rapide animé vers l'année (navigation `/annee/{year}` si hors couloir), émet `museum:travel`.
+- Mobile : menu caché derrière ☰.
+- Accessible : vrais `<button>`, `aria-expanded`, navigation au clavier, `M` pour ouvrir (SPEC.md §9.7), Échap pour fermer, focus visible.
 
 ## Fini quand
-- [ ] On voyage vers n'importe quelle année au clavier seul.
+- [ ] On saute vers n'importe quelle année au clavier seul et au doigt.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

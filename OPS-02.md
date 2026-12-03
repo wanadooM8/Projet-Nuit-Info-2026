@@ -1,29 +1,28 @@
 ---
 id: OPS-02
-title: Déployer en ligne + déploiement continu
+title: Vérifier le déploiement alwaysdata (curl, Vary, migrations)
 status: todo
 priority: P0
 track: OPS
 assignee: agent
-deps: [HUM-02]
-files: []
-owner:
+deps: []
+files: [.github/workflows/ci-cd.yml]
+owner: 
 claimed_at:
 done_at:
 ---
 
 ## Contexte
-Défi curl (site en ligne jusqu'au 11/12) et bonus démo du défi CGI. Hébergement et accès : journal de HUM-02. Déployer tôt pour découvrir les surprises de l'hébergeur.
+Défi curl : site en ligne jusqu'au 11/12, qui répond différemment selon le client. Le déploiement existe (ci-cd.yml → alwaysdata) mais n'exécute pas les migrations.
 
 ## À faire
-- Déployer master sur l'hébergement choisi (skill deploying-to-cloud si Laravel Cloud) : HTTPS, migrations, `APP_URL`.
-- Redéploiement automatique depuis master, ou une commande unique documentée dans DESIGN.md §10.
-- Vérifier que curl n'est pas bloqué et qu'aucun cache ne sert du HTML à curl (ou l'inverse).
-- Dès que TRM-02 est fini : `curl -sL --max-time 10 https://…` ⇒ accueil texte.
-- Noter l'URL publique dans DESIGN.md §10.
+- Ajouter `php artisan migrate --force` à l'étape « Finalize release on server » (nécessaire pour les votes, MUS-09).
+- Vérifier qu'alwaysdata ne bloque pas les User-Agent curl et qu'aucun cache ne sert du HTML à curl (ou l'inverse).
+- Dès que TRM-02 est fini : `curl -sL --max-time 10 https://<url>` ⇒ accueil texte.
+- Noter l'URL publique dans SPEC.md §10.
 
 ## Fini quand
-- [ ] Le site répond en ligne au navigateur et à curl.
+- [ ] Le site répond en ligne au navigateur et à curl ; les migrations passent au déploiement.
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

@@ -1,13 +1,13 @@
 ---
 id: CAS-05
 title: Bonus casino : sons, avatars, easter eggs
-status: todo
+status: blocked
 priority: P2
 track: CAS
 assignee: agent
 deps: [CAS-02]
 files: [resources/js/components/casino-extras, public/sounds]
-owner:
+owner: equipe
 claimed_at:
 done_at:
 ---
@@ -25,3 +25,4 @@ Le défi CGI donne +1 point par référence supplémentaire au thème casino.
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-03 21:46 — BLOQUÉE par equipe — casino mis de côté pour l'instant (unblock pour le relancer)

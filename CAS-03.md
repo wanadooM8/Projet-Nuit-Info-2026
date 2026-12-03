@@ -1,13 +1,13 @@
 ---
 id: CAS-03
 title: Boosters de cartes-objets et collection « Mon musée »
-status: todo
+status: blocked
 priority: P1
 track: CAS
 assignee: agent
 deps: [CAS-01, FND-01]
 files: [app/Casino/Boosters.php, app/Http/Controllers/Casino/CollectionController.php, resources/js/pages/casino/collection.tsx, resources/js/components/cards, tests/Feature/Casino/BoostersTest.php]
-owner:
+owner: equipe
 claimed_at:
 done_at:
 ---
@@ -27,3 +27,4 @@ done_at:
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-03 21:46 — BLOQUÉE par equipe — casino mis de côté pour l'instant (unblock pour le relancer)

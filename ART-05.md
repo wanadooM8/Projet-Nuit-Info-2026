@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Défi CESI (prioritaire). Apparence : DESIGN.md §6 (sablier flottant, sable de pixels, écran-visage). Personnage 100 % original : aucune ressemblance avec Clippy, Navi ou un personnage protégé.
+Défi CESI (prioritaire). Apparence : SPEC.md §6 (sablier flottant, sable de pixels, écran-visage). Personnage 100 % original : aucune ressemblance avec Clippy, Navi ou un personnage protégé.
 
 ## À faire
 - Composant React `<MascotArt mood="neutral|happy|teasing|sly|menacing|glitch" corruption={0..1} size={…} />` en SVG inline dans `resources/js/components/mascot-art/`.

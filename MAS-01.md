@@ -13,7 +13,7 @@ done_at:
 ---
 
 ## Contexte
-Défi CESI (prioritaire) — exigences : DESIGN.md §6. Visuel : ART-05 (utiliser un placeholder simple tant qu'ART-05 n'est pas fini).
+Défi CESI (prioritaire) — exigences : SPEC.md §6. Visuel : ART-05 (utiliser un placeholder simple tant qu'ART-05 n'est pas fini).
 
 ## À faire
 - Remplacer le placeholder `@/components/mascot` : personnage fixe en bas à droite, bulle `role="status"` / `aria-live="polite"`, bouton réduire, bouton faire taire, panneau de réglages.
@@ -23,7 +23,7 @@ Défi CESI (prioritaire) — exigences : DESIGN.md §6. Visuel : ART-05 (utilise
 - Clavier complet (ordre de tabulation, Échap ferme la bulle), compréhensible sans le son, `prefers-reduced-motion`.
 
 ## Fini quand
-- [ ] Les 5 critères du défi (DESIGN.md §6) sont démontrables, sauf la logique de contexte (MAS-02).
+- [ ] Les 5 critères du défi (SPEC.md §6) sont démontrables, sauf la logique de contexte (MAS-02).
 - [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
 
 ## Journal

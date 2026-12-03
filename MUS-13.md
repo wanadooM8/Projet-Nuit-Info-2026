@@ -1,0 +1,28 @@
+---
+id: MUS-13
+title: Compteur d'année « DeLorean + réveil » (bonus visuel)
+status: todo
+priority: P2
+track: MUS
+assignee: agent
+deps: [MUS-01]
+files: [resources/js/components/year-counter]
+owner: 
+claimed_at:
+done_at:
+---
+
+## Contexte
+design.md §6.1 décrit un compteur d'année en haut à gauche. L'équipe a remplacé la machine à remonter le temps par un menu (MUS-07) : vérifier avec un humain que ce compteur est toujours voulu avant de commencer (`block` sinon).
+
+## À faire
+- Boîtier à 3 lignes (année affichée, date du jour, dernière année visitée), chiffres à segments avec fantôme « 8888 », saut au changement d'année.
+- Cloches qui sonnent et boîtier qui tremble au changement d'époque (coupé si reduced-motion).
+- Style inspiré, sans logo ni texte repris du film ; `aria-live` discret pour annoncer l'année.
+
+## Fini quand
+- [ ] Compteur synchronisé avec le couloir.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-03 21:46 — créée (ajustement design.md)

@@ -16,7 +16,7 @@ done_at:
 Critère CESI « aide réellement utile » : au moins une intervention apporte un gain concret.
 
 ## À faire
-- 1ʳᵉ visite : explique ← → et l'ascenseur ; après 3 salles : propose l'ascenseur ; inactivité : propose une salle jamais visitée (suivi localStorage) ; erreur (404, jetons insuffisants, réseau) : explique et propose l'action qui corrige.
+- 1ʳᵉ visite : explique le swipe, ← → et le menu des années ; après 3 salles : propose le menu ; inactivité : propose une salle jamais visitée (suivi localStorage) ; erreur (404, réseau) : explique et propose l'action qui corrige.
 - Chaque aide porte une action cliquable dans la bulle (bouton).
 - Lister dans la note du `done` toutes les situations gérées (pour le rendu du défi).
 
