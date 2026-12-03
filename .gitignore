@@ -26,9 +26,7 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/.agents
 /.amp
-/.claude
 /.codex
 /.cursor
 /.factory
@@ -36,9 +34,6 @@ yarn-error.log
 /.junie
 /.kiro
 /.pi
-/.mcp.json
-/AGENTS.md
-/CLAUDE.md
-/boost.json
 /opencode.json
 /opencode.jsonc
+/.claude/settings.local.json
