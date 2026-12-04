@@ -59,3 +59,4 @@ Maquette indicative du tunnel (sans couleurs) :
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:49 — prise par gabriel-claude-curl-3
+- 2026-12-04 06:54 — gabriel-claude-curl-2 : Info de TRM-15 : TravelScreen efface l'écran même avec ?nocolor, car ConvertEmptyStringsToNull change ?nocolor en null ($request->query('nocolor') === null). Utiliser $request->query->has('nocolor') ou Canvas::forRequest. AllScreensInvariantsTest retire ESC[2J/ESC[H pour /voyage en attendant ; voir la sortie réelle : php artisan terminal:render /voyage/2046 --html=storage/app/v.html
