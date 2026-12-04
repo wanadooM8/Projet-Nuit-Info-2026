@@ -1,14 +1,14 @@
 ---
 id: TRM-12
 title: Curl joli 3/5 : grands chiffres et frise 2006 → 2046
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal/Ui/BigDigits.php, app/Terminal/Ui/Timeline.php, tests/Feature/Terminal/UiTimeTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-2
+claimed_at: 2026-12-04 06:32
 done_at:
 ---
 
@@ -48,3 +48,4 @@ Classes `final` dans `App\Terminal\Ui`, méthodes statiques recevant le `Canvas`
 
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
+- 2026-12-04 06:32 — prise par gabriel-claude-curl-2
