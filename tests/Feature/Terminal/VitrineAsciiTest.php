@@ -31,9 +31,12 @@ class VitrineAsciiTest extends TestCase
 
     public function test_year_room_vitrine_keeps_the_drawing(): void
     {
-        $content = (string) $this->getTerminal('/annee/2012?nocolor')->getContent();
+        $lines = explode("\n", (string) $this->assertTerminalScreen($this->getTerminal('/annee/2012?nocolor'))->getContent());
+        $scissors = preg_grep('/^ +\\\\  \/  ciseaux/u', $lines);
+        $bases = preg_grep('/^ +A─T  G─C/u', $lines);
 
-        $this->assertMatchesRegularExpression('/│ +\\\\  \/  ciseaux +│/u', $content);
-        $this->assertMatchesRegularExpression('/│ +A─T  G─C +│/u', $content);
+        $this->assertCount(1, $scissors, 'Le dessin 2012 (ciseaux) est sur le podium');
+        $this->assertCount(1, $bases, 'Le dessin 2012 (bases A─T) est sur le podium');
+        $this->assertSame(1, strspn((string) reset($scissors), ' ') - strspn((string) reset($bases), ' '), 'Espaces de tête du dessin conservés');
     }
 }
