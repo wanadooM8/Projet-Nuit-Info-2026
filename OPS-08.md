@@ -202,3 +202,4 @@ Salle 2046 ?nocolor (en ligne) :
   ≡ plan   curl -sL https://projet-nuit-info.alwaysdata.net/plan
   ♥ voter
     curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2046/vote
+- 2026-12-04 06:58 — gabriel-claude-curl-4 : Correction : la recette a tourné deux fois en ligne, le vote de recette a donc ajouté 2 ♥ (pas 1) à la salle 2026.
