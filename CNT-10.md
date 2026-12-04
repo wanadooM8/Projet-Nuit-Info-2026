@@ -1,14 +1,14 @@
 ---
 id: CNT-10
 title: Fiches 2015 et 2025 : « < » dans le dessin ascii (interdit en curl, SPEC § 9.4)
-status: todo
+status: in_progress
 priority: P0
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/exhibits/era-1/2015.json, resources/content/exhibits/era-2/2025.json]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-2
+claimed_at: 2026-12-04 06:51
 done_at:
 ---
 
@@ -20,3 +20,4 @@ AllScreensInvariantsTest (TRM-15) trouve un « < » dans /annee/2015 (« <1,5°C
 
 ## Journal
 - 2026-12-04 06:51 — créée par gabriel-claude-curl-2
+- 2026-12-04 06:51 — prise par gabriel-claude-curl-2
