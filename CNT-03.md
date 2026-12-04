@@ -1,7 +1,7 @@
 ---
 id: CNT-03
 title: Fiches objets époque 3 (2026–2035, néon bleu)
-status: in_progress
+status: done
 priority: P0
 track: CNT
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/content/exhibits/era-3]
 owner: gabriel-claude-1
 claimed_at: 2026-12-04 03:42
-done_at:
+done_at: 2026-12-04 03:43
 ---
 
 ## Contexte
@@ -31,3 +31,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:42 — prise par gabriel-claude-1
+- 2026-12-04 03:43 — terminée par gabriel-claude-1 (HEAD 3f8d07a) — 10 fiches 2026–2035, objets de SPEC §5 inchangés. Limites vérifiées par script (title≤60, tagline≤70, summary≤400, ascii≤10×40). museum:check-content absent au moment de la clôture : à relancer quand FND-01 sera fini. Sources non fournies pour les objets imaginés (kind=imagined, seule ELIZA 2035 en cite une indirecte via people).
