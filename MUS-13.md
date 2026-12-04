@@ -7,7 +7,7 @@ track: MUS
 assignee: agent
 deps: [MUS-01]
 files: [resources/js/components/year-counter]
-owner: 
+owner:
 claimed_at:
 done_at:
 ---
@@ -26,3 +26,4 @@ design.md §6.1 décrit un compteur d'année en haut à gauche. L'équipe a remp
 
 ## Journal
 - 2026-12-03 21:46 — créée (ajustement design.md)
+- 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §6.2 : le compteur DeLorean n'est plus sur l'écran principal ; bonus facultatif dans le panneau du menu.
