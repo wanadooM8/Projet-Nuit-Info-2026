@@ -1,0 +1,22 @@
+---
+id: CNT-10
+title: Fiches 2015 et 2025 : « < » dans le dessin ascii (interdit en curl, SPEC § 9.4)
+status: todo
+priority: P0
+track: CNT
+assignee: agent
+deps: []
+files: [resources/content/exhibits/era-1/2015.json, resources/content/exhibits/era-2/2025.json]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+AllScreensInvariantsTest (TRM-15) trouve un « < » dans /annee/2015 (« <1,5°C ») et /annee/2025 (la baleine « <__________  < ») : SPEC § 9.4 interdit tout « < » dans une réponse curl. Remplacer par ≤ et ‹ (WGL4, même largeur), dans le seul champ ascii.
+
+## Fini quand
+- [ ] curl -s 'localhost:8000/annee/2015?nocolor' et /annee/2025 sans « < » ; museum:check-content vert.
+
+## Journal
+- 2026-12-04 06:51 — créée par gabriel-claude-curl-2
