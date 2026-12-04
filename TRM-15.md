@@ -1,14 +1,14 @@
 ---
 id: TRM-15
 title: Curl joli : commande terminal:render (+ copie du jury en HTML) et invariants sur tous les écrans
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: []
 files: [app/Console/Commands/TerminalRenderCommand.php, tests/Feature/Terminal/TerminalRenderCommandTest.php, tests/Feature/Terminal/AllScreensInvariantsTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-2
+claimed_at: 2026-12-04 06:41
 done_at:
 ---
 
@@ -39,3 +39,4 @@ Refonte « curl joli » (vague 1). Cinq agents vont redessiner les écrans en pa
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:41 — prise par gabriel-claude-curl-2
