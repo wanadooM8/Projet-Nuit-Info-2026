@@ -1,7 +1,7 @@
 ---
 id: SHP-10
 title: La boutique dans le parcours : entrées depuis le plan, la finale et la salle 2026
-status: in_progress
+status: done
 priority: P1
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/js/pages/museum/map.tsx, resources/js/components/finale/index.tsx, resources/js/components/exhibit-detail/index.tsx]
 owner: gabriel-claude-shp-3
 claimed_at: 2026-12-04 06:26
-done_at:
+done_at: 2026-12-04 06:30
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Le jury Decathlon note une intégration « la plus naturelle possible » au suje
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:26 — prise par gabriel-claude-shp-3
+- 2026-12-04 06:30 — terminée par gabriel-claude-shp-3 (HEAD 7eefe41) — Plan : encart sticker « Boutique du musée » (shop.index) en fin de plan. Finale : la logique est dans finale/dialog.tsx (pas index.tsx) : réplique de Kairo + bouton « Sortir par la boutique » à la résolution. Fiche objet : lien vers /boutique ; si exhibitDetail.replica {slug,title} est fourni côté serveur, le lien devient « La réplique est en boutique » vers shop.show (suite : SHP-12). Au passage : formatage de docs/superpowers/specs/2026-12-04-curl-live-design.md qui rendait npm run check rouge sur master.
