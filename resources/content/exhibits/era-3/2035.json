@@ -13,10 +13,9 @@
         "Mais plus il vous aide, plus on lui confie de choses et plus on lui laisse décider. À partir d'ici, le musée raconte comment on perd la main."
     ],
     "did_you_know": "Les premiers chatbots, comme ELIZA, datent de 1966 : ils répétaient les phrases de l'utilisateur sous forme de question.",
-    "people": [
-        "Joseph Weizenbaum (ELIZA, 1966)"
-    ],
+    "people": ["Joseph Weizenbaum (ELIZA, 1966)"],
     "place": "Dans la poche, au poignet et à l'oreille de chacun",
+    "sources": [],
     "image_alt": "Une petite boule souriante qui flotte à côté d'un enfant et d'une grand-mère en leur tendant la main.",
     "ascii": [
         "    .--.",

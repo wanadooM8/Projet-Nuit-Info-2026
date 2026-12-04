@@ -3,14 +3,17 @@
 namespace App\Http\Controllers\Museum;
 
 use App\Http\Controllers\Controller;
+use App\Museum\ExhibitRepository;
 use Inertia\Response;
 
 /**
- * Le couloir du musée (stub FND-02, rempli par MUS-01).
+ * Le couloir du musée : 41 salles, une par année (MUS-01).
  */
 class CorridorController extends Controller
 {
     public const ARRIVAL_YEAR = 2026;
+
+    public function __construct(private readonly ExhibitRepository $exhibits) {}
 
     public function home(): Response
     {
@@ -19,8 +22,30 @@ class CorridorController extends Controller
 
     public function show(int $year): Response
     {
+        abort_unless(
+            $year >= ExhibitRepository::MIN_YEAR && $year <= ExhibitRepository::MAX_YEAR,
+            404,
+        );
+
         return inertia('museum/corridor', [
             'currentYear' => $year,
+            'exhibits' => array_values(array_map(
+                fn ($exhibit): array => [
+                    'year' => $exhibit->year,
+                    'slug' => $exhibit->slug,
+                    'title' => $exhibit->title,
+                    'tagline' => $exhibit->tagline,
+                    'kind' => $exhibit->kind,
+                    'era' => $this->exhibits->eraFor($exhibit->year)->id,
+                    'emoji' => $exhibit->emoji,
+                    'image_alt' => $exhibit->imageAlt,
+                ],
+                $this->exhibits->all(),
+            )),
+            'eras' => array_map(
+                fn ($era): array => $era->toArray(),
+                array_values($this->exhibits->eras()),
+            ),
         ]);
     }
 }

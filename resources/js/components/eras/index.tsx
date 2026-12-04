@@ -3,9 +3,25 @@ import type { ComponentType } from 'react';
 import '@/components/parallax/backdrop.css';
 
 export type EraBackdropProps = {
-    /** Position de défilement du couloir, en pixels (variable `--x` de design.md § 2). */
-    x: number;
+    /** Position initiale ; ensuite le couloir pilote le décor via `setBackdropX`. */
+    x?: number;
 };
+
+type XListener = (x: number) => void;
+
+let currentX = 0;
+const xListeners = new Set<XListener>();
+
+/**
+ * Le couloir (MUS-01) publie ici sa position à chaque image : le décor écrit
+ * `--x` directement dans le DOM, sans re-render React.
+ */
+export function setBackdropX(x: number): void {
+    currentX = x;
+    xListeners.forEach((listener) => {
+        listener(x);
+    });
+}
 
 const ERA_COUNT = 4;
 /** Index de la première salle de chaque époque suivante (2016, 2026, 2036). */
@@ -59,14 +75,23 @@ export function EraBackdrop({ x }: EraBackdropProps) {
             return;
         }
 
-        const roomIndex = x / Math.max(1, window.innerWidth);
-        const opacities = eraOpacities(roomIndex);
+        const apply = (value: number) => {
+            const roomIndex = value / Math.max(1, window.innerWidth);
+            const opacities = eraOpacities(roomIndex);
 
-        node.style.setProperty('--x', String(x));
-        node.querySelectorAll<HTMLElement>('.wl').forEach((layer, k) => {
-            layer.style.opacity = String(opacities[k]);
-            layer.dataset.hidden = String(opacities[k] === 0);
-        });
+            node.style.setProperty('--x', String(value));
+            node.querySelectorAll<HTMLElement>('.wl').forEach((layer, k) => {
+                layer.style.opacity = String(opacities[k]);
+                layer.dataset.hidden = String(opacities[k] === 0);
+            });
+        };
+
+        apply(x ?? currentX);
+        xListeners.add(apply);
+
+        return () => {
+            xListeners.delete(apply);
+        };
     }, [x]);
 
     return (

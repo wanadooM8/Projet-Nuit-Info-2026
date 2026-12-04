@@ -1,0 +1,300 @@
+/* Couloir du musée — design.md §3, §6.3, §6.4, §7, §8. */
+.corridor {
+    --u: min(1vh, 2.2vw);
+    --ink: #2b2233;
+    --cream: #fbf6ea;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    color: var(--ink);
+}
+.corridor[data-dragging='true'] {
+    cursor: grabbing;
+}
+.corridor .view {
+    position: absolute;
+    inset: 0;
+    perspective: calc(var(--u) * 100);
+    perspective-origin: 50% 38%;
+    outline: none;
+}
+.corridor .view:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -6px;
+}
+.corridor .track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: calc(100vw * var(--rooms));
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+.corridor .sl {
+    position: relative;
+    flex: 0 0 100vw;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+.corridor .sl[data-far='true'] {
+    visibility: hidden;
+}
+
+/* Podium (forme propre à chaque époque) */
+.corridor .pod {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--u) * 17);
+    width: calc(var(--u) * 30);
+    transform-style: preserve-3d;
+    transform: translateX(-50%)
+        rotateY(calc((var(--o) - var(--i)) * -16deg * var(--k, 1)))
+        rotate(calc(var(--v, 0) * 0.4deg * var(--k, 1)));
+}
+.corridor .pod-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--u) * -2.5);
+    width: 90%;
+    height: calc(var(--u) * 5);
+    translate: -50% 0;
+    border-radius: 50%;
+    background: rgb(43 34 51 / 0.35);
+    filter: blur(2px);
+}
+.corridor .pod-body {
+    position: relative;
+    margin: 0 auto;
+    width: 70%;
+    height: calc(var(--u) * 14);
+    border: 0.3em solid var(--ink);
+    background: var(--pod-a);
+}
+.corridor .pod-top {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    top: calc(var(--u) * -3);
+    height: calc(var(--u) * 6);
+    border: 0.3em solid var(--ink);
+    border-radius: 50%;
+    background: var(--pod-b);
+}
+.corridor [data-era='1'].pod {
+    --pod-a: #b9824f;
+    --pod-b: #d9a56b;
+}
+.corridor [data-era='1'] .pod-body {
+    border-radius: 18% 18% 22% 22% / 8% 8% 14% 14%;
+}
+.corridor [data-era='2'].pod {
+    --pod-a: #1c1a4a;
+    --pod-b: #2a2470;
+}
+.corridor [data-era='2'] .pod-body {
+    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+    border-color: transparent;
+    box-shadow: inset 0 -0.5em 0 #ff4fa0;
+}
+.corridor [data-era='2'] .pod-top {
+    border-color: #3fe0e0;
+    border-radius: 30%;
+}
+.corridor [data-era='3'].pod {
+    --pod-a: #b4532f;
+    --pod-b: #6b4a2a;
+}
+.corridor [data-era='3'] .pod-body {
+    border-radius: 6% 6% 28% 28%;
+}
+.corridor [data-era='4'].pod {
+    --pod-a: #fbf6ea;
+    --pod-b: #efe9dc;
+}
+.corridor [data-era='4'] .pod-body {
+    height: calc(var(--u) * 10);
+    border-radius: 6% 6% 60% 60%;
+    box-shadow: 0 0 0 0.25em #e9c46a;
+}
+
+/* Objet qui flotte au-dessus du podium */
+.corridor .ow {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + var(--u) * 3);
+    translate: -50% 0;
+    font-size: calc(var(--u) * 16);
+    line-height: 1;
+    transform-style: preserve-3d;
+}
+.corridor .ow-inner {
+    display: inline-block;
+    animation: corridor-spin 6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.7s);
+}
+.corridor .ow-inner img {
+    width: calc(var(--u) * 16);
+    height: calc(var(--u) * 16);
+    display: block;
+}
+.corridor .pod[data-jump='true'] .ow {
+    animation: corridor-jump 0.55s ease-out;
+}
+.corridor .spark {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    font-size: calc(var(--u) * 4);
+    pointer-events: none;
+    animation: corridor-spark 0.7s ease-out forwards;
+    color: #e9c46a;
+    text-shadow: 0 0 0 var(--ink);
+}
+@keyframes corridor-spin {
+    from {
+        transform: rotateY(-32deg);
+    }
+    to {
+        transform: rotateY(32deg);
+    }
+}
+@keyframes corridor-jump {
+    40% {
+        transform: translateY(calc(var(--u) * -9));
+    }
+}
+@keyframes corridor-spark {
+    to {
+        transform: translate(var(--dx), var(--dy));
+        opacity: 0;
+    }
+}
+
+/* Plaque (design.md §6.3) */
+.corridor .plaque {
+    position: relative;
+    z-index: 1;
+    margin: calc(var(--u) * -1) auto 0;
+    width: 120%;
+    translate: -8% 0;
+    padding: calc(var(--u) * 1.4) calc(var(--u) * 2);
+    border: 0.25em solid var(--ink);
+    border-radius: calc(var(--u) * 2);
+    background: var(--plaque);
+    text-align: center;
+    cursor: default;
+}
+.corridor [data-era='1'] .plaque,
+.corridor [data-era='4'] .plaque {
+    --plaque: #e9c46a;
+}
+.corridor [data-era='2'] .plaque {
+    --plaque: #3fe0e0;
+}
+.corridor [data-era='3'] .plaque {
+    --plaque: #fbf6ea;
+}
+.corridor .plaque-year {
+    display: block;
+    font-weight: 600;
+    font-size: calc(var(--u) * 2.4);
+}
+.corridor .plaque-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: calc(var(--u) * 2.2);
+    line-height: 1.15;
+}
+.corridor .plaque-tagline {
+    margin: 0.2em 0 0;
+    font-size: calc(var(--u) * 1.7);
+    line-height: 1.2;
+}
+.corridor .plaque-tag {
+    display: inline-block;
+    margin-top: 0.3em;
+    padding: 0 0.6em;
+    border: 0.12em solid var(--ink);
+    border-radius: 99px;
+    font-size: calc(var(--u) * 1.4);
+    font-weight: 600;
+}
+.corridor .plaque-more {
+    margin-top: 0.5em;
+    padding: 0.2em 1em;
+    border: 0.15em solid var(--ink);
+    border-radius: 99px;
+    background: var(--cream);
+    font-weight: 600;
+    font-size: calc(var(--u) * 1.6);
+    cursor: pointer;
+}
+
+/* Boutons ← → et indice (design.md §6.4) */
+.corridor .nav {
+    position: absolute;
+    left: calc(var(--u) * 2);
+    bottom: calc(var(--u) * 2);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--u) * 1);
+}
+.corridor .nav-btns {
+    display: flex;
+    gap: calc(var(--u) * 1.2);
+}
+.corridor .nav-btn {
+    width: calc(var(--u) * 6);
+    height: calc(var(--u) * 6);
+    min-width: 44px;
+    min-height: 44px;
+    border: 0.2em solid var(--ink);
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: 0.15em 0.15em 0 var(--ink);
+    font-size: calc(var(--u) * 3);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+}
+.corridor .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.corridor .nav-btn:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+.corridor .hint {
+    padding: 0.3em 0.9em;
+    border: 0.15em solid var(--ink);
+    border-radius: 99px;
+    background: var(--cream);
+    font-size: calc(var(--u) * 1.6);
+    transition: opacity 0.4s;
+}
+.corridor .hint[data-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .corridor {
+        --k: 0;
+    }
+    .corridor .ow-inner,
+    .corridor .pod[data-jump='true'] .ow,
+    .corridor .spark {
+        animation: none;
+    }
+    .corridor .hint {
+        transition: none;
+    }
+}

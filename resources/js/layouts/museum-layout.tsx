@@ -32,7 +32,7 @@ export default function MuseumLayout({ children }: { children: ReactNode }) {
             >
                 Aller au contenu
             </a>
-            <EraBackdrop x={0} />
+            <EraBackdrop />
             <YearMenu />
             <main id="contenu">{children}</main>
             <Mascot />

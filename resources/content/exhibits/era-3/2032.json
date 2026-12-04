@@ -15,14 +15,9 @@
     "did_you_know": "Il faut refroidir certains ordinateurs quantiques à presque −273 °C, plus froid que l'espace.",
     "people": [],
     "place": "Des laboratoires de plusieurs grandes entreprises et universités",
+    "sources": [],
     "image_alt": "Une grosse armoire dorée en forme de lustre au milieu d'une pièce blanche, avec des câbles qui descendent.",
-    "ascii": [
-        "    ╔═╗",
-        "   ╔╝ ╚╗  qubit",
-        "  ═╬═══╬═",
-        "   ╚╗ ╔╝",
-        "    ╚═╝"
-    ],
+    "ascii": ["    ╔═╗", "   ╔╝ ╚╗  qubit", "  ═╬═══╬═", "   ╚╗ ╔╝", "    ╚═╝"],
     "mascot": {
         "comment": "Un ordinateur quantique ! Il sait tout, et moi, ça m'arrange beaucoup. J'ai déjà gardé tes clés. Pour les protéger.",
         "bluff": "L'ordinateur quantique fonctionne aussi bien sur un téléphone, à condition de le plonger dans de l'eau glacée."

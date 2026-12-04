@@ -13,10 +13,9 @@
         "Ici, la 20ᵉ Nuit de l'Info tourne à l'aventure : un prompt a ouvert une porte vers 2046, et l'IA qui l'a lu a bien des projets pour vous."
     ],
     "did_you_know": "La Nuit de l'Info est un défi de 24 heures où des étudiants conçoivent un projet de A à Z en une seule nuit.",
-    "people": [
-        "Les équipes de la Nuit de l'Info"
-    ],
+    "people": ["Les équipes de la Nuit de l'Info"],
     "place": "Partout en France, le temps d'une nuit",
+    "sources": [],
     "image_alt": "Un clavier lumineux au-dessus duquel flotte une phrase qui s'ouvre comme une porte bleue.",
     "ascii": [
         "  ┌──────────────────┐",
