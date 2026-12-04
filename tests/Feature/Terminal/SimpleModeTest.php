@@ -67,6 +67,11 @@ class SimpleModeTest extends TestCase
         }
 
         $this->assertStringContainsString('ÉPOQUE 4 sur 4', $map);
+        $this->assertDoesNotMatchRegularExpression(
+            '/^[\d ]+$/m',
+            Canvas::stripAnsi((string) $this->getTerminal('/plan?simple&nocolor')->getContent()),
+            'Le podium du plan ne laisse pas de rangs orphelins (« 1 », « 2 3 »).',
+        );
 
         $vote = $this->normalized((string) $this->simpleScreen($this->postTerminal('/annee/2012/vote?simple&nocolor'))->assertOk()->getContent());
         $this->assertStringContainsString('Vote enregistré', $vote);
@@ -82,6 +87,10 @@ class SimpleModeTest extends TestCase
         $content = (string) $this->simpleScreen($this->getTerminal('/annee/2012?simple'))->assertOk()->getContent();
 
         $this->assertStringContainsString("\e[", $content);
+
+        $home = explode("\n", Canvas::stripAnsi((string) $this->simpleScreen($this->getTerminal('/?simple'))->getContent()));
+        $this->assertSame('Le Musée des Réussites · 2006 → 2046 · tu es en 2026', $home[0]);
+        $this->assertSame(str_repeat('=', mb_strwidth($home[0])), $home[1]);
     }
 
     public function test_help_documents_the_simple_mode(): void

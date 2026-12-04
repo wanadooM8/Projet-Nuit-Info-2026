@@ -94,6 +94,10 @@ final class HomeScreen implements Screen
         $here = "  tu es en {$year}";
         $currentEra = $this->exhibits->eraFor($year)->id;
 
+        if ($canvas->simple) {
+            return Band::plain($canvas, $left, trim($here));
+        }
+
         if (! $canvas->colors) {
             $pastilles = [];
 

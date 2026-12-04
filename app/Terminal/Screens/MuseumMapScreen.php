@@ -102,6 +102,10 @@ final class MuseumMapScreen implements Screen
      */
     private function podium(Canvas $canvas, array $years): array
     {
+        if ($canvas->simple) {
+            return [];
+        }
+
         [$first, $second, $third] = [
             $this->stepLabel($canvas, $years[0] ?? null),
             $this->stepLabel($canvas, $years[1] ?? null),
