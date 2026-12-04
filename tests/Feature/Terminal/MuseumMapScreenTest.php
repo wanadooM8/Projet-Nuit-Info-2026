@@ -73,7 +73,7 @@ class MuseumMapScreenTest extends TestCase
 
         $this->assertStringContainsString('Aucun vote pour l\'instant', $content);
         $this->assertMatchesRegularExpression('/│  ····  │/u', $content, 'Le podium reste vide.');
-        $this->assertMatchesRegularExpression('/Voter ♥ +curl -sL -X POST \S+\/annee\/2026\/vote$/mu', $content);
+        $this->assertMatchesRegularExpression('/Voter ♥ +curl -sL -d "" \S+\/annee\/2026\/vote$/mu', $content);
     }
 
     public function test_it_fits_with_colors_in_both_palettes_with_and_without_votes(): void
