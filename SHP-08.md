@@ -1,7 +1,7 @@
 ---
 id: SHP-08
 title: Souvenirs du musée : fiches collector et futuristic au style de leur époque
-status: in_progress
+status: done
 priority: P2
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: [SHP-01]
 files: [resources/js/components/shop/collector]
 owner: gabriel-claude-shp-3
 claimed_at: 2026-12-04 06:39
-done_at:
+done_at: 2026-12-04 06:41
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Intégration au sujet national : la boutique vend aussi des répliques des objet
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:39 — prise par gabriel-claude-shp-3
+- 2026-12-04 06:41 — terminée par gabriel-claude-shp-3 (HEAD 546d6a5) — collector/{provenance,certificate,future-specs}.section.tsx, chargés par le registre. Thème data-era du produit (bg-era, era-strong, era-plaque). Lecture épurée (calm) masque la remarque de Kairo des spécifications du futur. La section reviews n'existe pas encore (ni ici ni ailleurs) : les souvenirs n'affichent pas leurs avis d'exemple tant qu'elle manque.
