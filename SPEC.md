@@ -345,6 +345,81 @@ bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de s
     - `rankReviews(list<array> $reviews, string $level): list<array>` — avis triés (tri stable) ; champs lus :
       `rating` (0–5, défaut 3) et `text` (ou `body`, `comment`) ; les autres champs sont rendus tels quels.
 
+### 9.9 Boutique caméléon (`resources/content/shop/`, CNT-06, piste SHP)
+
+- `decathlon/{velo,chaussettes}.json` : flux bruts du défi Decathlon (dépôt `Weamix/nuit_info_2026_decathlon_smart_description`),
+  conservés tels quels, **lus côté serveur seulement** (370 Ko : jamais importés par le front).
+- `catalog.json` : extrait utile, seule source de la boutique (`App\Shop\Catalog`).
+
+```json
+{
+    "notice": "Prix affichés à titre indicatif…",
+    "sources": {
+        "decathlon": "https://github.com/…",
+        "snapshot": "2026-11-16"
+    },
+    "products": [
+        {
+            "slug": "velo-gravel-grvl-af-apex",
+            "source": "decathlon",
+            "profile": "technical",
+            "era": 3,
+            "title": "Vélo gravel GRVL AF, SRAM Apex 1x12",
+            "brand": "VAN RYSEL",
+            "tagline": "Cadre alu, fourche carbone, pneus de 45 mm, 10,88 kg en M.",
+            "price": {
+                "amount": 1149.99,
+                "previous": 1349.99,
+                "currency": "EUR"
+            },
+            "sections": [
+                "geometry",
+                "components",
+                "size-guide",
+                "…",
+                "reviews"
+            ],
+            "texts": { "beginner": "…", "expert": "…" },
+            "data": { "geometry": {}, "components": {}, "…": {} },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · cyclotouriste",
+                    "rating": 5,
+                    "text": "…",
+                    "demo": true
+                }
+            ],
+            "related": ["chaussettes-rs-100-lot-de-3", "/annee/2010"],
+            "url": "https://www.decathlon.fr/p/…"
+        }
+    ]
+}
+```
+
+- `profile` : `everyday` | `technical` | `collector` | `futuristic` ; `era` : 1–4 (thème `data-era` de la fiche) ;
+  `source` : `decathlon` | `musee`.
+- **Slugs figés** : `chaussettes-rs-100-lot-de-3` (everyday), `velo-gravel-grvl-af-apex` (technical),
+  `replique-smartphone-tactile-2007` (collector, ère 1), `maquette-helicoptere-martien-2021` (collector, ère 2),
+  `bouture-de-kelp-2040` (futuristic, ère 4).
+- `sections` : clés **ordonnées** ; chaque clé est rendue par `<clé>.section.tsx` (n'importe quel sous-dossier de
+  `resources/js/components/shop`), avec les props `{ product, data: product.data[clé] }`. Clé sans composant = ignorée.
+- `price` : affichage seulement (**aucun paiement**). Champs optionnels : `previous`, `discountRate`, `until`,
+  `perUnit` + `unitLabel`, `note`.
+- `reviews[]` : `demo: true` = avis d'exemple rédigé par l'équipe, à afficher comme tel (design.md § 10.1).
+  La note réelle Decathlon (moyenne + nombre d'avis) est dans `data.reviews` : `{source, rating, count}`.
+- `related[]` : slug d'un autre produit ou URL de salle `/annee/AAAA`.
+- Données par section (extraites des flux Decathlon, à lire dans `catalog.json`) :
+    - chaussettes : `lots` (`pairsPerLot`, `variants[]` couleur/prix/`skus[]` taille, dispo, poids), `reinforced-zones`
+      (`zones[]`, `benefits[]`), `size-guide` (`kind: "shoe"`, pointures), `care` (symboles, conseils),
+      `climate` (`total` + `breakdown[]` en kg CO2e), `second-life` (`tips[]`), `accessories` (`items[]` :
+      `label`, `why`, et `slug` ou `href`), `reviews` ;
+    - vélo : `geometry` (`bySize[]` cintre, potence, manivelle, tige), `components` (`groups[]`), `size-guide`
+      (`kind: "height"`, `minCm`/`maxCm`), `terrain` (surfaces, pression 2,5–3,5 bar, charge 110 kg),
+      `weight-by-size`, `stock-by-size` (dispo et nombre de magasins par taille), `workshop` (garanties,
+      entretien, contenu du carton, notice), `second-life`, `accessories`, `reviews` ;
+    - souvenirs : `provenance` (`year`, `room`, `place`, `excerpt`), `certificate` (`series`, `number`, `total`,
+      `signedBy`), `future-specs` (`specs[]`, `kairo`).
+
 ## 10. Décisions (HUM-01, HUM-03, HUM-04, HUM-06 — 4 décembre 2026)
 
 - **Nom** : « Le Musée des Réussites » ; **mascotte** : Kairo, le sablier à pixels de la planche ART-05.

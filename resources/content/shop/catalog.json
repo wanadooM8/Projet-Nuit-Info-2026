@@ -1,0 +1,871 @@
+{
+    "notice": "Prix affichés à titre indicatif : la boutique du musée ne vend rien et n'encaisse aucun paiement. Les avis marqués demo sont des exemples rédigés par l'équipe.",
+    "sources": {
+        "decathlon": "https://github.com/Weamix/nuit_info_2026_decathlon_smart_description",
+        "snapshot": "2026-11-16"
+    },
+    "products": [
+        {
+            "slug": "chaussettes-rs-100-lot-de-3",
+            "source": "decathlon",
+            "profile": "everyday",
+            "era": 3,
+            "title": "Chaussettes de sport hautes RS 100, lot de 3",
+            "brand": "DECATHLON",
+            "tagline": "Trois paires de coton renforcées au talon et à la pointe.",
+            "price": {
+                "amount": 3.79,
+                "currency": "EUR",
+                "perUnit": 1.26,
+                "unitLabel": "la paire"
+            },
+            "sections": [
+                "lots",
+                "reinforced-zones",
+                "size-guide",
+                "care",
+                "climate",
+                "second-life",
+                "accessories",
+                "reviews"
+            ],
+            "texts": {
+                "beginner": "Des chaussettes pour débuter le tennis ou bouger au quotidien : surtout du coton, plus épaisses là où la chaussure frotte. Choisissez votre pointure, elles sont vendues par trois.",
+                "expert": "79 % coton, 18 % polyester, 2 % polyamide, 1 % élasthanne. Bouclette sous le talon, les orteils et la plante ; tige mi-mollet, épaisseur fine. Lavage 40 °C, sèche-linge basse température."
+            },
+            "data": {
+                "lots": {
+                    "pairsPerLot": 3,
+                    "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
+                    "variants": [
+                        {
+                            "modelId": "962376",
+                            "label": "Chaussettes de sport hautes rs 100 noir lot de 3",
+                            "color": "noir",
+                            "hex": "#000000",
+                            "price": 3,
+                            "skus": [
+                                {
+                                    "sku": "4071645",
+                                    "size": "35/38",
+                                    "available": false,
+                                    "storesCount": 0,
+                                    "weightKg": 0.112
+                                },
+                                {
+                                    "sku": "4071646",
+                                    "size": "39/42",
+                                    "available": false,
+                                    "storesCount": 0,
+                                    "weightKg": 0.12
+                                },
+                                {
+                                    "sku": "4071647",
+                                    "size": "43/46",
+                                    "available": false,
+                                    "storesCount": 0,
+                                    "weightKg": 0.138
+                                }
+                            ]
+                        },
+                        {
+                            "modelId": "8488911",
+                            "label": "Chaussettes de sport hautes rs 100  blanche lot de 3",
+                            "color": "blanc",
+                            "hex": "#FFFFFF",
+                            "price": 3.79,
+                            "skus": [
+                                {
+                                    "sku": "2388245",
+                                    "size": "35/38",
+                                    "available": true,
+                                    "storesCount": 3,
+                                    "weightKg": 0.112
+                                },
+                                {
+                                    "sku": "2388454",
+                                    "size": "39/42",
+                                    "available": true,
+                                    "storesCount": 5,
+                                    "weightKg": 0.12
+                                },
+                                {
+                                    "sku": "2392036",
+                                    "size": "43/46",
+                                    "available": false,
+                                    "storesCount": 1,
+                                    "weightKg": 0.138
+                                }
+                            ]
+                        },
+                        {
+                            "modelId": "8795952",
+                            "label": "Chaussettes de sport hautes lot de 3, RS 100 blanc",
+                            "color": "blanc ultra",
+                            "hex": "#F7F7FF",
+                            "price": 3.99,
+                            "skus": [
+                                {
+                                    "sku": "4819793",
+                                    "size": "35/38",
+                                    "available": true,
+                                    "storesCount": 264,
+                                    "weightKg": 0.112
+                                },
+                                {
+                                    "sku": "4819794",
+                                    "size": "39/42",
+                                    "available": true,
+                                    "storesCount": 264,
+                                    "weightKg": 0.12
+                                },
+                                {
+                                    "sku": "4819795",
+                                    "size": "43/46",
+                                    "available": true,
+                                    "storesCount": 266,
+                                    "weightKg": 0.138
+                                }
+                            ]
+                        },
+                        {
+                            "modelId": "8795951",
+                            "label": "Chaussettes de sport hautes lot de 3, RS 100 noir",
+                            "color": "noir fumé",
+                            "hex": "#2C2B2E",
+                            "price": 3.99,
+                            "skus": [
+                                {
+                                    "sku": "4819790",
+                                    "size": "35/38",
+                                    "available": true,
+                                    "storesCount": 8,
+                                    "weightKg": 0.112
+                                },
+                                {
+                                    "sku": "4819791",
+                                    "size": "39/42",
+                                    "available": true,
+                                    "storesCount": 6,
+                                    "weightKg": 0.12
+                                },
+                                {
+                                    "sku": "4819792",
+                                    "size": "43/46",
+                                    "available": true,
+                                    "storesCount": 10,
+                                    "weightKg": 0.138
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "reinforced-zones": {
+                    "zones": [
+                        {
+                            "id": "heel",
+                            "label": "Talon",
+                            "detail": "Renfort et bouclette sous le talon."
+                        },
+                        {
+                            "id": "toe",
+                            "label": "Pointe",
+                            "detail": "Renfort et bouclette sous les orteils."
+                        },
+                        {
+                            "id": "sole",
+                            "label": "Plante du pied",
+                            "detail": "Bouclette : tissu plus épais, plus de matière."
+                        }
+                    ],
+                    "benefits": [
+                        {
+                            "label": "résistance au frottement",
+                            "value": "Talon et pointe renforcés pour plus de résistance."
+                        },
+                        {
+                            "label": "limitation des irritations",
+                            "value": "Renforts bouclettes sur les zones de frottement. Confort du coton."
+                        },
+                        {
+                            "label": "maintien du produit",
+                            "value": "Chaussette formée pour épouser le pied. Bonne élasticité donnée par l'élasthanne"
+                        }
+                    ],
+                    "loop": [
+                        "Au niveau  de la bouclette, le tissu est plus épais (plus de matière à cet endroit) ce qui vous procure plus de résistance et plus de confort.",
+                        "Sur cette chaussette de sport Artengo, nous retrouvons de la bouclette sous le talon, sous les orteils et la plante des pieds."
+                    ],
+                    "labTests": [
+                        "Avant d'être vendues, nos chaussettes de sport Artengo subissent des tests en laboratoire et sur le terrain.",
+                        "Des tests en laboratoires sont menés pour valider les éléments suivants : toxicologie, résistance aux UV, résistance à l’abrasion, vieillissement accéléré et la résistance aux lavages répétés.",
+                        "Les tests terrains sont menés afin de valider nos produits dans des conditions de jeu réelles."
+                    ]
+                },
+                "size-guide": {
+                    "kind": "shoe",
+                    "sizes": [
+                        {
+                            "label": "35/38",
+                            "min": 35,
+                            "max": 38
+                        },
+                        {
+                            "label": "39/42",
+                            "min": 39,
+                            "max": 42
+                        },
+                        {
+                            "label": "43/46",
+                            "min": 43,
+                            "max": 46
+                        }
+                    ],
+                    "advice": "Entre deux pointures, prenez la taille au-dessus : la chaussette ne doit pas tirer sur les orteils."
+                },
+                "care": {
+                    "symbols": [
+                        "Ne pas nettoyer à sec.",
+                        "Séchage en sèche-linge à tambour rotatif possible. Basse température, température maximale de l’air évacué du tambour de 60°C.",
+                        "Température maximale de lavage de 40°C. Traitement normal.",
+                        "Ne pas repasser.",
+                        "Blanchiment exclu."
+                    ],
+                    "advice": [
+                        "Laver avec un programme délicat.",
+                        "Laver avant la première utilisation."
+                    ],
+                    "guaranteeYears": 1
+                },
+                "climate": {
+                    "unit": "kg CO2e",
+                    "total": 1.453,
+                    "breakdown": [
+                        {
+                            "id": "production",
+                            "label": "Fabrication",
+                            "value": 0.0
+                        },
+                        {
+                            "id": "transport",
+                            "label": "Transport",
+                            "value": 0.038
+                        },
+                        {
+                            "id": "use",
+                            "label": "Utilisation (lavages)",
+                            "value": 0.442
+                        },
+                        {
+                            "id": "endOfLife",
+                            "label": "Fin de vie",
+                            "value": 0.014
+                        }
+                    ],
+                    "note": "Données Decathlon (climateImpactKgCO2e) pour le lot. La part « utilisation » vient surtout des lavages : laver à 30 °C et à pleine charge la réduit."
+                },
+                "second-life": {
+                    "tips": [
+                        "Un trou au talon : un point de reprise suffit, la bouclette cache la couture.",
+                        "Trop usées pour le sport : chiffon pour lustrer les chaussures ou le vélo.",
+                        "Coton majoritaire : dépôt dans un point de collecte textile, jamais à la poubelle."
+                    ]
+                },
+                "accessories": {
+                    "items": [
+                        {
+                            "slug": "velo-gravel-grvl-af-apex",
+                            "label": "Vélo gravel GRVL AF Apex",
+                            "why": "Mêmes pieds, autre terrain."
+                        },
+                        {
+                            "href": "/annee/2015",
+                            "label": "Salle 2015 : l'Accord de Paris",
+                            "why": "D'où vient l'étiquette carbone ci-dessus."
+                        }
+                    ]
+                },
+                "reviews": {
+                    "source": "decathlon",
+                    "rating": 4.76,
+                    "count": 6927
+                }
+            },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · joueuse débutante",
+                    "rating": 5,
+                    "text": "Après deux heures de tennis, pas d'ampoule au talon. Le lot de trois tient une semaine d'entraînement.",
+                    "demo": true
+                },
+                {
+                    "author": "Avis d'exemple · parent pressé",
+                    "rating": 4,
+                    "text": "Lavées à 40 °C tout l'hiver, le blanc a un peu grisé mais rien n'est troué.",
+                    "demo": true
+                },
+                {
+                    "author": "Avis d'exemple · coureur du dimanche",
+                    "rating": 4,
+                    "text": "Fines et en coton : parfaites au tennis, un peu chaudes pour courir l'été.",
+                    "demo": true
+                }
+            ],
+            "related": ["velo-gravel-grvl-af-apex", "/annee/2015"],
+            "url": "https://www.decathlon.fr/p/chaussettes-de-sport-hautes-rs-100-noir-lot-de-3/300219/c1m962376"
+        },
+        {
+            "slug": "velo-gravel-grvl-af-apex",
+            "source": "decathlon",
+            "profile": "technical",
+            "era": 3,
+            "title": "Vélo gravel GRVL AF, SRAM Apex 1x12",
+            "brand": "VAN RYSEL",
+            "tagline": "Cadre alu, fourche carbone, pneus de 45 mm, 10,88 kg en M.",
+            "price": {
+                "amount": 1149.99,
+                "previous": 1349.99,
+                "currency": "EUR",
+                "discountRate": 14,
+                "until": "2026-12-05"
+            },
+            "sections": [
+                "geometry",
+                "components",
+                "size-guide",
+                "terrain",
+                "weight-by-size",
+                "stock-by-size",
+                "workshop",
+                "second-life",
+                "accessories",
+                "reviews"
+            ],
+            "texts": {
+                "beginner": "Un vélo de route qui accepte les chemins : pneus larges, freins à disque puissants et 12 vitesses avec un seul plateau, donc une seule manette à comprendre. Choisissez la taille d'après votre hauteur.",
+                "expert": "Cadre 6061 double épaisseur (1 870 g en M), fourche carbone pivot alu, passage 50 mm. SRAM Apex XPLR 1x12, 40T et 11-44T, disques 160 mm hydrauliques. Roues alu 27 mm internes, tubeless ready, Touareg 700x45C à 2,5-3,5 bar."
+            },
+            "data": {
+                "geometry": {
+                    "frame": "Aluminium 6061 double épaisseur",
+                    "fork": "Carbone, pivot aluminium, 3 inserts latéraux",
+                    "frameWeightG": 1870,
+                    "maxTireMm": 50,
+                    "handlebar": {
+                        "material": "Aluminium 6061 T6",
+                        "diameterMm": 31.8,
+                        "flareDeg": 16,
+                        "reachMm": 70,
+                        "dropMm": 130
+                    },
+                    "bySize": [
+                        {
+                            "size": "XS",
+                            "handlebarMm": 400,
+                            "stemMm": 60,
+                            "crankMm": 165,
+                            "seatpostMm": 300
+                        },
+                        {
+                            "size": "S",
+                            "handlebarMm": 420,
+                            "stemMm": 70,
+                            "crankMm": 165,
+                            "seatpostMm": 300
+                        },
+                        {
+                            "size": "M",
+                            "handlebarMm": 440,
+                            "stemMm": 80,
+                            "crankMm": 172.5,
+                            "seatpostMm": 350
+                        },
+                        {
+                            "size": "L",
+                            "handlebarMm": 440,
+                            "stemMm": 90,
+                            "crankMm": 172.5,
+                            "seatpostMm": 350
+                        },
+                        {
+                            "size": "XL",
+                            "handlebarMm": 460,
+                            "stemMm": 100,
+                            "crankMm": 175,
+                            "seatpostMm": 350
+                        }
+                    ],
+                    "notes": [
+                        "Le gravel AF est le nouveau vélo que nous avons développé pour vos sorties régulières en gravel et vos premières aventures en bikepacking. Si vous recherchez le plaisir et l'évasion, ce vélo est fait pour vous.",
+                        "La géométrie a été améliorée afin de rendre le vélo plus confortable et polyvalent. Vous pourrez ainsi monter des pneus jusqu'à 50 de large (en 700 !) pour vous aventurer sur les petits chemins sinueux en quête de toujours plus de sensations et de liberté."
+                    ]
+                },
+                "components": {
+                    "groups": [
+                        {
+                            "id": "drivetrain",
+                            "title": "Transmission SRAM Apex 1x12",
+                            "items": [
+                                "Ce vélo est équipé d'une transmission SRAM APEX mono plateau et 12 vitesses.",
+                                "Shifter SRAM Apex 1x12",
+                                "Pédalier SRAM Apex 1 D1 DUB WIDE 40T",
+                                "Longueur de manivelle :",
+                                "XS/S - 165 mm",
+                                "M/L - 172,5 mm",
+                                "XL - 175 mm",
+                                "Dérailleur arrière SRAM Apex 12 XPLR D1",
+                                "Cassette SRAM APEX XPLR PG-1231 - 12S - 11/44T",
+                                "Chaîne SRAM APEX D1 12S - 114 links",
+                                "Boîtier de pédalier BSA 68mm",
+                                "SRAM DUB ROAD WIDE"
+                            ]
+                        },
+                        {
+                            "id": "brakes",
+                            "title": "Freinage hydraulique à disques",
+                            "items": [
+                                "Freins hydrauliques SRAM Apex D1 Flatmount",
+                                "Disques avant / arrière SRAM paceline 160mm centerlock",
+                                "Leviers de freins SRAM Apex D1",
+                                "Pads Sram Steel-backed organic",
+                                "L'actionnement simultané de deux patins combinés à des possibilités de réglages très fin permettent un freinage puissant et précis."
+                            ]
+                        },
+                        {
+                            "id": "wheels",
+                            "title": "Roues aluminium",
+                            "items": [
+                                "Jantes aluminium 6069",
+                                "Largeur interne 27mm",
+                                "Largeur externe 31,4mm",
+                                "Hauteur de jante 19mm",
+                                "28 rayons",
+                                "Moyeu centerlock",
+                                "Axe traversant avant 12x100mm M12x1.5",
+                                "Axe traversant arrière 12x142mm M12.x1.5",
+                                "Tubeless ready (kit non fourni)",
+                                "Roues compatibles avec des pneus d'une largeur minimum de 35 mm et maximum 50 mm.",
+                                "Poids des roues 1877g"
+                            ]
+                        },
+                        {
+                            "id": "tires",
+                            "title": "Pneus Hutchinson Touareg",
+                            "items": [
+                                "Pneus Hutchinson Touareg 45x700mm",
+                                "Poids 590g par pneu.",
+                                "Pression en chambre à air :",
+                                "mini : 2,5 bar / 38 psi",
+                                "maxi : 3.5 bar / 51 psi",
+                                "Les pneus sont montés en chambre à air, mais avec la possibilité de les passer en tubeless avec les valves ref 8551979 et le liquide préventif ref 8363393."
+                            ]
+                        },
+                        {
+                            "id": "cockpit",
+                            "title": "Selle et tige de selle",
+                            "items": [
+                                "Selle DECATHLON CONFORT 30º",
+                                "Largeur :155 mm",
+                                "Longueur : 250 mm",
+                                "Chariot acier",
+                                "Tige de selle B'TWIN Aluminium 6061 T6",
+                                "Diamètre : 27,2 mm",
+                                "Hauteur :",
+                                "XS/S : 300 mm",
+                                "M/L/XL : 350 mm",
+                                "Le flex naturel de la tige de selle permis par son diamètre de 27,2 permet de filtrer les vibrations et les chocs pour plus de confort"
+                            ]
+                        }
+                    ],
+                    "benefits": [
+                        {
+                            "label": "nombre de vitesses",
+                            "value": "Transmission SRAM APEX 12 vitesses - Mono plateau 40T - Cassette 11/44"
+                        },
+                        {
+                            "label": "puissance de freinage",
+                            "value": "Freins à disque hydrauliques SRAM APEX D1 - 160mm à l'avant et à l'arrière"
+                        },
+                        {
+                            "label": "rendement",
+                            "value": "Roues aluminium - Pneus Hutchinson Touareg 700x45C - tubeless ready"
+                        },
+                        {
+                            "label": "légèreté",
+                            "value": "Cadre aluminium - Fourche carbone - Poids du vélo complet à 10,88 kg en taille M"
+                        },
+                        {
+                            "label": "capacité de chargement",
+                            "value": "Poids maximum utilisateur + chargement 110kg"
+                        }
+                    ]
+                },
+                "size-guide": {
+                    "kind": "height",
+                    "sizes": [
+                        {
+                            "label": "XS",
+                            "minCm": 154,
+                            "maxCm": 165
+                        },
+                        {
+                            "label": "S",
+                            "minCm": 165,
+                            "maxCm": 173
+                        },
+                        {
+                            "label": "M",
+                            "minCm": 173,
+                            "maxCm": 180
+                        },
+                        {
+                            "label": "L",
+                            "minCm": 180,
+                            "maxCm": 188
+                        },
+                        {
+                            "label": "XL",
+                            "minCm": 188,
+                            "maxCm": 200
+                        }
+                    ],
+                    "advice": "Entre deux tailles, la plus petite donne une position plus confortable et plus maniable sur les chemins."
+                },
+                "terrain": {
+                    "surfaces": [
+                        "route",
+                        "gravier",
+                        "chemin de terre",
+                        "chemin agricole",
+                        "sous-bois",
+                        "boue",
+                        "rocaille"
+                    ],
+                    "tire": "Hutchinson Touareg 700x45C, 590 g",
+                    "pressureBar": {
+                        "min": 2.5,
+                        "max": 3.5
+                    },
+                    "pressurePsi": {
+                        "min": 38,
+                        "max": 51
+                    },
+                    "tireWidthMm": {
+                        "min": 35,
+                        "max": 50
+                    },
+                    "maxLoadKg": 110,
+                    "usageRestriction": "Ne pas dépasser le poids maximal cycliste + équipement de 110 Kg"
+                },
+                "weight-by-size": {
+                    "unit": "kg",
+                    "sizes": [
+                        {
+                            "size": "XS",
+                            "kg": 10.5
+                        },
+                        {
+                            "size": "S",
+                            "kg": 10.7
+                        },
+                        {
+                            "size": "M",
+                            "kg": 10.88
+                        },
+                        {
+                            "size": "L",
+                            "kg": 10.95
+                        },
+                        {
+                            "size": "XL",
+                            "kg": 10.98
+                        }
+                    ],
+                    "maxLoadKg": 110
+                },
+                "stock-by-size": {
+                    "sizes": [
+                        {
+                            "size": "XS",
+                            "sku": "4661268",
+                            "available": true,
+                            "storesCount": 2
+                        },
+                        {
+                            "size": "S",
+                            "sku": "4661269",
+                            "available": true,
+                            "storesCount": 1
+                        },
+                        {
+                            "size": "M",
+                            "sku": "4661270",
+                            "available": true,
+                            "storesCount": 6
+                        },
+                        {
+                            "size": "L",
+                            "sku": "4661271",
+                            "available": true,
+                            "storesCount": 18
+                        },
+                        {
+                            "size": "XL",
+                            "sku": "4661272",
+                            "available": true,
+                            "storesCount": 6
+                        },
+                        {
+                            "size": "XXL",
+                            "sku": "4661273",
+                            "available": true,
+                            "storesCount": 0
+                        }
+                    ],
+                    "note": "Instantané du flux Decathlon du 16 novembre 2026 : nombre de magasins qui ont la taille."
+                },
+                "workshop": {
+                    "guarantee": [
+                        {
+                            "part": "Cadre",
+                            "duration": "à vie"
+                        },
+                        {
+                            "part": "Fourche carbone",
+                            "duration": "5 ans"
+                        },
+                        {
+                            "part": "Peinture et composants",
+                            "duration": "2 ans"
+                        }
+                    ],
+                    "maintenance": [
+                        "Nous vous recommandons de ne pas utiliser de jet haute pression lorsque vous lavez votre vélo gravel afin de ne pas le dégrader.",
+                        "Nous vous conseillons de nettoyer votre Gravel  après chaque sortie, et en particulier après avoir affronté un terrain particulièrement boueux ou poussiéreux.",
+                        "Par ailleurs, pensez à vérifier la pression de vos pneus ainsi que l'efficacité de vos freins avant chacune de vos sorties.",
+                        "Après le lavage, frottez avec un chiffon sec pour éliminer toute trace d'humidité. Lubrifiez la transmission et rangez le vélo dans un endroit frais et sec, à l'abri des produits corrosifs et de l'air salin."
+                    ],
+                    "storage": [
+                        "Stocker le vélo dans un endroit sec et tempéré.",
+                        "Pour une utilisation ou un stockage en milieu salin, prévoir un lavage systématique après chaque utilisation."
+                    ],
+                    "inTheBox": [
+                        "- Des pédales plates, nous conseillons l'usage de pédales automatiques afin de pouvoir exploiter pleinement les qualités de ce vélo",
+                        "- 2 cales de frein",
+                        "- 1 sonnette",
+                        "- 1 éclairage avant et arrière",
+                        "- 1 clé dynamométrique",
+                        "- 1 tube de graisse pour tige de selle"
+                    ],
+                    "labTests": [
+                        "Pour valider ce vélo Gravel nous avons réalisé de nombreux test en laboratoires et sur les routes et chemins",
+                        "TESTS EN LABORATOIRE Norme ISO 4210: RIGIDITE LATERALE, ABSORPTION FRONTALE DE LA FOURCHE, CONFORT (GEOMETRIE)",
+                        "TESTS TERRAINS : LONGUES DUREES, RANDO GRAVEL, de nombreuses sorties sur tous les types de terrains (route, gravier, chemin de terre, chemin agricole, sous bois, boue, rocaille..)"
+                    ],
+                    "manualUrl": "https://cdn.decathlon-share.com/product-user-guide/620278fb514df/world-usg-multilingual-bike-manual.pdf",
+                    "frameProtection": [
+                        "Dans le cadre d'une utilisation de sacoches ou autres accessoires, vous pouvez utiliser les stickers de protection transparents suivants : 8486947.",
+                        "Résistent aux différences de témpératures, à l'eau, aux déchirures et aux UV."
+                    ]
+                },
+                "second-life": {
+                    "tips": [
+                        "Cadre garanti à vie : une fissure se fait expertiser en atelier avant d'envisager un autre vélo.",
+                        "Transmission usée : chaîne et cassette se changent seules, le reste du vélo continue.",
+                        "Vélo devenu trop petit : la reprise d'occasion lui trouve un nouveau cycliste."
+                    ]
+                },
+                "accessories": {
+                    "items": [
+                        {
+                            "label": "Valves tubeless (réf. 8551979) et liquide préventif (réf. 8363393)",
+                            "why": "Pour passer les pneus en tubeless, comme le prévoit la jante."
+                        },
+                        {
+                            "label": "Stickers de protection du cadre (réf. 8486947)",
+                            "why": "Sous les sacoches de bikepacking."
+                        },
+                        {
+                            "slug": "chaussettes-rs-100-lot-de-3",
+                            "label": "Chaussettes RS 100, lot de 3",
+                            "why": "Coton, talon renforcé, pour les sorties courtes."
+                        },
+                        {
+                            "href": "/annee/2010",
+                            "label": "Salle 2010 : la voiture électrique",
+                            "why": "L'autre façon de se déplacer sans pétrole."
+                        }
+                    ]
+                },
+                "reviews": {
+                    "source": "decathlon",
+                    "rating": 4.46,
+                    "count": 137
+                }
+            },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · cyclotouriste",
+                    "rating": 5,
+                    "text": "Premier week-end de bikepacking : 180 km de chemins, les sacoches tiennent sur les inserts de la fourche.",
+                    "demo": true
+                },
+                {
+                    "author": "Avis d'exemple · ex-vététiste",
+                    "rating": 4,
+                    "text": "Le 40 x 44 passe toutes mes côtes. J'ai changé les pédales plates dès le premier jour.",
+                    "demo": true
+                },
+                {
+                    "author": "Avis d'exemple · vélotafeuse",
+                    "rating": 4,
+                    "text": "En 45 mm à 3 bar, les pavés du centre-ville ne se sentent presque plus.",
+                    "demo": true
+                }
+            ],
+            "related": ["chaussettes-rs-100-lot-de-3", "/annee/2010"],
+            "url": "https://www.decathlon.fr/p/velo-gravel-sram-apex-1x12v-grvl-af-beige/342976/c296m8766974"
+        },
+        {
+            "slug": "replique-smartphone-tactile-2007",
+            "source": "musee",
+            "profile": "collector",
+            "era": 1,
+            "title": "Réplique du smartphone tactile de 2007",
+            "brand": "Boutique du musée",
+            "tagline": "Le téléphone sans clavier, en résine, à l'échelle 1.",
+            "price": {
+                "amount": 24,
+                "currency": "EUR"
+            },
+            "sections": ["provenance", "certificate", "reviews"],
+            "texts": {
+                "beginner": "Une copie fidèle, mais qui ne s'allume pas, du téléphone qui a remplacé les touches par un écran. À poser sur un bureau.",
+                "expert": "Réplique non fonctionnelle à l'échelle 1 (115 x 61 x 11,6 mm), résine teintée dans la masse, sans électronique ni batterie."
+            },
+            "data": {
+                "provenance": {
+                    "year": 2007,
+                    "room": "/annee/2007",
+                    "place": "San Francisco (États-Unis)",
+                    "excerpt": "En 2007, un téléphone remplace le clavier physique par un grand écran en verre."
+                },
+                "certificate": {
+                    "series": "ERE1-2007",
+                    "number": 7,
+                    "total": 2007,
+                    "signedBy": "Kairo",
+                    "note": "Numérotée, comme si le futur pouvait manquer de stock."
+                }
+            },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · collectionneur",
+                    "rating": 5,
+                    "text": "Posée à côté de mon vrai téléphone de 2007, on hésite.",
+                    "demo": true
+                }
+            ],
+            "related": ["/annee/2007", "/annee/2006"]
+        },
+        {
+            "slug": "maquette-helicoptere-martien-2021",
+            "source": "musee",
+            "profile": "collector",
+            "era": 2,
+            "title": "Maquette de l'hélicoptère martien de 2021",
+            "brand": "Boutique du musée",
+            "tagline": "Rotors contrarotatifs, 72 vols, au 1/4.",
+            "price": {
+                "amount": 39,
+                "currency": "EUR"
+            },
+            "sections": ["provenance", "certificate", "reviews"],
+            "texts": {
+                "beginner": "La maquette du petit hélicoptère qui a volé sur Mars en 2021. Prévu pour 5 vols, il en a fait 72.",
+                "expert": "Maquette statique au 1/4 : deux rotors contrarotatifs de 1,2 m réduits à 30 cm, quatre jambes de train, panneau solaire sur le mât."
+            },
+            "data": {
+                "provenance": {
+                    "year": 2021,
+                    "room": "/annee/2021",
+                    "place": "Cratère Jezero (Mars)",
+                    "excerpt": "Le 19 avril 2021, le petit hélicoptère s'élève de 3 mètres au-dessus du sol de Mars et y reste environ 40 secondes."
+                },
+                "certificate": {
+                    "series": "ERE2-2021",
+                    "number": 72,
+                    "total": 72,
+                    "signedBy": "Kairo",
+                    "note": "72 exemplaires, un par vol. Je les ai comptés."
+                }
+            },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · club d'astronomie",
+                    "rating": 5,
+                    "text": "Elle trône dans notre salle de réunion, les enfants veulent tous la toucher.",
+                    "demo": true
+                }
+            ],
+            "related": ["/annee/2021", "/annee/2009"]
+        },
+        {
+            "slug": "bouture-de-kelp-2040",
+            "source": "musee",
+            "profile": "futuristic",
+            "era": 4,
+            "title": "Bouture de kelp en flacon, millésime 2040",
+            "brand": "Boutique du musée",
+            "tagline": "L'algue qui refroidit les océans, livrée avant d'exister.",
+            "price": {
+                "amount": 2040,
+                "currency": "EUR",
+                "note": "Prix affiché en 2040. Rien n'est vendu ici."
+            },
+            "sections": ["future-specs", "provenance", "reviews"],
+            "texts": {
+                "beginner": "Un flacon d'eau de mer avec une jeune pousse de kelp, l'algue géante replantée le long des côtes en 2040. Objet imaginé : il n'existe pas encore.",
+                "expert": "Spore de Macrocystis pyrifera en milieu salin stabilisé à 12 °C. Croissance annoncée : jusqu'à 50 cm par jour une fois en mer. Objet de fiction du musée."
+            },
+            "data": {
+                "future-specs": {
+                    "specs": [
+                        {
+                            "label": "Croissance en mer",
+                            "value": "jusqu'à 50 cm par jour"
+                        },
+                        {
+                            "label": "Température du flacon",
+                            "value": "12 °C"
+                        },
+                        {
+                            "label": "Surveillance",
+                            "value": "robots sous-marins pilotés par une IA"
+                        },
+                        {
+                            "label": "Garantie",
+                            "value": "jusqu'en 2046, ensuite on verra"
+                        }
+                    ],
+                    "kairo": "Plantez-la vite. En 2046, c'est moi qui choisirai les côtes."
+                },
+                "provenance": {
+                    "year": 2040,
+                    "room": "/annee/2040",
+                    "place": "Côtes de Californie, de Bretagne, de Tasmanie et du Japon",
+                    "excerpt": "En 2040, des milliers de kilomètres carrés de forêts de kelp sont replantés le long des côtes."
+                }
+            },
+            "reviews": [
+                {
+                    "author": "Avis d'exemple · visiteur de 2041",
+                    "rating": 4,
+                    "text": "Livrée un an avant ma commande. Je ne pose plus de questions.",
+                    "demo": true
+                }
+            ],
+            "related": ["/annee/2040", "/annee/2028"]
+        }
+    ]
+}
