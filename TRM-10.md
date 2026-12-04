@@ -1,14 +1,14 @@
 ---
 id: TRM-10
 title: Curl joli 1/5 : palette des époques en 256 couleurs, glyphes sûrs, SGR seulement
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal/Canvas.php, app/Terminal/Theme.php, tests/Feature/Terminal/ThemeTest.php, tests/Concerns/InteractsWithTerminal.php, tests/Feature/Terminal/MuseumMapScreenTest.php, tests/Feature/Terminal/MuseumYearScreenTest.php, tests/Feature/Terminal/PanacheTest.php, design.md]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 06:33
 done_at:
 ---
 
@@ -44,3 +44,4 @@ Refonte « curl joli » (vague 1, en parallèle des tâches « Curl joli 2/5 » 
 
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
+- 2026-12-04 06:33 — prise par gabriel-claude-curl-3
