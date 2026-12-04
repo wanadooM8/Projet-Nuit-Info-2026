@@ -1,14 +1,14 @@
 ---
 id: SHP-10
 title: La boutique dans le parcours : entrées depuis le plan, la finale et la salle 2026
-status: todo
+status: in_progress
 priority: P1
 track: SHP
 assignee: agent
 deps: []
 files: [resources/js/pages/museum/map.tsx, resources/js/components/finale/index.tsx, resources/js/components/exhibit-detail/index.tsx]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-3
+claimed_at: 2026-12-04 06:26
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Le jury Decathlon note une intégration « la plus naturelle possible » au suje
 
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:26 — prise par gabriel-claude-shp-3
