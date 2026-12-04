@@ -1,5 +1,5 @@
 {
-    "notice": "Prix affichés à titre indicatif : la boutique du musée ne vend rien et n'encaisse aucun paiement. Les avis marqués demo sont des exemples rédigés par l'équipe.",
+    "notice": "Prix affichés à titre indicatif : la boutique du musée ne vend rien et n'encaisse aucun paiement. Les avis signalés « avis d’exemple » sont rédigés par l’équipe.",
     "sources": {
         "decathlon": "https://github.com/Weamix/nuit_info_2026_decathlon_smart_description",
         "snapshot": "2026-11-16"
