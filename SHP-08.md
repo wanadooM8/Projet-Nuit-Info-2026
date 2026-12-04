@@ -1,14 +1,14 @@
 ---
 id: SHP-08
 title: Souvenirs du musée : fiches collector et futuristic au style de leur époque
-status: todo
+status: in_progress
 priority: P2
 track: SHP
 assignee: agent
 deps: [SHP-01]
 files: [resources/js/components/shop/collector]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-3
+claimed_at: 2026-12-04 06:39
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Intégration au sujet national : la boutique vend aussi des répliques des objet
 
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:39 — prise par gabriel-claude-shp-3
