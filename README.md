@@ -72,9 +72,37 @@ curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2019/vote
 
 ### Description Produit Caméléon (Decathlon) — la boutique du musée
 
-La boutique (`/boutique`) présente des objets dont la fiche change de mise en page, de discours et de fonctions
-selon le produit. Les textes « débutant ↔ expert » sont écrits à l'avance et choisis par des règles (aucune IA
-générative). _État au moment du rendu : voir le tableau des tâches, piste SHP._
+Comme dans tout musée, on sort par la boutique : [`/boutique`](https://projet-nuit-info.alwaysdata.net/boutique), accessible depuis le plan
+(`/plan`), depuis la fiche d'un objet et à la fin de la finale 2046. Chaque fiche change de **mise en page**,
+de **discours** et de **fonctions** selon l'article : ce n'est pas un moule unique rempli de données, mais une
+liste de sections propre à chaque produit (`sections` dans `resources/content/shop/catalog.json`).
+
+- **Données réelles** : les deux articles Decathlon (chaussettes RS 100, vélo gravel GRVL AF) sont extraits
+  des flux JSON fournis par le défi (tailles, poids par taille, composants, entretien, impact climat, prix).
+- **Avis d'exemple** : les flux Decathlon ne contiennent pas d'avis ; ceux affichés sont écrits par nous et
+  marqués « avis d'exemple ». La note réelle Decathlon (moyenne et nombre d'avis) est affichée à part.
+- **Aucune IA générative** : les textes « débutant ↔ expert » sont écrits à l'avance et choisis par des règles.
+  Aucun appel à un modèle, aucune clé d'API.
+
+| Niveau | Ce qui est fait                                                                                                                                                                                                                                                                                    | Où le voir                                                                                                                                                                      |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1      | Fiche caméléon : les chaussettes (article du quotidien) ont une fiche étroite au ton simple (lots, zones renforcées, entretien, climat) ; le vélo gravel (article technique) a une fiche large en « plan d'atelier » (géométrie, nomenclature des composants, poids et stock par taille, atelier). | [chaussettes](https://projet-nuit-info.alwaysdata.net/boutique/chaussettes-rs-100-lot-de-3) · [vélo](https://projet-nuit-info.alwaysdata.net/boutique/velo-gravel-grvl-af-apex) |
+| 2      | _En cours (SHP-02, SHP-09)_ : guide des tailles (pointure ⇒ taille de chaussettes, taille ⇒ cadre), accessoires liés aux salles du musée, Seconde Vie et réparabilité. Les fiches renvoient déjà vers l'autre article et vers les salles liées (« Voir aussi »).                                   | bas de chaque fiche                                                                                                                                                             |
+| 3      | _En cours (SHP-03)_ : lecture épurée anti-surcharge, synthèse vocale de la fiche, taille du texte et interlignage mémorisés. Tout au clavier, sans dépendance ajoutée.                                                                                                                             | encart d'accessibilité en haut de fiche                                                                                                                                         |
+| 4      | Sélecteur **débutant ↔ expert** en haut de fiche : le texte de présentation change (fait). _À venir (SHP-04)_ : tri des avis selon le niveau. Pas d'IA générative : des règles et des textes écrits à l'avance.                                                                                    | en-tête de chaque fiche                                                                                                                                                         |
+
+**Parcours jury (2 minutes)**
+
+1. **Chaussettes** : [ouvrir la fiche](https://projet-nuit-info.alwaysdata.net/boutique/chaussettes-rs-100-lot-de-3) ; fiche courte, ton simple, lots et entretien.
+2. **Vélo gravel** : [ouvrir la fiche](https://projet-nuit-info.alwaysdata.net/boutique/velo-gravel-grvl-af-apex) ; autre mise en page (deux colonnes, plan
+   d'atelier), autres sections, autre ton.
+3. **Guide des tailles** : sur la fiche vélo, choisir sa taille : poids et stock suivent la taille choisie.
+4. **Mode épuré** : activer la lecture épurée dans l'encart d'accessibilité : les sections secondaires se replient.
+5. **Débutant ↔ expert** : basculer le niveau en haut de fiche : le texte de présentation est réécrit pour
+   l'autre public.
+
+Bonus : les souvenirs du musée ([réplique de smartphone 2007](https://projet-nuit-info.alwaysdata.net/boutique/replique-smartphone-tactile-2007),
+[bouture de kelp 2040](https://projet-nuit-info.alwaysdata.net/boutique/bouture-de-kelp-2040)) prennent le style de leur époque.
 
 ### GreenSkill (Salvia)
 
