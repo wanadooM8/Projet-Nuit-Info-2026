@@ -1,14 +1,14 @@
 ---
 id: MUS-03
 title: Décor de l'époque 1 (2006–2015)
-status: todo
+status: in_progress
 priority: P1
 track: MUS
 assignee: agent
 deps: [MUS-02, FND-03]
 files: [resources/js/components/eras/era-1]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 04:39
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Ambiance imposée par design.md §5 : Salon pop : rayures rose pastel / crème, 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §4/§5 : le sol, le mobilier et la vue extérieure sont désormais PERMIS (la consigne « pas de sol / pas d'extérieur » de la tâche est caduque). Reproduire la pièce de la maquette pour cette époque.
+- 2026-12-04 04:39 — prise par mateo-antigravity-1
