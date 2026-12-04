@@ -1,10 +1,24 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { usePage } from '@inertiajs/react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { MascotArt } from '@/components/mascot-art';
+import { MascotEngine } from '@/features/mascot/engine';
+import type { MascotLines } from '@/features/mascot/engine';
+import type { MaliceLevel } from '@/features/mascot/malice';
+import {
+    applyMalice,
+    corruptionForMalice,
+    lieForRoom,
+    maliceForYear,
+} from '@/features/mascot/malice';
 import type { MascotMood } from '@/lib/events';
-import { useMuseumEvent } from '@/lib/events';
+import { on, useMuseumEvent } from '@/lib/events';
+import linesContent from '../../../content/mascot/lines.json';
+import { MOOD_LABELS, moodForMalice } from './moods';
 import {
     VERBOSITY_LEVELS,
     dismissCurrent,
     displayDuration,
+    getMascotState,
     hydrateMascot,
     say,
     updateSettings,
@@ -14,41 +28,80 @@ import type { Verbosity } from './store';
 
 export { say } from './store';
 
-const FACES: Record<MascotMood, string> = {
-    neutral: '◕ ‿ ◕',
-    happy: '◕ ᴗ ◕',
-    teasing: '◕ ‿ ↗',
-    sly: '◔ ‿ ◔',
-    menacing: '▼ _ ▼',
-    glitch: '▓ ⌓ ▒',
-};
+const ARRIVAL_YEAR = 2026;
 
-const MOOD_LABELS: Record<MascotMood, string> = {
-    neutral: 'calme',
-    happy: 'content',
-    teasing: 'taquin',
-    sly: 'sournois',
-    menacing: 'menaçant',
-    glitch: 'glitché',
+type PageProps = {
+    currentYear?: number;
+    exhibits?: { year: number; title: string }[];
 };
 
 /**
  * Kairo, la mascotte (MAS-01) : fixe en bas à droite (design.md § 6.5),
  * bulle polie pour les lecteurs d'écran, réglages mémorisés.
- * Le visuel définitif viendra d'ART-05 : en attendant, un sablier-écran en CSS.
+ * Visuel : le sablier d'ART-05, de plus en plus corrompu avec l'année (MAS-03).
  */
 export default function Mascot() {
     const { settings, current } = useMascot();
     const [panelOpen, setPanelOpen] = useState(false);
     const panelId = useId();
     const toggleRef = useRef<HTMLButtonElement>(null);
+    const page = usePage<PageProps>().props;
+    const [year, setYear] = useState(page.currentYear ?? ARRIVAL_YEAR);
+    const malice = maliceForYear(year);
+
+    const titles = useRef(new Map<number, string>());
+    titles.current = new Map(
+        (page.exhibits ?? []).map((exhibit) => [exhibit.year, exhibit.title]),
+    );
+
+    const engine = useRef<MascotEngine | null>(null);
 
     useEffect(() => {
         hydrateMascot();
     }, []);
 
-    useMuseumEvent('mascot:say', (payload) => {
-        say(payload);
+    // Abonnements en layout effect : avant les effets du couloir, qui annoncent la première salle.
+    useLayoutEffect(() => {
+        const instance = new MascotEngine(
+            linesContent as unknown as MascotLines,
+            {
+                settings: {
+                    verbosity: getMascotState().settings.verbosity,
+                    clippy: getMascotState().settings.clippy,
+                },
+                getMalice: maliceForYear,
+                getTitle: (y) => titles.current.get(y) ?? '',
+                getMood: (level, context) =>
+                    moodForMalice(level as MaliceLevel, context),
+                getLie: lieForRoom,
+            },
+        );
+        const stopListening = on('mascot:say', (payload) => {
+            say(payload);
+        });
+        instance.subscribe();
+        engine.current = instance;
+
+        return () => {
+            stopListening();
+            instance.unsubscribe();
+            engine.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
+        engine.current?.updateSettings({
+            verbosity: settings.verbosity,
+            clippy: settings.clippy,
+        });
+    }, [settings.verbosity, settings.clippy]);
+
+    useEffect(() => {
+        applyMalice(malice);
+    }, [malice]);
+
+    useMuseumEvent('museum:room-entered', (payload) => {
+        setYear(payload.year);
     });
 
     useEffect(() => {
@@ -90,7 +143,7 @@ export default function Mascot() {
         };
     }, [panelOpen, current]);
 
-    const mood: MascotMood = current?.mood ?? 'neutral';
+    const mood: MascotMood = current?.mood ?? moodForMalice(malice);
     const muted = settings.verbosity === 0;
     const showBubble = current !== null && !settings.collapsed && !muted;
 
@@ -233,13 +286,14 @@ export default function Mascot() {
                 <div
                     role="img"
                     aria-label={`Kairo, humeur ${MOOD_LABELS[mood]}`}
-                    className={`flex items-center justify-center border-[3px] border-[#2b2233] bg-[#e9c46a] font-bold shadow-[3px_3px_0_#2b2233] ${
-                        settings.collapsed
-                            ? 'size-10 rounded-full text-xs'
-                            : 'h-20 w-16 rounded-[40%_40%_30%_30%] text-sm'
-                    } ${muted ? 'opacity-50 grayscale' : ''}`}
+                    data-malice={malice}
+                    className={muted ? 'opacity-50 grayscale' : undefined}
                 >
-                    <span aria-hidden="true">{FACES[mood]}</span>
+                    <MascotArt
+                        mood={mood}
+                        corruption={corruptionForMalice(malice)}
+                        size={settings.collapsed ? 32 : 56}
+                    />
                 </div>
             </div>
         </aside>

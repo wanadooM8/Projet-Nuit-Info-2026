@@ -287,6 +287,10 @@ type MuseumEvents = {
 
 Toute fonctionnalité peut faire parler la mascotte avec `emit('mascot:say', …)` sans dépendre de son code.
 
+Malice (MAS-03, `resources/js/features/mascot/malice.ts`) : selon l'année affichée, la mascotte pose sur `<html>`
+l'attribut `data-malice` (0–5) et la variable CSS `--glitch` (0 avant 2026, puis 0,25 → 1 en 2046). Les décors
+peuvent s'en servir pour faire « clocher » un détail (design.md § 5), jamais au détriment de la lisibilité.
+
 ### 9.6 Répliques de la mascotte (`resources/content/mascot/lines.json`)
 
 ```json
