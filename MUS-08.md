@@ -1,14 +1,14 @@
 ---
 id: MUS-08
 title: Fiche détaillée d'un objet (vitrine ouverte)
-status: todo
+status: in_progress
 priority: P1
 track: MUS
 assignee: agent
 deps: [MUS-01]
 files: [resources/js/components/exhibit-detail, app/Http/Controllers/Museum/CorridorController.php]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 04:53
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Le bouton « Découvrir » d'une salle.
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:53 — prise par mateo-antigravity-1
