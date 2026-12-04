@@ -1,14 +1,14 @@
 ---
 id: SHP-09
 title: Écosystème : accessoires contextuels et Seconde Vie (niveau 2)
-status: todo
+status: in_progress
 priority: P2
 track: SHP
 assignee: agent
 deps: [SHP-01]
 files: [resources/js/components/shop/ecosystem]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-2
+claimed_at: 2026-12-04 06:39
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Défi Decathlon, niveau 2 « créativité UX et écosystème sportif ». Section
 
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:39 — prise par gabriel-claude-shp-2
