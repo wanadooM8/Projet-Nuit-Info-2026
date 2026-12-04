@@ -1,0 +1,153 @@
+/*
+ * Époque 1 (2006–2015) — « L'écran partout » (salon pop).
+ * Référence : docs/maquettes/les-4-salles.png + design.md § 2, § 4, § 5.
+ * Vitesses de parallaxe : mur ×0.5 · plafond/sol ×0.9 · mobilier ×0.8 · murs latéraux fixes.
+ */
+
+.era1-room {
+    position: absolute;
+    inset: 0;
+}
+
+.era1-wall {
+    position: absolute;
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-color: var(--era-wall, #6b2d5c);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='34' fill='none' stroke='%238e3b6e' stroke-width='8' opacity='0.55'/%3E%3Ccircle cx='48' cy='48' r='16' fill='none' stroke='%238e3b6e' stroke-width='6' opacity='0.45'/%3E%3Ccircle cx='48' cy='48' r='5' fill='%238e3b6e' opacity='0.45'/%3E%3C/svg%3E");
+    background-size: 13vmin 13vmin;
+    background-position: calc(var(--x, 0) * -0.5px * var(--k, 1)) 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era1-baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4.5%;
+    min-height: 8px;
+    background-color: var(--cream, #fbf6ea);
+    border-top: 0.3vmin solid var(--ink, #2b2233);
+}
+
+.era1-switch {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500' viewBox='0 0 1200 500' preserveAspectRatio='none'%3E%3Crect x='980' y='255' width='20' height='30' rx='3' fill='%23fbf6ea' stroke='%232b2233' stroke-width='3'/%3E%3Crect x='986' y='263' width='8' height='14' rx='1' fill='%23d9c8b4' stroke='%232b2233' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.5px * var(--k, 1)) 0;
+}
+
+.era1-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12.2%;
+    background-color: var(--era-side, #d9702f);
+}
+
+.era1-side-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 14%, 100% 74%, 0 100%);
+    background-image:
+        linear-gradient(
+            to bottom right,
+            transparent 49.2%,
+            var(--ink, #2b2233) 49.2% 50.8%,
+            transparent 50.8%
+        ),
+        linear-gradient(
+            to top right,
+            var(--cream, #fbf6ea) 0 7%,
+            var(--ink, #2b2233) 7% 8.2%,
+            transparent 8.2%
+        );
+    background-size:
+        100% 14%,
+        100% 100%;
+    background-repeat: no-repeat;
+    border-right: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era1-side-r {
+    right: 0;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 74%);
+    background-image:
+        linear-gradient(
+            to bottom left,
+            transparent 49.2%,
+            var(--ink, #2b2233) 49.2% 50.8%,
+            transparent 50.8%
+        ),
+        linear-gradient(
+            to top left,
+            var(--cream, #fbf6ea) 0 7%,
+            var(--ink, #2b2233) 7% 8.2%,
+            transparent 8.2%
+        );
+    background-size:
+        100% 14%,
+        100% 100%;
+    background-repeat: no-repeat;
+    border-left: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era1-ceiling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14%;
+    background-color: var(--era-ceiling, #f2e6c9);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='140' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cellipse cx='600' cy='58' rx='92' ry='22' fill='%23e8d7b2' stroke='%232b2233' stroke-width='3'/%3E%3Cpath d='M526 58 Q600 112 674 58 Z' fill='%23fff6dc' stroke='%232b2233' stroke-width='3'/%3E%3Ccircle cx='600' cy='88' r='5' fill='%23e9a23b' stroke='%232b2233' stroke-width='2.5'/%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(-52deg);
+    transform-origin: 50% 100%;
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era1-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 26%;
+    background-color: #e6d1b1;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='260' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cellipse cx='600' cy='116' rx='185' ry='68' fill='%238e3b6e' stroke='%232b2233' stroke-width='4'/%3E%3Cellipse cx='600' cy='116' rx='148' ry='52' fill='none' stroke='%23d9702f' stroke-width='10'/%3E%3Cellipse cx='600' cy='116' rx='112' ry='38' fill='%236b2d5c' stroke='%232b2233' stroke-width='3'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 18vmin,
+            rgb(43 34 51 / 0.1) 18vmin 18.25vmin
+        );
+    background-size:
+        100vw 100%,
+        18.25vmin 100%;
+    background-repeat: repeat-x, repeat-x;
+    background-position:
+        calc(var(--x, 0) * -0.9px * var(--k, 1)) 0,
+        calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(52deg);
+    transform-origin: 50% 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Mobilier ×0.8 : télé cathodique AV 1 sur meuble bois à gauche + lampadaire à droite */
+.era1-furniture {
+    position: absolute;
+    top: 14%;
+    bottom: 22%;
+    left: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='540' viewBox='0 0 1280 540' preserveAspectRatio='xMidYMax meet'%3E%3Cg id='tv-unit'%3E%3Crect x='110' y='412' width='186' height='98' rx='4' fill='%23c48a47' stroke='%232b2233' stroke-width='4'/%3E%3Crect x='122' y='424' width='78' height='74' fill='%23b57938' stroke='%232b2233' stroke-width='3'/%3E%3Ccircle cx='186' cy='461' r='5' fill='%232b2233'/%3E%3Crect x='212' y='424' width='72' height='74' fill='%239b642c' stroke='%232b2233' stroke-width='3'/%3E%3Crect x='224' y='438' width='6' height='46' rx='2' fill='%23fbf6ea'/%3E%3Crect x='238' y='444' width='6' height='40' rx='2' fill='%23fbf6ea'/%3E%3Crect x='252' y='434' width='6' height='50' rx='2' fill='%23fbf6ea'/%3E%3Crect x='266' y='448' width='6' height='36' rx='2' fill='%23fbf6ea'/%3E%3Crect x='122' y='282' width='164' height='130' rx='10' fill='%239b9aa3' stroke='%232b2233' stroke-width='4'/%3E%3Crect x='136' y='296' width='128' height='92' rx='6' fill='%232446a8' stroke='%232b2233' stroke-width='3.5'/%3E%3Ctext x='148' y='322' font-family='monospace' font-size='20' font-weight='bold' fill='%234de88e'%3EAV 1%3C/text%3E%3Ccircle cx='216' cy='400' r='4' fill='%23fbf6ea' stroke='%232b2233' stroke-width='2'/%3E%3Ccircle cx='232' cy='400' r='4' fill='%23fbf6ea' stroke='%232b2233' stroke-width='2'/%3E%3Ccircle cx='248' cy='400' r='4' fill='%23e9a23b' stroke='%232b2233' stroke-width='2'/%3E%3Crect x='286' y='306' width='22' height='96' rx='4' fill='%23797882' stroke='%232b2233' stroke-width='3.5'/%3E%3C/g%3E%3Cg id='lamp'%3E%3Cellipse cx='1076' cy='506' rx='44' ry='11' fill='%234a3f55' stroke='%232b2233' stroke-width='3.5'/%3E%3Crect x='1072' y='198' width='8' height='306' fill='%234a3f55' stroke='%232b2233' stroke-width='3'/%3E%3Cpath d='M1080 288 Q1094 294 1094 334' fill='none' stroke='%232b2233' stroke-width='3'/%3E%3Ccircle cx='1094' cy='338' r='5' fill='%23fbf6ea' stroke='%232b2233' stroke-width='2.5'/%3E%3Cpath d='M1022 152 L1130 152 L1106 202 L1046 202 Z' fill='%234a3f55' stroke='%232b2233' stroke-width='4'/%3E%3Cellipse cx='1076' cy='152' rx='54' ry='12' fill='%23fff1c9' stroke='%232b2233' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.8px * var(--k, 1)) 100%;
+}
