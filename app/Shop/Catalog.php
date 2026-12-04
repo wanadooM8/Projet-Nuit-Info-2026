@@ -83,6 +83,23 @@ final class Catalog
     }
 
     /**
+     * Réplique en boutique de l'objet d'une année : le souvenir du musée dont la provenance
+     * est cette salle (pas un simple « voir aussi »).
+     *
+     * @return array{slug: string, title: string}|null
+     */
+    public function replicaFor(int $year): ?array
+    {
+        foreach ($this->all() as $product) {
+            if ($product['source'] === 'musee' && $this->yearOf($product) === $year) {
+                return ['slug' => $product['slug'], 'title' => $product['title']];
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Visuel du produit : SVG de la boutique (ART-06) ou, pour un souvenir, celui de sa salle.
      *
      * @param  Product  $product

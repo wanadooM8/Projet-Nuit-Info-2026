@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Museum;
 use App\Http\Controllers\Controller;
 use App\Models\ExhibitVote;
 use App\Museum\ExhibitRepository;
+use App\Shop\Catalog;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,7 +17,10 @@ class CorridorController extends Controller
 {
     public const ARRIVAL_YEAR = 2026;
 
-    public function __construct(private readonly ExhibitRepository $exhibits) {}
+    public function __construct(
+        private readonly ExhibitRepository $exhibits,
+        private readonly Catalog $catalog,
+    ) {}
 
     public function home(Request $request): Response
     {
@@ -65,6 +69,7 @@ class CorridorController extends Controller
                     ...$exhibit->toArray(),
                     'era' => $this->exhibits->eraFor($detailYear)->id,
                     'malice' => $this->exhibits->maliceFor($detailYear),
+                    'replica' => $this->catalog->replicaFor($detailYear),
                 ];
             }),
         ]);
