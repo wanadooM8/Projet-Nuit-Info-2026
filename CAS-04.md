@@ -1,14 +1,14 @@
 ---
 id: CAS-04
 title: Cerveau IA de Kairo (LLM côté serveur, avec repli)
-status: todo
+status: in_progress
 priority: P1
 track: CAS
 assignee: agent
 deps: [HUM-03, FND-01]
 files: [app/Ai, config/services.php, tests/Feature/Ai]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 04:39
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Niveau 4 du défi Decathlon (et, plus tard, le casino s'il est relancé). Fourni
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:13 — gabriel : Feu vert (HUM-03 close) : suivre SPEC § 9.8 — Anthropic claude-haiku-5-5 via Http::, aucun paquet, AI_API_KEY/AI_MODEL/AI_TIMEOUT dans services.ai, repli sans clé obligatoire, tests avec Http::fake().
 - 2026-12-04 04:15 — gabriel : CHANGEMENT (remplace la note précédente) : l'équipe refuse l'IA générative. MascotBrain = phrases PRÉ-ÉCRITES uniquement (SPEC § 9.8) : aucun appel HTTP, aucune clé, aucune variable AI_*, rien dans config/services.php. bluffAbout/explainFor choisissent des textes dans des JSON de resources/content, de façon déterministe ; rankReviews par règles simples. Tests sans Http::fake().
+- 2026-12-04 04:39 — prise par ethan-claude-2
