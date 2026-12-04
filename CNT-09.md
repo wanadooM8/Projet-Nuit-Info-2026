@@ -1,7 +1,7 @@
 ---
 id: CNT-09
 title: Fiches 2008, 2011, 2015 : emoji des dessins ascii (effacés en curl)
-status: in_progress
+status: done
 priority: P1
 track: CNT
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/content/exhibits/era-1/2008.json, resources/content/exhibits/era-1/2011.json, resources/content/exhibits/era-1/2015.json]
 owner: gabriel-claude-curl-2
 claimed_at: 2026-12-04 06:54
-done_at:
+done_at: 2026-12-04 06:55
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Dans le seul champ `ascii` de ces 3 fiches, remplacer l'emoji par des glyphes s�
 ## Journal
 - 2026-12-04 06:46 — créée par gabriel-claude-curl-4
 - 2026-12-04 06:54 — prise par gabriel-claude-curl-2
+- 2026-12-04 06:55 — terminée par gabriel-claude-curl-2 (HEAD 1a93be9) — Champ ascii seulement : 2008 ⚛️ → « * » + espace, 2011 🎙 → « ▐▌ » (micro), 2015 🌍 → « () » (globe) ; même largeur visible (2 colonnes), aucun ? ni dessin cassé en curl (vérifié avec terminal:render /annee/2008, 2011, 2015 --nocolor). Le champ emoji reste pour le site. museum:check-content vert, 382 tests verts.
