@@ -178,7 +178,8 @@ final class MuseumYearScreen implements Screen
     }
 
     /**
-     * Commandes pour continuer la visite (bas de l'écran, vu en premier).
+     * Commandes pour continuer la visite (bas de l'écran, vu en premier). Libellés de 6 colonnes :
+     * avec l'URL publique, même la commande de vote tient sur sa ligne (80 colonnes pile).
      *
      * @return array<string, string>
      */
@@ -197,7 +198,7 @@ final class MuseumYearScreen implements Screen
         }
 
         $commands['≡ plan'] = "curl -sL {$root}/plan";
-        $commands['♥ voter'] = "curl -sL -d \"\" {$root}/annee/{$year}/vote";
+        $commands['♥ vote'] = "curl -sL -d \"\" {$root}/annee/{$year}/vote";
 
         return $commands;
     }

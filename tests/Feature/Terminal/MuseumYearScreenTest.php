@@ -127,6 +127,16 @@ class MuseumYearScreenTest extends TestCase
         $this->assertMatchesRegularExpression('#curl -sL -d "" \S+/annee/2012/vote#', $bottom);
     }
 
+    public function test_each_command_fits_on_its_line_with_the_public_url(): void
+    {
+        $content = (string) $this->assertTerminalScreen($this->getTerminal('https://projet-nuit-info.alwaysdata.net/annee/2012?nocolor'))->getContent();
+
+        $this->assertStringContainsString("  ◄ 2011  curl -sL https://projet-nuit-info.alwaysdata.net/annee/2011\n", $content);
+        $this->assertStringContainsString("  ► 2013  curl -sL https://projet-nuit-info.alwaysdata.net/annee/2013\n", $content);
+        $this->assertStringContainsString("  ≡ plan  curl -sL https://projet-nuit-info.alwaysdata.net/plan\n", $content);
+        $this->assertStringContainsString("  ♥ vote  curl -sL -d \"\" https://projet-nuit-info.alwaysdata.net/annee/2012/vote\n", $content);
+    }
+
     public function test_kairo_takes_over_the_era_band_from_malice_4(): void
     {
         $alert = Theme::sgr('alert', background: true);
