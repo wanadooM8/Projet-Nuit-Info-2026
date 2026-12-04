@@ -1,7 +1,7 @@
 ---
 id: HUM-03
 title: IA : vérifier les règles de l'édition, choisir le fournisseur LLM, fournir la clé
-status: in_progress
+status: done
 priority: P1
 track: HUM
 assignee: human
@@ -9,7 +9,7 @@ deps: []
 files: []
 owner: gabriel
 claimed_at: 2026-12-04 04:13
-done_at:
+done_at: 2026-12-04 04:13
 ---
 
 ## Contexte
@@ -27,3 +27,4 @@ Le défi CGI exige une composante IA utile ; le défi Decathlon (niveau 4) aussi
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:13 — prise par gabriel
+- 2026-12-04 04:13 — terminée par gabriel — Décision (SPEC § 9.8) : Anthropic, modèle claude-haiku-5-5, client HTTP de Laravel, AUCUN paquet ajouté. Variables : AI_API_KEY (vide par défaut), AI_MODEL, AI_TIMEOUT=4, dans config/services.php sous services.ai. CAS-04 peut démarrer : repli déterministe obligatoire, le site marche sans clé. Règlement IA 2026 non trouvé en ligne : usage d'IA déclaré dans le README (OPS-06). Reste à un humain : créer la clé avec plafond de dépense et la poser dans le .env du serveur (facultatif).
