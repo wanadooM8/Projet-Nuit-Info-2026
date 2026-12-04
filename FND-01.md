@@ -30,3 +30,4 @@ Toutes les vues (web Inertia ET terminal curl) lisent le contenu via ce reposito
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:25 — prise par mateo-antigravity-1
+- 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit : noms d'époques = « L'écran partout », « Tout en réseau », « La ville qui cultive », « La Terre réparée » (design.md §5), bornes inchangées.
