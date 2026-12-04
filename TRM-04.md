@@ -1,14 +1,14 @@
 ---
 id: TRM-04
 title: Écran plan /plan : frise 2006 → 2046
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-01, FND-01]
 files: [app/Terminal/Screens/MuseumMapScreen.php, tests/Feature/Terminal/MuseumMapScreenTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:34
 done_at:
 ---
 
@@ -24,3 +24,4 @@ Troisième écran du parcours, et le plus « panache » en statique.
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:34 — prise par gabriel-claude-2
