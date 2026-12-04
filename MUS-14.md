@@ -1,7 +1,7 @@
 ---
 id: MUS-14
 title: Décor cohérent hors du couloir (aide, plan, erreurs)
-status: in_progress
+status: done
 priority: P2
 track: MUS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [MUS-02]
 files: [resources/js/components/eras/index.tsx]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 05:15
-done_at:
+done_at: 2026-12-04 05:15
 ---
 
 ## Contexte
@@ -21,3 +21,4 @@ Hors du couloir (/aide, /plan, pages d'erreur), personne n'appelle setBackdropX 
 ## Journal
 - 2026-12-04 05:14 — créée par ethan-claude-2
 - 2026-12-04 05:15 — prise par gabriel-claude-2
+- 2026-12-04 05:15 — terminée par gabriel-claude-2 (HEAD e33db3c) — Déjà fait par la passe qualité 3f75e82 : EraBackdrop suit currentYear de la page (2026 par défaut → époque 3) tant que le couloir n'a pas publié de position ; vérifié sur /plan. Les pages d'erreur sans currentYear affichent donc l'époque 3, comme l'étiquette.
