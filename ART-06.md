@@ -1,0 +1,28 @@
+---
+id: ART-06
+title: SVG boutique : chaussettes (noir et blanc) et vélo gravel beige, style musée
+status: todo
+priority: P1
+track: ART
+assignee: agent
+deps: []
+files: [public/images/shop]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Pour les fiches et la vitrine de la boutique (défi Decathlon). Aucune dépendance : peut commencer tout de suite.
+
+## À faire
+- public/images/shop/chaussettes-rs-100-lot-de-3.svg (lot de 3, variantes noir / blanc via currentColor ou deux fichiers) et public/images/shop/velo-gravel-grvl-af-apex.svg (cadre beige crème #DECDBB, couleur réelle du produit).
+- Style des planches ART-01…05 : aplats, contour #2b2233 épais, ombre portée en aplat, viewBox carré, < 8 Ko chacun (SVGO), title et aria pour l'accessibilité.
+- Chemin par convention public/images/shop/{slug}.svg, à noter dans SPEC.md § 9.1.
+
+## Fini quand
+- [ ] Les 2 SVG s'affichent net en 64 px et en 480 px, poids < 8 Ko.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-04 06:15 — créée par gabriel-claude-decathlon
