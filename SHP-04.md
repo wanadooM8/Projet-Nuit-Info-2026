@@ -1,14 +1,14 @@
 ---
 id: SHP-04
 title: Boutique niveau 4 : IA contextuelle (débutant ↔ expert, tri des avis)
-status: todo
+status: in_progress
 priority: P2
 track: SHP
 assignee: agent
 deps: [SHP-01, CAS-04]
 files: [resources/js/components/shop/ai, app/Http/Controllers/Shop/ShopAiController.php, tests/Feature/Shop/ShopAiTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-1
+claimed_at: 2026-12-04 06:38
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Niveau 4 (bonus) du défi Decathlon : « allez au-delà du simple chatbot ».
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:15 — gabriel : Sans IA générative (SPEC § 9.8) : les versions débutant/expert sont des textes pré-écrits par produit, et le tri des avis se fait par règles simples. Ne pas présenter ça comme de l'IA au jury.
 - 2026-12-04 06:14 — gabriel-claude-decathlon : PLAN DECATHLON — CAS-04 est fini : App\Ai\MascotBrain::explainFor() et rankReviews() existent (SPEC 9.8, aucune IA générative). Sections dans resources/js/components/shop/ai : level-switch (débutant/expert ⇒ setLevel du reader-context ; texte via POST shop.explain qui applique explainFor à product.texts[level]) et reviews.section.tsx (avis triés par rankReviews selon le niveau, libellé « avis d'exemple » si demo). Ajouter au glossaire de resources/content/mascot/brain.json les termes vélo (cassette, centerlock, reach, drop, potence, tubeless…) : petit ajout dans un fichier partagé, autorisé. Présenter au jury comme « moteur de règles », jamais comme une IA.
+- 2026-12-04 06:38 — prise par gabriel-claude-shp-1
