@@ -27,3 +27,4 @@ Niveau 4 du défi Decathlon (et, plus tard, le casino s'il est relancé). Fourni
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:13 — gabriel : Feu vert (HUM-03 close) : suivre SPEC § 9.8 — Anthropic claude-haiku-5-5 via Http::, aucun paquet, AI_API_KEY/AI_MODEL/AI_TIMEOUT dans services.ai, repli sans clé obligatoire, tests avec Http::fake().
