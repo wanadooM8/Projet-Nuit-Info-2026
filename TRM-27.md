@@ -1,14 +1,14 @@
 ---
 id: TRM-27
 title: Live 5/8 : commandes tapées, Kairo qui répond, ls, cat kairo.txt, Konami
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-23, TRM-13]
 files: [app/Http/Controllers/Live/CommandController.php, app/Terminal/Live/CommandInterpreter.php, app/Terminal/Live/Konami.php, resources/content/mascot/lines.json, tests/Feature/Live/LiveCommandTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-1
+claimed_at: 2026-12-04 07:06
 done_at:
 ---
 
@@ -22,3 +22,4 @@ Spec : docs/superpowers/specs/2026-12-04-curl-live-design.md (à lire en entier 
 
 ## Journal
 - 2026-12-04 06:05 — créée par ethan-claude-1
+- 2026-12-04 07:06 — prise par gabriel-claude-curl-1
