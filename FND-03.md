@@ -7,7 +7,7 @@ track: FND
 assignee: agent
 deps: []
 files: [resources/css]
-owner: 
+owner:
 claimed_at:
 done_at:
 ---
@@ -29,3 +29,4 @@ Palettes et ambiance de chaque époque : design.md §4, §5 et §9 (fait loi). D
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §5 (palettes par époque, couleur d'époque, plaques laiton/cyan/crème) et §9 : une seule police, Instrument Sans (déjà chargée), plus Share Tech Mono/Dela Gothic/Zen.
