@@ -322,18 +322,16 @@ Répliques ≤ 140 caractères.
 bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de saisie et sont désactivables
 (WCAG 2.1.4).
 
-### 9.8 IA générative côté serveur (CAS-04, SHP-04)
+### 9.8 « Cerveau » de Kairo : phrases pré-écrites, sans IA générative (CAS-04, SHP-04)
 
-- Fournisseur : **Anthropic**, modèle par défaut **`claude-haiku-5-5`** (rapide et sobre), appelé avec le
-  client HTTP de Laravel (`Http::`). **Aucun paquet ajouté.**
-- Variables d'environnement : `AI_API_KEY` (vide par défaut), `AI_MODEL` (`claude-haiku-5-5`),
-  `AI_TIMEOUT` (4 secondes), lues dans `config/services.php` sous `services.ai`. La clé n'est **jamais**
-  commitée : seulement dans le `.env` local et celui du serveur.
-- **Sans clé, ou en cas d'erreur ou de dépassement du délai, le site marche à l'identique** grâce aux textes
-  pré-écrits (repli déterministe). C'est le comportement par défaut en CI et en production tant que la clé
-  n'est pas posée.
+- **Décision d'équipe : aucun appel à un modèle d'IA.** Pas de fournisseur, pas de clé API, pas de variable
+  d'environnement, pas de requête réseau sortante.
+- `App\Ai\MascotBrain` choisit et assemble des **textes écrits à l'avance** (fichiers JSON dans
+  `resources/content`), selon l'objet, l'année, le niveau de malice et, pour la boutique, le niveau
+  débutant ↔ expert. Le choix est **déterministe** (même entrée, même sortie), donc facile à tester.
+- Le tri des avis (`rankReviews`) se fait par règles simples (mots-clés, longueur, note), sans IA.
 
-## 10. Décisions (HUM-01, HUM-03, HUM-06 — 4 décembre 2026)
+## 10. Décisions (HUM-01, HUM-03, HUM-04, HUM-06 — 4 décembre 2026)
 
 - **Nom** : « Le Musée des Réussites » ; **mascotte** : Kairo, le sablier à pixels de la planche ART-05.
 - **Collection** : la liste du § 5 fait foi. L'objet 2025 est choisi et vérifié par CNT-02, qui met le
@@ -341,9 +339,9 @@ bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de s
 - **Finale 2046** : validée telle que décrite au § 6 (3 questions avec indices, toujours sautable).
 - **Prototype `musee-v3.html`** : il n'est pas disponible, on s'en passe. Pour le mouvement, `design.md` et le
   couloir déjà porté par MUS-01 font foi.
-- **IA** : voir § 9.8. Le règlement officiel 2026 sur l'usage de l'IA n'a pas pu être vérifié, donc on
-  choisit l'option prudente : le site ne **dépend** jamais de l'IA, et l'usage d'outils d'IA (agents de code
-  et IA de Kairo) est **déclaré** dans le README de rendu (OPS-06).
+- **IA de Kairo** : **pas d'IA générative**, uniquement des phrases pré-écrites (voir § 9.8). Le README de
+  rendu (OPS-06) déclare seulement l'usage d'agents de code pendant le développement.
+- **Défis** : l'équipe est inscrite aux défis visés (HUM-04).
 - **Casino (défi CGI)** : reste **en pause** (décision d'équipe antérieure, inchangée).
 - URL publique alwaysdata : **https://projet-nuit-info.alwaysdata.net** (déployée à chaque push sur `master`
   si la CI passe ; base SQLite persistante hors du dossier déployé, migrations lancées au déploiement).
