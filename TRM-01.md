@@ -1,14 +1,14 @@
 ---
 id: TRM-01
 title: Moteur terminal : détection de curl + rendu texte 80 colonnes
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal, app/Http/Middleware/ServeTerminalClients.php, bootstrap/app.php, tests/Concerns, tests/Feature/Terminal/TerminalEngineTest.php]
-owner:
-claimed_at:
+owner: ethan-claude-1
+claimed_at: 2026-12-04 03:32
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Défi « curl-moi ça » (prioritaire) : `curl -sL --max-time 10 https://site` r
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:32 — prise par ethan-claude-1
