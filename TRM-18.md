@@ -1,14 +1,14 @@
 ---
 id: TRM-18
 title: Curl joli : la salle (vitrine-podium et plaque côte à côte, frise, Kairo, navigation)
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: [TRM-10, TRM-11, TRM-12, TRM-13, TRM-14]
 files: [app/Terminal/Screens/MuseumYearScreen.php, tests/Feature/Terminal/MuseumYearScreenTest.php, tests/Feature/Terminal/VitrineAsciiTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-4
+claimed_at: 2026-12-04 06:47
 done_at:
 ---
 
@@ -74,3 +74,4 @@ Maquette indicative (sans couleurs) :
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:47 — prise par gabriel-claude-curl-4
