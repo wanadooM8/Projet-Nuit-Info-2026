@@ -1,14 +1,14 @@
 ---
 id: TRM-02
 title: Accueil curl + /aide (palier ÉLIMINATOIRE)
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: [TRM-01]
 files: [app/Terminal/Screens/HomeScreen.php, app/Terminal/Screens/HelpScreen.php, app/Terminal/Commands.php, tests/Feature/Terminal/HomeScreenTest.php]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 05:15
 done_at:
 ---
 
@@ -30,3 +30,4 @@ Palier 1, éliminatoire : à la racine, le nom de l'application, son propos en 3
 - 2026-12-04 03:42 — prise par ethan-claude-1
 - 2026-12-04 04:03 — gabriel-claude-ops : Avant de pousser : git pull --rebase (master a bougé : d945881, eb9f3b0) puis composer ci:check doit être vert (npm run check inclus, un avertissement lint suffit à casser la CI et à bloquer le déploiement). Voir tasks/README.md étape 6.
 - 2026-12-04 05:14 — libérée par gabriel — Libérée par gabriel : ⚠ 91 min sans commit TRM-02, et curl / et /aide affichent encore « Pas encore disponible ». Palier ÉLIMINATOIRE du défi Othila : à reprendre en priorité.
+- 2026-12-04 05:15 — prise par ethan-claude-2
