@@ -237,13 +237,21 @@ Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePag
 
 - Le jury tape `curl -sL --max-time 10 https://<site>` : réponse `text/plain; charset=utf-8`, **≤ 80 colonnes**,
   couleurs ANSI permises, < 10 s, aucune balise HTML, aucune authentification.
-- Détection : User-Agent `curl/`, `Wget`, `HTTPie`… ; `?format=txt` force le texte (pour tester au navigateur),
-  `?format=html` force le web ; jamais pour une requête `X-Inertia`.
-- Mécanisme : le middleware `ServeTerminalClients` laisse la route s'exécuter (effets de bord compris), puis,
-  pour un client terminal, remplace la réponse par l'écran `App\Terminal\Screens\{NomDeRouteEnStudly}Screen`
+- Détection (`App\Terminal\TerminalClient::detect`) : User-Agent `curl/`, `Wget`, `HTTPie`, `xh`… ou
+  `Accept: text/plain` ; `?format=txt` force le texte (pour tester au navigateur), `?format=html` force le web ;
+  jamais pour une requête `X-Inertia`. `?nocolor` (ou `NO_COLOR` côté serveur) coupe les couleurs.
+- Mécanisme : le middleware **global** `ServeTerminalClients` laisse la route s'exécuter (effets de bord compris),
+  puis, pour un client terminal, remplace la réponse par l'écran `App\Terminal\Screens\{NomDeRouteEnStudly}Screen`
   (`museum.year` → `MuseumYearScreen`). **Aucun registre partagé** : créer la classe suffit.
+    - Un écran implémente `App\Terminal\Screen::render(Request $request, Response $original): string|Response` ;
+      une chaîne est servie en `text/plain; charset=utf-8` avec le statut de `$original`.
+    - Statut ≥ 400 (404 compris) ⇒ `Fallback\ErrorScreen` ; route sans écran ⇒ `Fallback\UnavailableScreen` ;
+      redirection sans écran ⇒ conservée (curl `-L` la suit) avec un corps texte ; écran qui plante ⇒ 500 texte.
+    - Rendu : `App\Terminal\Canvas` (`wrap`, `center`, `box`, `table`, `rule`, `title`, `style`, `render`) mesure
+      la largeur visible (ANSI ignoré, emoji = 2 colonnes) ; `render()` garantit ≤ 80 colonnes.
+    - Tests : trait `Tests\Concerns\InteractsWithTerminal` (`getTerminal`, `postTerminal`, `assertTerminalScreen`).
 - Les POST d'un client terminal sont exemptés de CSRF (eux seulement) et restent limités en débit.
-- Réponses `Vary: User-Agent, Accept` (sinon un cache servirait du texte aux navigateurs).
+- Toutes les réponses portent `Vary: User-Agent, Accept` (sinon un cache servirait du texte aux navigateurs).
 
 ### 9.5 Événements front (`resources/js/lib/events.ts`)
 
