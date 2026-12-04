@@ -7,11 +7,11 @@ use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
-    public function test_home_page_renders_the_welcome_component(): void
+    public function test_home_page_renders_the_corridor(): void
     {
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertInertia(fn (Assert $page) => $page->component('welcome'));
+        $response->assertInertia(fn (Assert $page) => $page->component('museum/corridor'));
     }
 }
