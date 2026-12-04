@@ -1,7 +1,7 @@
 ---
 id: TRM-21
 title: Curl joli : écran de vote et écrans d'erreur (404, indisponible)
-status: in_progress
+status: done
 priority: P1
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-10, TRM-11, TRM-12, TRM-13]
 files: [app/Terminal/Screens/MuseumVoteScreen.php, app/Terminal/Fallback/ErrorScreen.php, app/Terminal/Fallback/UnavailableScreen.php, tests/Feature/Terminal/VoteFromTerminalTest.php, tests/Feature/Terminal/TerminalEngineTest.php]
 owner: gabriel-claude-curl-1
 claimed_at: 2026-12-04 06:47
-done_at:
+done_at: 2026-12-04 06:53
 ---
 
 ## Contexte
@@ -56,3 +56,46 @@ Maquette indicative (sans couleurs) :
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:47 — prise par gabriel-claude-curl-1
+- 2026-12-04 06:53 — terminée par gabriel-claude-curl-1 (HEAD 91ecd29) — Fait (91ecd29). Vote : Band::plain love/ink « ♥ Vote enregistré · {année} · ♥ n », grand ♥ (11×5, fg:love) à côté de « Vote enregistré · {année} », titre, « Nouveau total pour {année} : n ♥ » et rang (« 3e salle la plus aimée sur 41 », « La salle la plus aimée des 41 », « (ex æquo) »), Kairo::says(success.vote), Timeline, CommandList (salle, plan). Erreurs : statut en BigDigits (cream sur ink), /annee/1999 et /1999 → salle 2006, /2050 et /annee/2050/vote → 2046, année valide mal adressée → sa salle, GET sur /vote (405) → la commande avec -d "" ; titres épinglés gardés ; écran de secours si le rendu plante (le middleware fait new ErrorScreen). Indisponible (/boutique) : même style + l'adresse navigateur. Regardés en 256, 16 et sans couleurs, fond clair et sombre (vote, 404 1999/2050, 405, 429, /boutique). Choix : Kairo dit sur les erreurs des répliques écrites pour le terminal, car toutes celles de error.not-found parlent de la touche M du site (incohérent en curl) ; à ajouter un jour dans lines.json (ex. terminal.not-found). Piège : assertSee échappe ' et " (passer false).
+Vote ?nocolor :
+```text
+ ♥ Vote enregistré                                                   2030 · ♥ 2
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+   ▄██▄ ▄██▄      Vote enregistré · 2030
+  ███████████     Le vaccin universel contre la grippe
+  ▀█████████▀     Nouveau total pour 2030 : 2 ♥
+    ▀█████▀       2e salle la plus aimée sur 41
+      ▀█▀
+
+███████
+ ▀▓▓▓▀   ┌─ Kairo · malicieuse ─────────────────────────────────────────────┐
+ █¬_¬█  ◄│ Vote enregistré. J'ai juste ajusté légèrement le total, pour ton │
+ ▄▓▓▓▄   │ bien. Je plaisante.                                              │
+███████  └──────────────────────────────────────────────────────────────────┘
+
+2006 ════════════════════♦═══●════════════════ 2046  ● vous êtes en 2030
+     └── 1 ───┘└── 2 ───┘╚══ 3 ═══╝└─── 4 ───┘       ♦ arrivée en 2026
+
+  Salle 2030  curl -sL http://localhost:8000/annee/2030
+  Le plan     curl -sL http://localhost:8000/plan
+```
+404 ?nocolor (/annee/1999) :
+```text
+ Salle introuvable · 404                   Le Musée des Réussites · 2006 → 2046
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+   █ █ █▀█ █ █   Il n'y a pas de salle 1999 : le musée commence en 2006. La
+   ▀▀█ █ █ ▀▀█   salle la plus proche est juste en dessous.
+     ▀ ▀▀▀   ▀
+
+███████
+ ▀▓▓▓▀   ┌─ Kairo · serviable ─────────────────────────────────────────────────┐
+ █^_^█  ◄│ 1999 ? Pas dans ma collection. Essaie 2006 : c'est la salle la plus │
+ ▄▓▓▓▄   │ proche.                                                             │
+███████  └─────────────────────────────────────────────────────────────────────┘
+
+  Salle 2006  curl -sL http://localhost:8000/annee/2006
+  Accueil     curl -sL http://localhost:8000
+  Aide        curl -sL http://localhost:8000/aide
+```
