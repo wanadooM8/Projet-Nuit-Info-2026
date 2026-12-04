@@ -1,14 +1,14 @@
 ---
 id: SHP-12
 title: Fiche objet : prop replica depuis catalog.json
-status: todo
+status: in_progress
 priority: P2
 track: SHP
 assignee: agent
 deps: [SHP-01]
 files: [app/Http/Controllers/MuseumController.php, tests/Feature/Shop/ReplicaTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-1
+claimed_at: 2026-12-04 06:40
 done_at:
 ---
 
@@ -20,3 +20,4 @@ La fiche détail d'un objet (exhibit-detail) affiche « La réplique est en bout
 
 ## Journal
 - 2026-12-04 06:30 — créée par gabriel-claude-shp-3
+- 2026-12-04 06:40 — prise par gabriel-claude-shp-1
