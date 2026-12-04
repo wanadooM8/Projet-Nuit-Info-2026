@@ -1,7 +1,7 @@
 ---
 id: SHP-09
 title: Écosystème : accessoires contextuels et Seconde Vie (niveau 2)
-status: in_progress
+status: done
 priority: P2
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: [SHP-01]
 files: [resources/js/components/shop/ecosystem]
 owner: gabriel-claude-shp-2
 claimed_at: 2026-12-04 06:39
-done_at:
+done_at: 2026-12-04 06:42
 ---
 
 ## Contexte
@@ -27,3 +27,4 @@ Défi Decathlon, niveau 2 « créativité UX et écosystème sportif ». Section
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:39 — prise par gabriel-claude-shp-2
+- 2026-12-04 06:42 — terminée par gabriel-claude-shp-2 (HEAD ee73bcf) — components/shop/ecosystem : accessories.section (technical : choix de sortie boucle/bikepacking/boue ⇒ recommandations ; chambre à air et pompe à manomètre générées depuis data.terrain réel, sans réf ni prix inventés ; autres profils : items du catalogue ; salles du musée à part « Dans le musée ») ; second-life.section (tips + garanties et 3 gestes de workshop si présents + composition et fin de vie climate si présents). links.ts : itemHref (slug ⇒ shop.show, /annee/AAAA ⇒ museum.year). Note : sur le vélo, les garanties apparaissent aussi dans workshop (SHP-07) : doublon assumé, à retirer d'un côté si besoin.
