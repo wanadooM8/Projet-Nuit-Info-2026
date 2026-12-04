@@ -7,7 +7,7 @@ track: MUS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/components/year-menu]
-owner: 
+owner:
 claimed_at:
 done_at:
 ---
@@ -28,3 +28,4 @@ Décision d'équipe : un menu classique plutôt qu'une machine à remonter le te
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §6.1/§6.2 : le menu s'ouvre depuis l'étiquette d'époque en haut à gauche ; ajouter le cadran 06/16/26/36 en haut à droite et les boutons ← → en bas à gauche (SPEC.md §7 mis à jour).
