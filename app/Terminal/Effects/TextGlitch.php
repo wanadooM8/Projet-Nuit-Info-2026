@@ -3,27 +3,22 @@
 namespace App\Terminal\Effects;
 
 use App\Terminal\Canvas;
+use App\Terminal\Ui\Band;
 
 /**
- * Corruption progressive du texte en terminal selon la malice de Kairo (TRM-06).
- *
- * Préserve les séquences ANSI et la largeur en colonnes tout en gardant le texte lisible.
+ * Glitch du **décor** en terminal quand Kairo prend la main (malice ≥ 4, design.md § 5 et § 12) :
+ * les traits des cadres et les murs se cassent en `▓▒░`, jamais les lettres, pour que le texte reste
+ * lisible (et bien lu par les lecteurs d'écran). Les séquences SGR et la largeur en colonnes sont
+ * préservées ; même graine, même sortie.
  */
 final class TextGlitch
 {
-    /** @var array<string, string> */
-    private const GLYPHS = [
-        'a' => '@',
-        'e' => '3',
-        'i' => '1',
-        'o' => '0',
-        's' => '$',
-        't' => '+',
-        'A' => '4',
-        'E' => '€',
-        'O' => '0',
-        'S' => '5',
-    ];
+    /** Glyphes de décor que la malice peut casser. */
+    private const DECOR = ['─', '│', '┌', '┐', '└', '┘', '├', '┤', '┬', '┴', '┼', '═', '║', '╔', '╗', '╚', '╝', '╠', '╣',
+        '╦', '╩', '╬', '▀', '▄', '█', '▌', '▐', '░', '▒', '▓', '■', '▬'];
+
+    /** Débris qui remplacent un glyphe de décor cassé. */
+    private const DEBRIS = ['▓', '▒', '░', ' '];
 
     public static function corrupt(string $text, int $malice, int $seed = 0): string
     {
@@ -37,9 +32,9 @@ final class TextGlitch
             return $text;
         }
 
-        $rate = $malice >= 5 ? 7 : 15;
+        $rate = $malice >= 5 ? 3 : 5;
         $out = '';
-        $position = $seed;
+        $position = 0;
 
         foreach ($parts as $part) {
             if (str_starts_with($part, "\e[")) {
@@ -48,16 +43,15 @@ final class TextGlitch
                 continue;
             }
 
-            $chars = mb_str_split($part, 1, 'UTF-8');
-
-            foreach ($chars as $char) {
-                $position++;
-
-                if (isset(self::GLYPHS[$char]) && (($position * 31 + $malice * 17) % $rate === 0)) {
-                    $out .= self::GLYPHS[$char];
-                } else {
+            foreach (mb_str_split($part, 1, 'UTF-8') as $char) {
+                if (! in_array($char, self::DECOR, true)) {
                     $out .= $char;
+
+                    continue;
                 }
+
+                $noise = crc32($seed.':'.$position++);
+                $out .= $noise % $rate === 0 ? self::DEBRIS[intdiv($noise, $rate) % count(self::DEBRIS)] : $char;
             }
         }
 
@@ -65,15 +59,12 @@ final class TextGlitch
     }
 
     /**
-     * Bandeau affiché lorsque Kairo prend le contrôle du terminal en 2046 (malice 5).
+     * Bandeau inversé de 2046 (malice 5) : la machine parle, au rouge du terminal (`alert`).
      *
      * @return list<string>
      */
     public static function takeoverBanner(Canvas $canvas): array
     {
-        return $canvas->box([
-            $canvas->center($canvas->style('KAIRO · PRISE DE CONTRÔLE DU TERMINAL', 'bold red')),
-            $canvas->center($canvas->style('Plus de guide aimable. Ici, c\'est moi.', 'red')),
-        ], '2046 · SYSTÈME');
+        return Band::plain($canvas, 'KAIRO A PRIS LE TERMINAL', '2046 · malice 5/5', 'alert', 'cream');
     }
 }

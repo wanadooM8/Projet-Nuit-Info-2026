@@ -4,17 +4,35 @@ namespace App\Terminal\Screens;
 
 use App\Museum\ExhibitRepository;
 use App\Terminal\Canvas;
+use App\Terminal\Commands;
 use App\Terminal\Effects\TextGlitch;
 use App\Terminal\Screen;
+use App\Terminal\Ui\Band;
+use App\Terminal\Ui\CommandList;
+use App\Terminal\Ui\Kairo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Présentation de Kairo en ASCII (`/mascotte`), humeur selon `?annee=`.
+ * Kairo en terminal (`/mascotte`, design.md § 12) : le grand sprite et sa bulle (`terminal.greeting`),
+ * humeur selon `?annee=`, puis son évolution sur la frise 2006 → 2046 et les commandes.
  */
 final class MascotScreen implements Screen
 {
+    /**
+     * Première année de chaque humeur (table de malice de resources/content/eras.json) et son visage.
+     *
+     * @var array<int, array{0: int, 1: string}>
+     */
+    private const MOODS = [
+        0 => [2006, '^_^'],
+        1 => [2016, '^_~'],
+        2 => [2026, '¬_¬'],
+        3 => [2036, 'ò_ó'],
+        4 => [2042, 'Ò_Ó'],
+        5 => [2046, '×_×'],
+    ];
+
     public function __construct(private readonly ExhibitRepository $exhibits) {}
 
     public function render(Request $request, Response $original): Response
@@ -22,49 +40,26 @@ final class MascotScreen implements Screen
         $canvas = Canvas::forRequest($request);
         $year = $this->resolveYear($request);
         $malice = $this->exhibits->maliceFor($year);
-        $root = $request->root();
+        $era = $this->exhibits->eraFor($year)->id;
+        $greeting = Kairo::line('terminal.greeting', $malice, ['year' => $year])
+            ?? 'Bonjour ! Je suis Kairo, votre guide dans le Musée des Réussites.';
 
-        [$mood, $color, $face] = $this->mood($malice);
-        $greeting = str_replace('{year}', (string) $year, $this->greeting($malice));
-
-        if ($malice >= 4) {
-            $greeting = TextGlitch::corrupt($greeting, $malice, $year);
-        }
-
-        $art = [
-            '      .─────────.      ',
-            '      │ ░░░░░░░ │      ',
-            '       ╲  ░░░  ╱       ',
-            '     ┌──┴─────┴──┐     ',
-            "     │  {$face}  │     ",
-            '     └──┬─────┬──┘     ',
-            '       ╱  ▓▓▓  ╲       ',
-            '      │ ▓▓▓▓▓▓▓ │      ',
-            '      `─────────\'      ',
-        ];
-
-        $styledArt = array_map(
-            static fn (string $line): string => $canvas->center($canvas->style($line, $color)),
-            $art,
-        );
+        $lines = $malice >= 5
+            ? TextGlitch::takeoverBanner($canvas)
+            : Band::plain($canvas, 'KAIRO, LE GUIDE DU MUSÉE', "{$year} · malice {$malice}/5", "era{$era}", "era{$era}-on");
 
         $lines = [
+            ...$lines,
             '',
-            $canvas->title("KAIRO · {$mood}"),
-            $canvas->center($canvas->style("Année observée : {$year} (malice {$malice}/5)", 'gray')),
+            ...Kairo::says($canvas, $greeting, $malice, Canvas::WIDTH, 'grand'),
             '',
-            ...$styledArt,
+            ...$this->evolution($canvas, $malice),
             '',
-            ...$canvas->box($canvas->wrap($greeting, Canvas::WIDTH - 4), 'Kairo'),
-            '',
-            $canvas->rule('─'),
-            $canvas->bold('Commandes'),
-            '  → Visiter la salle :',
-            '    '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
-            '  ✦ Voyage animé :',
-            '    '.$canvas->style("curl -sL {$root}/voyage/{$year}", 'magenta'),
-            '  ☰ Plan du musée :',
-            '    '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
+            ...CommandList::render($canvas, [
+                "La salle {$year}" => Commands::curl(['method' => 'GET', 'path' => "/annee/{$year}"]),
+                'Le voyage' => Commands::curl(['method' => 'GET', 'path' => "/voyage/{$year}"]),
+                'Le plan' => Commands::curl(['method' => 'GET', 'path' => '/plan']),
+            ]),
             '',
         ];
 
@@ -85,43 +80,29 @@ final class MascotScreen implements Screen
     }
 
     /**
-     * @return array{0: string, 1: string, 2: string}
+     * « 2006 ^_^ ── 2016 ^_~ ── … ── 2046 ×_× », l'humeur de l'année en bandeau (entre crochets sans couleurs).
+     *
+     * @return list<string>
      */
-    private function mood(int $malice): array
+    private function evolution(Canvas $canvas, int $malice): array
     {
-        return match (true) {
-            $malice <= 0 => ['serviable', 'cyan', '^ ‿ ^'],
-            $malice === 1 => ['taquine', 'green', '• ‿ ~'],
-            $malice === 2 => ['malicieuse', 'yellow', '- ‿ -'],
-            $malice === 3 => ['sournoise', 'magenta', '¬ ‿ ¬'],
-            $malice === 4 => ['menaçante', 'red', '▸ ︵ ◂'],
-            default => ['PRISE DE CONTRÔLE', 'bold red', '! _ !'],
-        };
-    }
+        $segments = [];
 
-    private function greeting(int $malice): string
-    {
-        $fallback = 'Bonjour ! Je suis Kairo, votre guide dans le Musée des Réussites.';
-        $path = resource_path('content/mascot/lines.json');
+        foreach (self::MOODS as $level => [$moodYear, $face]) {
+            if ($level !== $malice) {
+                $segments[] = $canvas->style(" {$moodYear} {$face} ", 'dim');
 
-        if (! File::isFile($path)) {
-            return $fallback;
+                continue;
+            }
+
+            $era = $this->exhibits->eraFor($moodYear)->id;
+            $style = $level >= 5 ? 'bold fg:cream bg:alert' : "bold fg:era{$era}-on bg:era{$era}";
+            $segments[] = $canvas->style($canvas->colors ? " {$moodYear} {$face} " : "[{$moodYear} {$face}]", $style);
         }
 
-        $decoded = json_decode((string) File::get($path), true);
-
-        if (! is_array($decoded)) {
-            return $fallback;
-        }
-
-        $bucket = $decoded['terminal']['greeting'][(string) $malice] ?? null;
-
-        if (! is_array($bucket) || $bucket === []) {
-            return $fallback;
-        }
-
-        $candidates = array_values(array_filter($bucket, 'is_string'));
-
-        return $candidates[0] ?? $fallback;
+        return [
+            $canvas->bold(' Kairo au fil du temps'),
+            $canvas->center(implode($canvas->style('──', 'dim'), $segments)),
+        ];
     }
 }
