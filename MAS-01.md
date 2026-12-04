@@ -1,14 +1,14 @@
 ---
 id: MAS-01
 title: Mascotte : composant d'interface accessible + réglages
-status: todo
+status: in_progress
 priority: P0
 track: MAS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/components/mascot]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:40
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Défi CESI (prioritaire) — exigences : SPEC.md §6. Visuel : ART-05 (utiliser 
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:40 — prise par gabriel-claude-1
