@@ -1,0 +1,216 @@
+/*
+ * Calques d'époque en parallaxe — design.md §2, §3.1, §3.2.
+ * Seule la variable `--x` (px) bouge ; chaque calque la multiplie par son facteur.
+ * `--k` coupe le mouvement en reduced-motion (le fondu d'époque, lui, reste).
+ */
+.era-backdrop {
+    --k: 1;
+    --ink: #2b2233;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .era-backdrop {
+        --k: 0;
+    }
+}
+
+.era-backdrop .wl {
+    position: absolute;
+    inset: 0;
+    will-change: opacity;
+}
+
+.era-backdrop .wl[data-hidden="true"] {
+    visibility: hidden;
+}
+
+.era-backdrop .wl-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+/* Vue extérieure ×0.2 */
+.wl-outside {
+    top: 0;
+    bottom: 0;
+    background-image: var(--outside);
+    background-size: 120vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.2px * var(--k)) 0;
+}
+
+/* Mur du fond ×0.5 */
+.wl-wall {
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-color: var(--wall);
+    background-image: var(--wall-pattern);
+    background-size: var(--wall-size, 12vmin 12vmin);
+    background-position: calc(var(--x, 0) * -0.5px * var(--k)) 0;
+    border: 0.4vmin solid var(--ink);
+}
+
+/* Murs latéraux en biais (fixes) */
+.wl-side {
+    top: 0;
+    bottom: 0;
+    width: 13%;
+    background: var(--side);
+}
+.wl-side-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 14%, 100% 74%, 0 100%);
+}
+.wl-side-r {
+    left: auto;
+    right: 0;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 74%);
+}
+
+/* Plafond et sol en perspective ×0.9 */
+.wl-ceiling,
+.wl-floor {
+    height: 14%;
+    background-image: var(--strip);
+    background-size: var(--strip-size, 18vmin 100%);
+    transform-style: flat;
+}
+.wl-ceiling {
+    top: 0;
+    background-color: var(--ceiling);
+    background-position: calc(var(--x, 0) * -0.9px * var(--k)) 0;
+    transform: perspective(220px) rotateX(-52deg);
+    transform-origin: 50% 100%;
+}
+.wl-floor {
+    bottom: 0;
+    height: 26%;
+    background-color: var(--floor);
+    background-position: calc(var(--x, 0) * -0.9px * var(--k)) 0;
+    transform: perspective(220px) rotateX(52deg);
+    transform-origin: 50% 0;
+}
+
+/* Mobilier ×0.8 (repli : deux masses de décor de part et d'autre) */
+.wl-furniture {
+    bottom: 26%;
+    height: 22%;
+    background-image: var(--furniture);
+    background-size: 60vmin 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.8px * var(--k)) 100%;
+}
+
+/* Vignettage fixe */
+.wl-vignette {
+    top: 0;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        transparent 55%,
+        rgb(0 0 0 / 0.28) 100%
+    );
+}
+
+/* Repli CSS pur par époque — design.md §5 */
+.wl[data-era="1"] {
+    --wall: #6b2d5c;
+    --wall-pattern: radial-gradient(circle, #8e3b6e 38%, transparent 40%);
+    --side: #d9702f;
+    --ceiling: #f2e6c9;
+    --strip: linear-gradient(
+        90deg,
+        transparent 46%,
+        #c9a27a 46% 54%,
+        transparent 54%
+    );
+    --floor: #c9a27a;
+    --outside: none;
+    --furniture: radial-gradient(
+        ellipse 30% 60% at 25% 100%,
+        #7a4a2a 98%,
+        transparent
+    );
+}
+.wl[data-era="2"] {
+    --wall: #3a2f8f;
+    --wall-pattern: linear-gradient(
+        90deg,
+        transparent 46%,
+        #3fe0e0 46% 48%,
+        transparent 48%
+    );
+    --wall-size: 30vmin 100%;
+    --side: #2a2470;
+    --ceiling: #1c1a4a;
+    --strip: linear-gradient(
+        90deg,
+        transparent 40%,
+        #3fe0e0 40% 44%,
+        #ff4fa0 44% 46%,
+        transparent 46%
+    );
+    --strip-size: 22vmin 100%;
+    --floor: #1c1a4a;
+    --outside: none;
+    --furniture: radial-gradient(
+        ellipse 25% 55% at 20% 100%,
+        #2a2470 98%,
+        transparent
+    );
+}
+.wl[data-era="3"] {
+    --wall: #bfe6ea;
+    --wall-pattern: linear-gradient(
+        90deg,
+        transparent 48%,
+        #8a5a2b 48% 52%,
+        transparent 52%
+    );
+    --wall-size: 20vmin 100%;
+    --side: #c8643a;
+    --ceiling: #e8c9a0;
+    --strip: linear-gradient(
+        90deg,
+        transparent 44%,
+        #8a5a2b 44% 56%,
+        transparent 56%
+    );
+    --strip-size: 14vmin 100%;
+    --floor: #d9a86a;
+    --outside: linear-gradient(180deg, #8fd3e8 0 60%, #7a9a6a 60% 100%);
+    --furniture: radial-gradient(
+        ellipse 22% 50% at 30% 100%,
+        #4f9a3e 98%,
+        transparent
+    );
+}
+.wl[data-era="4"] {
+    --wall: #efe9dc;
+    --wall-pattern: none;
+    --side: #e6dfcf;
+    --ceiling: #efe9dc;
+    --strip: linear-gradient(
+        90deg,
+        transparent 47%,
+        #d9d2c0 47% 53%,
+        transparent 53%
+    );
+    --strip-size: 16vmin 100%;
+    --floor: #d9a86a;
+    --outside: linear-gradient(180deg, #a9dcf0 0 55%, #6aa05a 55% 100%);
+    --furniture: radial-gradient(
+        ellipse 22% 55% at 70% 100%,
+        #4a8a3c 98%,
+        transparent
+    );
+}
