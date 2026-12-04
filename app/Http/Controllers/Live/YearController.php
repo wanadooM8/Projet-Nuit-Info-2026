@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Live;
 
 use App\Http\Controllers\Controller;
 use App\Museum\ExhibitRepository;
+use App\Museum\VoteRecorder;
 use App\Terminal\Canvas;
 use App\Terminal\Live\Frame;
 use App\Terminal\Live\KeyMap;
 use App\Terminal\Live\LiveResponse;
+use App\Terminal\Live\Presence;
 use App\Terminal\Live\Screens\YearFrame;
 use App\Terminal\Live\Transition;
 use Illuminate\Http\Request;
@@ -26,6 +28,7 @@ class YearController extends Controller
     public function __construct(
         private readonly ExhibitRepository $exhibits,
         private readonly YearFrame $frame,
+        private readonly VoteRecorder $votes,
     ) {}
 
     public function __invoke(Request $request, int $year, ?string $onglet = null): Response
@@ -41,7 +44,14 @@ class YearController extends Controller
         $cols = min(Frame::MAX_COLS, max(Frame::MIN_COLS, $cols));
         $height = max(1, min(Frame::MAX_LINES, $lines) - Frame::CHROME_LINES);
 
-        $content = $this->frame->content($canvas, $exhibit, $tab, $era, $malice, $cols);
+        $voted = $this->votes->hasVoted($request->session(), $year);
+        $votes = $this->votes->count($year);
+        $presence = Presence::label(Presence::touch($request, $year));
+        $content = $this->frame->content($canvas, $exhibit, $tab, $era, $malice, $cols, $votes, $voted);
+
+        if ($request->query->has('deja')) {
+            $content = [$canvas->style('   Déjà voté : un seul ♥ par salle et par visiteur.', 'bold fg:love'), ...$content];
+        }
         $scrollStep = max(1, $height - 1);
         $maxOffset = max(0, count($content) - $height);
         $offset = max(0, min((int) $request->query('ligne', '0'), $maxOffset));
@@ -60,6 +70,8 @@ class YearController extends Controller
             'tabs' => $this->frame->tabs($canvas, $tab, $era),
             'era' => $era,
             'input' => Route::has('live.command') ? '/live/commande?depuis='.$path : null,
+            'presence' => $presence,
+            'etag' => md5(implode('|', [$path, $offset, $cols, $lines, $votes, (int) $voted, $presence])),
         ]);
 
         $from = $this->previousYear($request, $year);

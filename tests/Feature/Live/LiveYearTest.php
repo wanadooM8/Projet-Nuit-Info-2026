@@ -94,7 +94,10 @@ class LiveYearTest extends TestCase
 
     public function test_unchanged_room_answers_204_and_unknown_year_gets_the_live_error(): void
     {
-        $etag = (string) $this->live('/live/annee/2020', 80, 24)->headers->get('X-Musee-Etag');
+        $first = $this->live('/live/annee/2020', 80, 24);
+        $etag = (string) $first->headers->get('X-Musee-Etag');
+        $name = (string) config('session.cookie');
+        $this->withCookie($name, (string) $first->getCookie($name)?->getValue());
 
         $this->live('/live/annee/2020', 80, 24, ['X-Musee-If' => $etag])->assertNoContent();
 

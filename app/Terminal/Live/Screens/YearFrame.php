@@ -2,7 +2,6 @@
 
 namespace App\Terminal\Live\Screens;
 
-use App\Models\ExhibitVote;
 use App\Museum\Exhibit;
 use App\Terminal\Canvas;
 use App\Terminal\Ui\BigDigits;
@@ -52,7 +51,7 @@ final class YearFrame
     /**
      * @return list<string>
      */
-    public function content(Canvas $canvas, Exhibit $exhibit, string $tab, int $era, int $malice, int $cols): array
+    public function content(Canvas $canvas, Exhibit $exhibit, string $tab, int $era, int $malice, int $cols, int $votes = 0, bool $voted = false): array
     {
         $width = min(Canvas::WIDTH, $cols) - 6;
 
@@ -60,7 +59,7 @@ final class YearFrame
             'histoire' => $this->story($canvas, $exhibit, $width),
             'kairo' => $this->kairo($canvas, $exhibit, $malice, $width),
             'savoir' => $this->knowledge($canvas, $exhibit, $width),
-            default => $this->object($canvas, $exhibit, $era, $cols),
+            default => $this->object($canvas, $exhibit, $era, $cols, $votes, $voted),
         };
     }
 
@@ -69,10 +68,9 @@ final class YearFrame
      *
      * @return list<string>
      */
-    private function object(Canvas $canvas, Exhibit $exhibit, int $era, int $cols): array
+    private function object(Canvas $canvas, Exhibit $exhibit, int $era, int $cols, int $votes, bool $voted): array
     {
         $plaqueWidth = min(Canvas::WIDTH, $cols) - Podium::WIDTH - 6;
-        $votes = ExhibitVote::countsByYear()[$exhibit->year] ?? 0;
         $kind = match ($exhibit->kind) {
             'real' => 'objet réel',
             'present' => 'le présent',
@@ -85,7 +83,8 @@ final class YearFrame
             ...array_map(static fn (string $line): string => $canvas->bold($line), $canvas->wrap($exhibit->title, $plaqueWidth)),
             ...$canvas->wrap($exhibit->tagline, $plaqueWidth),
             '',
-            $canvas->style($kind, 'dim').'   '.$canvas->style('♥', 'bold fg:love').' '.$votes,
+            $canvas->style($kind, 'dim').'   '.$canvas->style('♥', $voted ? 'bold fg:love' : 'dim').' '.$votes,
+            $voted ? $canvas->style('ton ♥ est compté', 'dim') : $canvas->style('v pour voter', 'dim'),
         ];
 
         return array_map(

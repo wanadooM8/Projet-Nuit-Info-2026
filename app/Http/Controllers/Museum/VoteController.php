@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Museum;
 
 use App\Http\Controllers\Controller;
-use App\Models\ExhibitVote;
+use App\Museum\VoteRecorder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,11 +11,14 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 
 /**
- * Vote ♥ pour l'objet d'une année : un vote par visiteur (session) et par année.
+ * Vote ♥ pour l'objet d'une année : un vote par visiteur (session) et par année (`VoteRecorder`,
+ * commun avec la visite live).
  */
 class VoteController extends Controller implements HasMiddleware
 {
-    public const SESSION_KEY = 'voted_years';
+    public const SESSION_KEY = VoteRecorder::SESSION_KEY;
+
+    public function __construct(private readonly VoteRecorder $votes) {}
 
     /**
      * @return list<Middleware>
@@ -32,20 +35,12 @@ class VoteController extends Controller implements HasMiddleware
      */
     public static function votedYears(Request $request): array
     {
-        return array_values(array_map('intval', (array) $request->session()->get(self::SESSION_KEY, [])));
+        return app(VoteRecorder::class)->votedYears($request->session());
     }
 
     public function __invoke(Request $request, int $year): JsonResponse|RedirectResponse
     {
-        $alreadyVoted = in_array($year, self::votedYears($request), true);
-
-        $count = $alreadyVoted
-            ? (int) (ExhibitVote::query()->where('year', $year)->value('count') ?? 0)
-            : ExhibitVote::cast($year);
-
-        if (! $alreadyVoted) {
-            $request->session()->push(self::SESSION_KEY, $year);
-        }
+        ['count' => $count, 'alreadyVoted' => $alreadyVoted] = $this->votes->record($request->session(), $year);
 
         if ($request->expectsJson()) {
             return response()->json(
