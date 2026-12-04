@@ -1,7 +1,7 @@
 ---
 id: ART-02
 title: Illustrations SVG des objets — ère 2 (2016–2025)
-status: in_progress
+status: done
 priority: P1
 track: ART
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [public/images/exhibits/era-2]
 owner: mateo-antigravity-1
 claimed_at: 2026-12-04 04:47
-done_at:
+done_at: 2026-12-04 04:50
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Une illustration par salle, trouvée par convention : `/images/exhibits/era-2/{y
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §4 : style flat, aplats et contour sombre épais #2b2233, comme la maquette.
 - 2026-12-04 04:47 — prise par mateo-antigravity-1
+- 2026-12-04 04:50 — terminée par mateo-antigravity-1 (HEAD 73c0b5d) — 10 SVG flat créés pour 2016-2025 dans public/images/exhibits/era-2/ (viewBox 512x512, <title>, contours #2b2233, palette FND-03). Poids total : 7 177 octets (~7,0 Ko), tous < 1 Ko. composer ci:check vert.
