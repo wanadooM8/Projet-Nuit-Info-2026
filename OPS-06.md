@@ -24,3 +24,4 @@ Le jury de chaque défi doit trouver en 30 secondes comment tester ce qui le con
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:13 — gabriel : Ajouter une section « Usage de l'IA » qui déclare les agents de code (Claude Code, Antigravity) et l'IA de Kairo (SPEC § 10). Casino en pause : ne pas le présenter au jury CGI comme livré.
