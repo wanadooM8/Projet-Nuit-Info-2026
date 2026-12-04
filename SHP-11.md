@@ -1,7 +1,7 @@
 ---
 id: SHP-11
 title: Rendu Decathlon : niveaux atteints et parcours jury dans le README, vérif en prod
-status: in_progress
+status: done
 priority: P1
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: [SHP-01, SHP-06, SHP-07]
 files: [README.md]
 owner: gabriel-claude-shp-3
 claimed_at: 2026-12-04 06:37
-done_at:
+done_at: 2026-12-04 06:39
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Prépare HUM-05 (rendu avant 8h01).
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:37 — prise par gabriel-claude-shp-3
+- 2026-12-04 06:39 — terminée par gabriel-claude-shp-3 (HEAD 1ce4d8b) — README : section Decathlon (tableau niveaux 1-4, parcours jury 5 étapes, liens prod testés 200, curl /boutique répond 200 avec message « pas encore en terminal »). Niveaux 2, 3 et 4 marqués « en cours » : à rafraîchir quand SHP-02/03/04/09 sont finies (je le ferai en fin de boucle).
