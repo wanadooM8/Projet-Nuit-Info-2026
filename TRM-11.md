@@ -1,7 +1,7 @@
 ---
 id: TRM-11
 title: Curl joli 2/5 : composants de mise en page (bandeau d'époque, sticker, colonnes, commandes)
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal/Ui/Band.php, app/Terminal/Ui/Sticker.php, app/Terminal/Ui/Columns.php, app/Terminal/Ui/CommandList.php, tests/Feature/Terminal/UiLayoutTest.php]
 owner: gabriel-claude-curl-5
 claimed_at: 2026-12-04 06:33
-done_at:
+done_at: 2026-12-04 06:43
 ---
 
 ## Contexte
@@ -42,3 +42,18 @@ Classes `final` dans `App\Terminal\Ui`, méthodes statiques recevant le `Canvas`
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
 - 2026-12-04 06:33 — prise par gabriel-claude-curl-5
+- 2026-12-04 06:43 — terminée par gabriel-claude-curl-5 (HEAD 74b60fa) — Livré (74b60fa) : App\Terminal\Ui\Band (era + plain + dial), Sticker (text/lines, $width compte l'ombre, innerWidth = width-5), Columns::pair, CommandList (render + command) ; PHPDoc avec exemples, UiLayoutTest (18 tests). Les jetons fg:/bg: s'activeront avec TRM-10 (inconnus = ignorés). Pièges : worktree neuf => php artisan wayfinder:generate --with-form et npm run build avant composer ci:check ; npm install réécrit package-lock.json (git checkout avant pull). Démo ?nocolor :
+ ÉPOQUE 1 · L'écran partout · 2006–2015              ● ○ ○ ○  2012 · objet réel
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+   ▄▄▄▄▄▄                     ┌─ Plaque ──────────────────────────────────────┐
+  █ ◘◘◘◘ █                    │ 2012 · CRISPR-Cas9                            │░
+  ▀▀▀▀▀▀▀▀                    │ Couper-coller l'ADN avec une précision        │░
+                              │ inédite.                                      │░
+                              └───────────────────────────────────────────────┘░
+                               ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+  Salle 2013  curl -sL https://projet-nuit-info.alwaysdata.net/annee/2013
+  Le plan     curl -sL https://projet-nuit-info.alwaysdata.net/plan
+  Voter ♥
+    curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2012/vote
