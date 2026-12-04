@@ -163,7 +163,10 @@ final class MuseumYearScreen implements Screen
                 $entry = rtrim("· {$source['label']}  {$source['url']}");
                 $entries = Canvas::width(self::MARGIN.$entry) <= self::READING_WIDTH
                     ? [self::MARGIN.$entry]
-                    : [...$canvas->wrap("· {$source['label']}", self::READING_WIDTH, self::MARGIN), self::MARGIN.'  '.$source['url']];
+                    : [
+                        ...$canvas->wrap("· {$source['label']}", self::READING_WIDTH, self::MARGIN),
+                        ...$canvas->wrap($source['url'], self::READING_WIDTH, self::MARGIN.'  '),
+                    ];
 
                 foreach ($entries as $line) {
                     $lines[] = $canvas->style($line, 'dim');
