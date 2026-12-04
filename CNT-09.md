@@ -1,0 +1,30 @@
+---
+id: CNT-09
+title: Fiches 2008, 2011, 2015 : emoji des dessins ascii (effacés en curl)
+status: todo
+priority: P1
+track: CNT
+assignee: agent
+deps: []
+files: [resources/content/exhibits/era-1/2008.json, resources/content/exhibits/era-1/2011.json, resources/content/exhibits/era-1/2015.json]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+## Contexte
+Depuis TRM-10, le filet de glyphes du terminal (Canvas::sanitize, design.md § 12) retire chaque emoji avec l'espace qui le suit. Dans les vitrines curl (et sur les podiums de TRM-14), trois dessins ascii perdent leur sujet : 2015 `╱  🌍   ╲` devient `/    \\` (le globe disparaît, le cercle se casse), 2011 `( 🎙 )` devient `( )` (plus de micro), 2008 `⚛️` devient `*` (une colonne de moins, cercle décalé).
+
+## À faire
+Dans le seul champ `ascii` de ces 3 fiches, remplacer l'emoji par des glyphes sûrs (ASCII ou WGL4, liste dans design.md § 12) **de même largeur visible** (un emoji compte 2 colonnes dans un terminal), par ex. 🌍 → `()`, 🎙 → `▐▌`, ⚛️ → `* `. Ne rien changer d'autre (l'emoji du champ `emoji` reste pour le site).
+
+## Fini quand
+- [ ] `curl -s 'localhost:8000/annee/2015?nocolor'` (et 2011, 2008) montre un dessin complet, aligné, sans `?` ; `php artisan museum:check-content` vert.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Fini quand
+- [ ] À préciser.
+
+## Journal
+- 2026-12-04 06:46 — créée par gabriel-claude-curl-4
