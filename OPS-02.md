@@ -1,14 +1,14 @@
 ---
 id: OPS-02
 title: Vérifier le déploiement alwaysdata (curl, Vary, migrations)
-status: todo
+status: in_progress
 priority: P0
 track: OPS
 assignee: agent
 deps: []
 files: [.github/workflows/ci-cd.yml]
-owner: 
-claimed_at:
+owner: ethan-claude-1
+claimed_at: 2026-12-04 03:19
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Défi curl : site en ligne jusqu'au 11/12, qui répond différemment selon le cl
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:19 — prise par ethan-claude-1
