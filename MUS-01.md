@@ -1,7 +1,7 @@
 ---
 id: MUS-01
 title: Couloir horizontal, podiums 3D et plaques (port du prototype)
-status: in_progress
+status: done
 priority: P0
 track: MUS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [FND-01, FND-02]
 files: [app/Http/Controllers/Museum/CorridorController.php, resources/js/pages/museum/corridor.tsx, resources/js/components/museum, tests/Feature/Museum/CorridorTest.php]
 owner: gabriel-claude-1
 claimed_at: 2026-12-04 03:43
-done_at:
+done_at: 2026-12-04 03:46
 ---
 
 ## Contexte
@@ -34,3 +34,4 @@ Cœur du musée : design.md §2, §3, §6.3, §6.4, §7, §8 (fait loi) + SPEC.m
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §3.3 : podium de forme différente par époque (table bois, socle hexagonal néon, pot terre cuite, coupe flottante), plaque §6.3.
 - 2026-12-04 03:43 — prise par gabriel-claude-1
+- 2026-12-04 03:46 — terminée par gabriel-claude-1 (HEAD 4be33e5) — CorridorController (exhibits/currentYear/eras, 404 hors 2006–2046) + tests ; page corridor + components/museum (useCorridor : inertie 0.11, drag, molette, flèches, boutons ronds, URL replaceState, events room-entered/era-changed, data-era racine) ; podium par époque en CSS, objet SVG par convention sinon emoji, saut+étincelles. Contrat modifié : EraBackdrop prend x optionnel, le couloir publie via setBackdropX ; layout passe <EraBackdrop />. Vérifié à la main dans le navigateur (clavier 2012→2026) ; pas testé au doigt ni reduced-motion ; rendu à relire par un humain. Fiches époques 1, 2, 4 : placeholders tant que CNT-01/02/04 ne sont pas finis. Corrige aussi sources[] manquant dans les fiches CNT-03.
