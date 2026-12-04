@@ -1,7 +1,7 @@
 ---
 id: ART-03
 title: Illustrations SVG des objets — ère 3 (2026–2035)
-status: in_progress
+status: done
 priority: P1
 track: ART
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [public/images/exhibits/era-3]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 04:48
-done_at:
+done_at: 2026-12-04 04:49
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Une illustration par salle, trouvée par convention : `/images/exhibits/era-3/{y
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §4 : style flat, aplats et contour sombre épais #2b2233, comme la maquette.
 - 2026-12-04 04:48 — prise par gabriel-claude-2
+- 2026-12-04 04:49 — terminée par gabriel-claude-2 (HEAD 843e5c5) — 10 SVG public/images/exhibits/era-3 (2026 prompt+porte, oreillette, bouteille+enzyme, béton à pores, seringue+virus, dômes lunaires, lustre quantique, immeuble-ferme, tokamak, compagnon IA), même style qu'ART-01, sans fond. Poids total 11716 octets (max ~1,9 Ko). Vérifiés au navigateur.
