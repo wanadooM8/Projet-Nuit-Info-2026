@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { MascotArt } from '@/components/mascot-art';
 import { MascotEngine } from '@/features/mascot/engine';
+import { startMascotHelp } from '@/features/mascot/help';
 import type { MascotLines } from '@/features/mascot/engine';
 import type { MaliceLevel } from '@/features/mascot/malice';
 import {
@@ -81,8 +82,10 @@ export default function Mascot() {
         });
         instance.subscribe();
         engine.current = instance;
+        const stopHelp = startMascotHelp(page.currentYear);
 
         return () => {
+            stopHelp();
             stopListening();
             instance.unsubscribe();
             engine.current = null;
