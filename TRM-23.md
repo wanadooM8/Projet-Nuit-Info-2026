@@ -1,14 +1,14 @@
 ---
 id: TRM-23
 title: Live 1/8 : socle de la visite interactive (curl …/go | sh, protocole, cadre)
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: []
 files: [routes/live.php, routes/web.php, resources/terminal/go.sh, app/Http/Controllers/Live/ScriptController.php, app/Http/Controllers/Live/HelpController.php, app/Http/Controllers/Live/ByeController.php, app/Terminal/Live/Frame.php, app/Terminal/Live/KeyMap.php, app/Terminal/Live/LiveResponse.php, app/Http/Middleware/ServeTerminalClients.php, SPEC.md, tests/Feature/Live/GoScriptTest.php, tests/Feature/Live/LiveProtocolTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-1
+claimed_at: 2026-12-04 06:47
 done_at:
 ---
 
@@ -33,3 +33,4 @@ Sections § 5 (protocole complet), § 6 (aide, au-revoir), § 10, § 11, § 12.
 - 2026-12-04 06:41 — libérée par gabriel-claude-curl-2
 - 2026-12-04 06:43 — prise par gabriel-claude-curl-5
 - 2026-12-04 06:43 — libérée par gabriel-claude-curl-5
+- 2026-12-04 06:47 — prise par gabriel-claude-curl-1
