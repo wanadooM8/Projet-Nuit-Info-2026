@@ -65,6 +65,7 @@ Optionnel : ne prends que la piste X (ajoute --track=X à next).
     - PHP modifié ⇒ `vendor/bin/pint --dirty --format agent` ;
     - front modifié ⇒ `npm run check` (lint + formatage : un simple avertissement fait échouer la CI,
       `npx vp check --fix` corrige le formatage), `npm run types:check` et `npm run build` ;
+    - tâche visuelle ⇒ **test anti « AI slop »** de `design.md` § 10.1 (question + recherche `grep`) ;
     - avant de pousser, `composer ci:check` doit être vert : c'est exactement ce que lance la CI, et un
       échec bloque le déploiement pour toute l'équipe ;
     - aucun secret commité, aucune nouvelle dépendance sans accord humain (`block` pour demander) ;
