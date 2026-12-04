@@ -1,5 +1,22 @@
 # design.md — Musée 2006–2046
 
+> **⚠ Décision d'équipe (04/12) : la maquette [`docs/maquettes/les-4-salles.png`](docs/maquettes/les-4-salles.png)
+> fait foi pour le visuel et remplace ce document là où ils divergent.**
+>
+> - **Ambiances des 4 époques** (maquette) : 1 « L'écran partout » (salon orange, papier peint violet, télé
+>   cathodique), 2 « Tout en réseau » (salle néon violet/cyan, ring light, cœur néon), 3 « La ville qui cultive »
+>   (serre, bacs potagers, panneau solaire, vue sur la ville), 4 « La Terre réparée » (salle envahie de plantes,
+>   mur ouvert sur éoliennes et collines).
+> - **Autorisés désormais** (interdits au § 4) : sol visible, fenêtres et vue extérieure, mobilier de décor de
+>   part et d'autre du podium. Les podiums changent de forme selon l'époque (table bois, socle hexagonal néon,
+>   pot de terre, coupe flottante) avec une plaque dorée « Objet n° … ».
+> - **Inchangé** : les bornes des époques (2006–2015, 2016–2025, 2026–2035, 2036–2046, cf. SPEC.md § 4), la
+>   parallaxe (§ 2) et le swipe (§ 7).
+> - **Mascotte : Kairo reste celle de SPEC.md § 6** (malice croissante, prise de contrôle en 2046). Les robots
+>   de la maquette ne montrent que son emplacement (en bas à droite) et la bulle de dialogue.
+> - Les sections ci-dessous (§ 4, § 5, § 6) seront réécrites d'après la maquette ; en attendant, suivez
+>   cet encadré.
+
 > Ce document explique le design du projet à toute IA (ou personne) qui doit le reprendre, le modifier ou le prolonger. Il décrit l'intention, les règles visuelles et surtout **l'effet de profondeur (3D simulée dans une page 2D)**, qui est l'élément le plus important du projet.
 
 ---
