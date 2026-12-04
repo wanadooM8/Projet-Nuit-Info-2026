@@ -1,14 +1,14 @@
 ---
 id: TRM-02
 title: Accueil curl + /aide (palier ÉLIMINATOIRE)
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: [TRM-01]
 files: [app/Terminal/Screens/HomeScreen.php, app/Terminal/Screens/HelpScreen.php, app/Terminal/Commands.php, tests/Feature/Terminal/HomeScreenTest.php]
-owner:
-claimed_at:
+owner: ethan-claude-1
+claimed_at: 2026-12-04 03:42
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Palier 1, éliminatoire : à la racine, le nom de l'application, son propos en 3
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:42 — prise par ethan-claude-1
