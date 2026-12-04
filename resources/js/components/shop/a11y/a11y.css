@@ -1,0 +1,41 @@
+/*
+ * Confort de lecture de la fiche boutique (SHP-03).
+ * La racine de la fiche (<article>) porte data-calm (reader-context) et data-spacing (barre a11y).
+ */
+
+/* Interligne aéré : texte et listes respirent, sans toucher aux titres. */
+article[data-spacing='loose'] :is(p, li, dd, dt, td, th, label, summary) {
+    line-height: 1.9;
+}
+
+article[data-spacing='loose'] :is(p, li) + :is(p, li) {
+    margin-top: 0.35em;
+}
+
+/*
+ * Lecture épurée (anti-surcharge cognitive) :
+ * une seule colonne étroite, dessins décoratifs et décor de la salle masqués.
+ */
+article[data-calm='true'] {
+    max-width: 42rem;
+}
+
+article[data-calm='true'] > div:has(> .shop-section) {
+    display: flex;
+    flex-direction: column;
+}
+
+article[data-calm='true']
+    :is(
+        [data-decorative],
+        .shop-section svg[aria-hidden='true'],
+        .shop-section img[alt='']
+    ) {
+    display: none;
+}
+
+body:has(article[data-calm='true'])
+    .era-backdrop
+    :is(.wl-furniture, .wl-outside, .wl-vignette) {
+    visibility: hidden;
+}
