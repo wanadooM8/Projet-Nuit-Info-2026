@@ -1,14 +1,14 @@
 ---
 id: OPS-03
 title: Audit accessibilité global + correctifs
-status: todo
+status: in_progress
 priority: P1
 track: OPS
 assignee: agent
 deps: [MUS-01, MAS-01, MUS-07]
 files: []
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:57
 done_at:
 ---
 
@@ -25,3 +25,4 @@ Le sujet exige un musée « accessible au plus grand nombre » ; les défis CESI
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:57 — prise par gabriel-claude-2
