@@ -1,7 +1,7 @@
 ---
 id: TRM-14
 title: Curl joli 5/5 : les 4 podiums d'époque en caractères
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal/Ui/Podium.php, tests/Feature/Terminal/UiPodiumTest.php]
 owner: gabriel-claude-curl-4
 claimed_at: 2026-12-04 06:33
-done_at:
+done_at: 2026-12-04 06:47
 ---
 
 ## Contexte
@@ -42,3 +42,60 @@ Le dessin de l'objet garde la couleur par défaut (lisible sur tout fond) et **s
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
 - 2026-12-04 06:33 — prise par gabriel-claude-curl-4
+- 2026-12-04 06:47 — terminée par gabriel-claude-curl-4 (HEAD d78701d) — baed98a + d78701d. App\Terminal\Ui\Podium::render(Canvas, int $era, list<string> $art, int $width = 34, ?int $year = null) : list<string> (dessin centré puis 6 lignes de podium, chaque ligne à $width colonnes). Époque 1 table ronde au pied tonneau cerclé, 2 socle hexagonal (◄►, faces ▓, liseré cyan, base rose), 3 pot terre cuite + plantes ♣, 4 coupe flottante cerclée d'or + lierre + vide + ombre ░ dim. Jetons eraN-pod-top/-pod-body/-accent/-accent2 (fg et bg explicites). Le dessin garde la couleur par défaut et ses espaces de tête ; « < » devient « ‹ » (2015, 2025) ; il passe par Canvas::sanitize avant d'être mesuré (alignement juste après le filet de TRM-10). $art vide => petite vitrine avec $year. Rendu couleurs regardé sur fond sombre et clair (xterm-256). Piège : les dessins 2008, 2011, 2015 contiennent des emoji que le filet efface (globe, micro) => CNT-09 créée. Pour TRM-18 : Podium::render($canvas, $era->id, $exhibit->ascii, year: $exhibit->year) dans la colonne gauche de Columns (largeur Podium::WIDTH).
+Sortie ?nocolor (2012, 2020, 2026, 2046) :
+== 2012 (époque 1)
+            \  /  ciseaux
+             X    CRISPR
+            /  \
+           ═══╬═══  ADN
+           A─T  G─C
+    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+   ▐██████████████████████████▌
+    ▀▀▀▀▀▀▀▀▀▀██████▀▀▀▀▀▀▀▀▀▀
+             ▐▓▓▓▓▓▓▌
+             ████████
+             ▐▓▓▓▓▓▓▌
+== 2020 (époque 2)
+               _____
+              |_____|
+              |     |
+              | ARN |
+              |  m  |
+              |_____|
+                 |
+             ====|====>
+     ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+   ◄██████████████████████████►
+     ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+     ▓▓▓██████████████████▓▓▓
+     ▓▓▓██████████████████▓▓▓
+    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+== 2026 (époque 3)
+        ┌──────────────────┐
+        │ > Ton prompt_    │
+        └──────────────────┘
+              ║ ║
+           ┌──╨─╨──┐
+           │ 2046? │
+           └───────┘
+    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+     ▐██████████████████████▌
+  ♣   ██████████████████████   ♣
+ ♣ ♣  ▐████████████████████▌  ♣ ♣
+ ♣♣♣   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀   ♣♣♣
+== 2046 (époque 4)
+          _______________
+         | LE PACTE 2046 |
+         | 1. Décider    |
+         | 2. Vérifier   |
+         | 3. Débrancher |
+         |_______________|
+            \o/   [o_o]
+  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ ♣▀████████████████████████████▀
+  ♣ ▀████████████████████████▀  ♣
+     ♣  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+       ░░░░░░░░░░░░░░░░░░░░
