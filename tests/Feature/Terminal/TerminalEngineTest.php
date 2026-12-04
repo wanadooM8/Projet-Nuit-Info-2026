@@ -83,7 +83,8 @@ class TerminalEngineTest extends TestCase
 
     public function test_route_without_screen_gets_the_unavailable_screen(): void
     {
-        $this->assertTerminalScreen($this->getTerminal('/aide'))
+        // La boutique n'a pas encore d'écran terminal (TRM-07).
+        $this->assertTerminalScreen($this->getTerminal('/boutique'))
             ->assertOk()
             ->assertSee('Pas encore disponible en terminal');
     }
