@@ -1,14 +1,14 @@
 ---
 id: CNT-04
 title: Fiches objets époque 4 (2036–2046, salle cosmique)
-status: todo
+status: in_progress
 priority: P1
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/exhibits/era-4]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:44
 done_at:
 ---
 
@@ -30,3 +30,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:44 — prise par gabriel-claude-2
