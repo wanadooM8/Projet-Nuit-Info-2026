@@ -1,7 +1,7 @@
 ---
 id: MAS-02
 title: Mascotte : moteur de contexte (quand parler, quoi dire)
-status: in_progress
+status: done
 priority: P0
 track: MAS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [FND-02]
 files: [resources/js/features/mascot/engine.ts, resources/js/features/mascot/use-mascot-engine.ts]
 owner: ethan-claude-1
 claimed_at: 2026-12-04 03:40
-done_at:
+done_at: 2026-12-04 03:49
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Défi CESI : réagir à au moins 3 situations réelles. Répliques : `resources/
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:40 — prise par ethan-claude-1
+- 2026-12-04 03:49 — terminée par ethan-claude-1 (HEAD 5cd5c17) — engine.ts + use-mascot-engine.ts crees, alignes sur le store MAS-01 (verbosity 0-3, clippy, stockage kairo:settings). TypeScript OK, build Vite OK. Commite sur master: 5cd5c17
