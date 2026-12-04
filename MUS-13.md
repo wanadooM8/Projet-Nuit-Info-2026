@@ -1,7 +1,7 @@
 ---
 id: MUS-13
 title: Compteur d'année « DeLorean + réveil » (bonus visuel)
-status: in_progress
+status: blocked
 priority: P2
 track: MUS
 assignee: agent
@@ -28,3 +28,4 @@ design.md §6.1 décrit un compteur d'année en haut à gauche. L'équipe a remp
 - 2026-12-03 21:46 — créée (ajustement design.md)
 - 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §6.2 : le compteur DeLorean n'est plus sur l'écran principal ; bonus facultatif dans le panneau du menu.
 - 2026-12-04 05:06 — prise par gabriel-claude-2
+- 2026-12-04 05:07 — BLOQUÉE par gabriel-claude-2 — Question humaine (consigne de la tâche) : le compteur bonus est-il toujours voulu ? design.md § 6.2 l'a retiré de l'écran principal, le menu des années (MUS-07) est livré, et un compteur « DeLorean » risque d'imiter un accessoire de film (anti-slop / originalité). Si oui : le placer dans le panneau du menu, sans référence au film, sans cloches sonores (aucun son imposé) ?
