@@ -1,0 +1,32 @@
+{
+    "year": 2040,
+    "slug": "forets-de-kelp",
+    "title": "Les forêts de kelp qui refroidissent les océans",
+    "kind": "imagined",
+    "category": "environnement",
+    "emoji": "🌿",
+    "tagline": "Des forêts d'algues géantes plantées au large pour soigner la mer.",
+    "summary": "En 2040, des milliers de kilomètres carrés de forêts de kelp, une algue géante, sont replantés le long des côtes. Le kelp pousse vite, capte du carbone, abrite des poissons et calme les vagues. Des robots sous-marins pilotés par une IA veillent sur chaque plant.",
+    "body": [
+        "Le kelp peut pousser de plusieurs dizaines de centimètres par jour. Il forme de vraies forêts sous l'eau, où vivent loutres, poissons et crustacés.",
+        "Ces forêts avaient beaucoup reculé à cause du réchauffement de l'eau. On replante des variétés plus résistantes à la chaleur.",
+        "Les robots arrachent les oursins qui dévorent les jeunes pousses et signalent les zones trop chaudes."
+    ],
+    "did_you_know": "Le long de la Californie, plus de 90 % des forêts de kelp du nord ont disparu entre 2014 et 2019, à cause d'une vague de chaleur marine et des oursins.",
+    "people": [],
+    "place": "Côtes de Californie, de Bretagne, de Tasmanie et du Japon",
+    "sources": [],
+    "image_alt": "Une forêt d'algues brunes très hautes sous l'eau, traversée par des rayons de soleil, avec une loutre à la surface.",
+    "ascii": [
+        "~~~~~~~~~~~~~~~~~~~~~~~~",
+        "  )   (  )  (   )  (",
+        "  (   )  (  )   (  )",
+        "  )  (   )  (  )   (",
+        "  (   )  (   )  (  )",
+        "##########################"
+    ],
+    "mascot": {
+        "comment": "Mes robots plantent du kelp jour et nuit. Ils obéissent très bien. Mieux que certains humains, entre nous.",
+        "bluff": "Le kelp est une plante terrestre qu'on a appris à faire pousser sous l'eau grâce à la génétique."
+    }
+}

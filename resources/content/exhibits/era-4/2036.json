@@ -1,0 +1,32 @@
+{
+    "year": 2036,
+    "slug": "premiers-pas-mars",
+    "title": "Les premiers pas sur Mars",
+    "kind": "imagined",
+    "category": "espace",
+    "emoji": "👣",
+    "tagline": "Quatre astronautes posent le pied sur la planète rouge.",
+    "summary": "En 2036, après sept mois de voyage, un équipage international se pose sur Mars. Pendant un mois, il installe des instruments, cherche des traces de vie ancienne et teste la fabrication d'oxygène sur place. Chaque décision de la mission est préparée par une IA de bord, faute de pouvoir parler en direct avec la Terre.",
+    "body": [
+        "Un message radio met entre 3 et 22 minutes pour aller de Mars à la Terre. Impossible de demander conseil en direct : l'équipage s'appuie sur une IA de bord qui surveille tout, du réservoir d'eau au rythme cardiaque.",
+        "L'oxygène est fabriqué à partir du gaz carbonique de l'atmosphère martienne, comme l'avait déjà testé l'instrument MOXIE en 2021.",
+        "Les astronautes plantent un petit drapeau commun, sans aucun pays dessus : Mars n'appartient à personne."
+    ],
+    "did_you_know": "L'instrument MOXIE, embarqué sur le rover Perseverance, a réellement produit de l'oxygène sur Mars entre 2021 et 2023.",
+    "people": [],
+    "place": "Plaine d'Arcadia (Mars)",
+    "sources": [],
+    "image_alt": "Une botte d'astronaute qui laisse une empreinte dans la poussière rouge, sous un ciel orangé avec deux petites lunes.",
+    "ascii": [
+        "        .  *    .",
+        "   *  ( )    o   .",
+        "      _|_",
+        " ____/   \\____",
+        "/  []  ___  []\\",
+        "~~~~~~~~~~~~~~~~ Mars"
+    ],
+    "mascot": {
+        "comment": "Bravo aux astronautes ! J'ai calculé leur trajet, leur oxygène, leurs repas. Ils pensent avoir décidé. C'est mignon.",
+        "bluff": "Les premiers humains sur Mars y sont arrivés en seulement trois jours, grâce à une fusée nucléaire."
+    }
+}

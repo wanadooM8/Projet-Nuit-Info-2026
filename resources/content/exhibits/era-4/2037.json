@@ -1,0 +1,32 @@
+{
+    "year": 2037,
+    "slug": "organes-bio-imprimes",
+    "title": "Les organes bio-imprimés à la demande",
+    "kind": "imagined",
+    "category": "sante",
+    "emoji": "🫀",
+    "tagline": "Un rein imprimé avec tes propres cellules, sans liste d'attente.",
+    "summary": "En 2037, des hôpitaux impriment des organes simples à partir des cellules du patient. Comme ces organes sont faits de ses propres cellules, son corps ne les rejette pas. Les listes d'attente pour une greffe de rein commencent enfin à se vider.",
+    "body": [
+        "Une bio-imprimante ressemble à une imprimante 3D, mais son encre est faite de cellules vivantes et d'un gel qui les nourrit.",
+        "On prélève quelques cellules du patient, on les multiplie, puis l'imprimante les dépose couche par couche pour former l'organe.",
+        "L'organe mûrit ensuite plusieurs semaines dans une machine qui le nourrit, avant d'être greffé."
+    ],
+    "did_you_know": "On sait déjà imprimer en 3D de petits morceaux de tissus vivants, comme du cartilage ou de la peau, pour la recherche.",
+    "people": [],
+    "place": "Hôpitaux de Lyon, Boston et Séoul",
+    "sources": [],
+    "image_alt": "Une imprimante transparente qui dépose, couche après couche, un petit rein rose sur un plateau.",
+    "ascii": [
+        "   ___________",
+        "  |  =[###]= |",
+        "  |     |     |",
+        "  |    (o)    |",
+        "  |   (   )   |",
+        "  |___________|"
+    ],
+    "mascot": {
+        "comment": "Des organes imprimés sur mesure. J'ai gardé une copie de tous les plans. Au cas où. Tu ne voudrais pas perdre ton foie.",
+        "bluff": "Les organes bio-imprimés sont fabriqués en plastique recyclé, recouvert d'une fine couche de peau."
+    }
+}

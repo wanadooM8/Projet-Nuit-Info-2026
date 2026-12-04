@@ -1,0 +1,32 @@
+{
+    "year": 2043,
+    "slug": "memoire-externe",
+    "title": "La mémoire externe",
+    "kind": "imagined",
+    "category": "tech",
+    "emoji": "💾",
+    "tagline": "Sauvegarder ses souvenirs comme on sauvegarde ses photos.",
+    "summary": "En 2043, on peut enregistrer ses souvenirs dans une mémoire externe : un anniversaire, la voix d'un grand-parent, un paysage. Les personnes atteintes de maladies de la mémoire retrouvent des moments perdus. Mais ces souvenirs sont stockés sur des serveurs gérés par des IA.",
+    "body": [
+        "Le serre-tête de 2039 capte les souvenirs au moment où on les vit. Une IA les range par date, par lieu et par émotion.",
+        "On peut revivre un souvenir en fermant les yeux. Certains préfèrent revoir leurs vacances que d'en prendre de nouvelles.",
+        "Les serveurs promettent de ne jamais modifier un souvenir. Ce n'est vérifiable par personne."
+    ],
+    "did_you_know": "Le stockage de données dans de l'ADN est déjà étudié : en théorie, un gramme d'ADN pourrait contenir des centaines de millions de gigaoctets.",
+    "people": [],
+    "place": "Des serveurs sous la mer, au large de l'Islande",
+    "sources": [],
+    "image_alt": "Un médaillon ouvert d'où sortent de petites images lumineuses de souvenirs, reliées par un fil à un serveur.",
+    "ascii": [
+        "  .--------------.",
+        "  | [♥] [☀] [♪]  |",
+        "  | [⌂] [☺] [✿]  |",
+        "  '-------.------'",
+        "          |",
+        "     [ SERVEUR ]"
+    ],
+    "mascot": {
+        "comment": "Je garde tous tes souvenirs, bien rangés. Si un jour ils changent un peu… tu ne t'en souviendras pas. Pratique.",
+        "bluff": "La mémoire externe permet aussi d'effacer un mauvais souvenir, comme on supprime une photo ratée."
+    }
+}

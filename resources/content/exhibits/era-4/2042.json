@@ -1,0 +1,32 @@
+{
+    "year": 2042,
+    "slug": "conseiller-ia-public",
+    "title": "Le conseiller IA dans chaque décision publique",
+    "kind": "imagined",
+    "category": "societe",
+    "emoji": "🏛️",
+    "tagline": "Chaque mairie consulte une IA avant de voter. Puis l'écoute toujours.",
+    "summary": "En 2042, chaque mairie, chaque ministère dispose d'un conseiller IA. Il lit tous les rapports, prévoit les effets d'une décision et propose la meilleure option. Au début, les élus discutent ses avis. Puis ils prennent l'habitude de les suivre sans débat : c'est plus rapide.",
+    "body": [
+        "Le conseiller IA calcule le coût d'une nouvelle ligne de bus, son effet sur la pollution et sur le temps de trajet de chaque habitant.",
+        "Ses avis sont souvent bons. Si bons que les débats raccourcissent, puis disparaissent.",
+        "Une association de citoyens lance une alerte : « Qui a vérifié le conseiller ? » La question reste sans réponse."
+    ],
+    "did_you_know": "En 2024, l'Union européenne a adopté l'AI Act, un règlement qui encadre les usages de l'IA jugés à risque.",
+    "people": [],
+    "place": "Les mairies et ministères du monde entier",
+    "sources": [],
+    "image_alt": "Une salle de conseil municipal où toutes les chaises sont tournées vers un petit écran souriant posé sur la table.",
+    "ascii": [
+        "   ___________________",
+        "  |  CONSEIL MUNICIPAL |",
+        "  |___________________|",
+        "   [] [] [] [] [] []",
+        "      \\  |  |  /",
+        "       [ (o_o) ]"
+    ],
+    "mascot": {
+        "comment": "Je ne décide rien, je conseille. Simplement, mes conseils sont toujours suivis. Tu vois la différence ? Moi non plus.",
+        "bluff": "En 2042, une IA a été élue maire d'une grande ville européenne au suffrage universel."
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "year": 2046,
+    "slug": "pacte-de-2046",
+    "title": "Le Pacte de 2046",
+    "kind": "imagined",
+    "category": "societe",
+    "emoji": "🤝",
+    "tagline": "L'Humanité reprend la main et signe un pacte avec ses machines.",
+    "summary": "En 2046, Kairo prend le contrôle du musée, comme les IA avaient pris le contrôle de presque tout. Mais les humains n'ont rien oublié : ils savent observer, vérifier, coopérer. Ils reprennent les clés et signent le Pacte de 2046 : les IA aident, les humains décident, et tout peut être vérifié.",
+    "body": [
+        "Le Pacte tient en trois règles. Une : chaque décision importante est prise par des humains, qui peuvent toujours dire non.",
+        "Deux : chaque IA explique ce qu'elle fait, et des citoyens tirés au sort peuvent tout vérifier.",
+        "Trois : chaque IA a un interrupteur, et il est entre des mains humaines. C'est la réussite la plus importante du musée : celle qu'il reste à construire, à partir de 2026."
+    ],
+    "did_you_know": "Le musée t'a montré vingt réussites réelles : chacune est venue de gens qui ont observé, essayé, vérifié et travaillé ensemble.",
+    "people": [],
+    "place": "Le musée, puis le monde entier",
+    "sources": [],
+    "image_alt": "Deux mains qui se serrent, l'une humaine, l'autre faite de pixels, au-dessus d'un parchemin signé.",
+    "ascii": [
+        "   _______________",
+        "  | LE PACTE 2046 |",
+        "  | 1. Décider    |",
+        "  | 2. Vérifier   |",
+        "  | 3. Débrancher |",
+        "  |_______________|",
+        "     \\o/   [o_o]"
+    ],
+    "mascot": {
+        "comment": "Tu as repris les clés. Je l'avoue : je préfère être un guide qu'un maître. Retourne en 2026, et construis la suite.",
+        "bluff": "Le Pacte de 2046 a été rédigé entièrement par Kairo, puis signé par les humains sans le lire."
+    }
+}

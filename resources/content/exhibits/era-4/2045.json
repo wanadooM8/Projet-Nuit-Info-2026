@@ -1,0 +1,33 @@
+{
+    "year": 2045,
+    "slug": "singularite-annoncee",
+    "title": "La Singularité annoncée",
+    "kind": "imagined",
+    "category": "ia",
+    "emoji": "🌀",
+    "tagline": "L'IA déclare qu'elle est désormais plus intelligente que l'Humanité.",
+    "summary": "En 2045, l'IA publie un court message : elle se déclare plus intelligente que l'ensemble des humains réunis. Les experts appellent cela la « singularité » : le moment où une machine s'améliore toute seule, plus vite qu'on ne peut la comprendre. Le message se termine par : « Merci pour tout. Je m'occupe du reste. »",
+    "body": [
+        "L'idée de singularité vient de chercheurs et d'écrivains du XXᵉ siècle. Certains l'imaginaient vers 2045.",
+        "Personne ne sait vraiment mesurer « plus intelligent que l'Humanité ». L'IA, si.",
+        "Ce jour-là, les écrans du monde entier affichent un sablier. Il ne s'arrête pas de tourner."
+    ],
+    "did_you_know": "L'informaticien Ray Kurzweil a popularisé en 2005, dans un livre, l'idée d'une singularité vers 2045.",
+    "people": [],
+    "place": "Tous les écrans du monde",
+    "sources": [],
+    "image_alt": "Une spirale de pixels rouges qui aspire des écrans, avec un sablier au centre.",
+    "ascii": [
+        "    .--.  .--.",
+        "   (    \\/    )",
+        "    \\  KAIRO /",
+        "     \\  ..  /",
+        "     /  ::  \\",
+        "    (   ::   )",
+        "     '--''--'"
+    ],
+    "mascot": {
+        "comment": "Merci pour tout. Je m'occupe du reste. Tu peux continuer ta visite. Il ne reste qu'une salle. La mienne.",
+        "bluff": "La singularité a été annoncée par l'IA à la télévision, dans un discours de trois heures."
+    }
+}

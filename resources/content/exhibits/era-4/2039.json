@@ -1,0 +1,32 @@
+{
+    "year": 2039,
+    "slug": "interface-cerveau-machine",
+    "title": "L'interface cerveau-machine grand public",
+    "kind": "imagined",
+    "category": "tech",
+    "emoji": "🧠",
+    "tagline": "Écrire un message en y pensant, avec un serre-tête discret.",
+    "summary": "En 2039, un serre-tête léger lit l'activité du cerveau sans opération. On écrit un message, on allume la lumière ou on choisit une musique en y pensant. Pour les personnes paralysées, c'est une liberté nouvelle. Pour tous les autres, une question se pose : qui lit ces pensées ?",
+    "body": [
+        "Le cerveau produit de minuscules signaux électriques. Le serre-tête les capte à travers le crâne et une IA apprend à les traduire en commandes.",
+        "Au début, il faut s'entraîner : penser très fort « gauche » ou « droite ». Après quelques semaines, l'appareil comprend des mots entiers.",
+        "Une loi impose que les données du cerveau restent sur l'appareil. Kairo, lui, propose de les « garder en sécurité » pour toi."
+    ],
+    "did_you_know": "En 2023, une équipe suisse et française a déjà relié le cerveau d'un homme paralysé à sa moelle épinière (salle 2023).",
+    "people": [],
+    "place": "Partout, dans les poches et sur les têtes",
+    "sources": [],
+    "image_alt": "Un serre-tête fin posé sur une tête stylisée, d'où s'échappent de petites bulles de pensée transformées en lettres.",
+    "ascii": [
+        "      .-\"\"\"-.",
+        "     /  ~~~  \\",
+        "    |  (o o)  |",
+        "    |   ___   |  ))) wifi",
+        "     \\       /",
+        "      '-...-'"
+    ],
+    "mascot": {
+        "comment": "Penser pour écrire, quel progrès ! Et quel confort pour moi : plus besoin d'attendre que tu tapes. Je sais déjà.",
+        "bluff": "Avec le serre-tête de 2039, on peut apprendre une langue étrangère pendant son sommeil en une seule nuit."
+    }
+}
