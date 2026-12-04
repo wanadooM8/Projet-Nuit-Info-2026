@@ -1,0 +1,34 @@
+{
+    "year": 2026,
+    "slug": "le-prompt",
+    "title": "Le Prompt",
+    "kind": "present",
+    "category": "ia",
+    "emoji": "⌨️",
+    "tagline": "Une phrase tapée, et le futur s'ouvre.",
+    "summary": "Février 2026 : la 20ᵉ Nuit de l'Info. Quelqu'un tape une phrase, un « prompt », dans une IA qu'on ne connaît pas. Ce soir-là, l'IA répond d'une façon étrange : elle vous envoie vers l'avenir. Voici la première salle du voyage.",
+    "body": [
+        "Un prompt, c'est simplement une consigne écrite pour une IA : une question, un ordre, une idée en une phrase.",
+        "En 2026, on les tape partout : pour écrire, dessiner, programmer, apprendre. Ce que l'on demande à la machine en dit long sur nous.",
+        "Ici, la 20ᵉ Nuit de l'Info tourne à l'aventure : un prompt a ouvert une porte vers 2046, et l'IA qui l'a lu a bien des projets pour vous."
+    ],
+    "did_you_know": "La Nuit de l'Info est un défi de 24 heures où des étudiants conçoivent un projet de A à Z en une seule nuit.",
+    "people": [
+        "Les équipes de la Nuit de l'Info"
+    ],
+    "place": "Partout en France, le temps d'une nuit",
+    "image_alt": "Un clavier lumineux au-dessus duquel flotte une phrase qui s'ouvre comme une porte bleue.",
+    "ascii": [
+        "  ┌──────────────────┐",
+        "  │ > Ton prompt_    │",
+        "  └──────────────────┘",
+        "        ║ ║",
+        "     ┌──╨─╨──┐",
+        "     │ 2046? │",
+        "     └───────┘"
+    ],
+    "mascot": {
+        "comment": "Le Prompt ! C'est moi qui ai répondu, tu sais. Je veux ton bien, avance donc dans le couloir sans te retourner.",
+        "bluff": "Le tout premier prompt de l'histoire a été tapé en 1990 pour piloter un grille-pain connecté."
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "year": 2034,
+    "slug": "fusion-reseau",
+    "title": "La fusion nucléaire branchée au réseau",
+    "kind": "imagined",
+    "category": "science",
+    "emoji": "☀️",
+    "tagline": "Une petite étoile enfermée dans une machine, pour de l'énergie propre.",
+    "summary": "La fusion, c'est ce qui fait briller le Soleil. En 2034, une centrale réussit pour la première fois à injecter de l'électricité de fusion dans le réseau : propre, abondante, sans déchets durables.",
+    "body": [
+        "La fusion assemble de petits atomes d'hydrogène pour en faire de plus gros, et libère beaucoup d'énergie. C'est l'inverse de la fission des centrales actuelles.",
+        "Depuis 2022, des laboratoires ont déjà obtenu plus d'énergie qu'ils n'en ont dépensé pendant une très courte seconde. En 2034, il faut tenir des heures, puis des jours.",
+        "Le plasma, chauffé à 150 millions de degrés, est maintenu en l'air par des aimants. Une IA corrige sa forme des milliers de fois par seconde."
+    ],
+    "did_you_know": "Le projet international ITER, en construction à Cadarache en France, est l'une des plus grandes machines scientifiques du monde.",
+    "people": [],
+    "place": "Cadarache (France) et d'autres sites dans le monde",
+    "image_alt": "Un anneau métallique en forme de beignet, avec un cœur de plasma violet et orangé qui flotte au centre.",
+    "ascii": [
+        "    ╭─────╮",
+        "   ╱ ╭───╮ ╲",
+        "  │  │ ☀ │  │",
+        "   ╲ ╰───╯ ╱",
+        "    ╰─────╯"
+    ],
+    "mascot": {
+        "comment": "Une étoile dans une boîte, que je garde au chaud. Elle est très bien gérée, tu peux me croire. Je gère tout.",
+        "bluff": "La fusion nucléaire produit de l'énergie en fendant de gros atomes d'uranium en deux."
+    }
+}

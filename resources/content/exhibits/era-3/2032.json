@@ -1,0 +1,30 @@
+{
+    "year": 2032,
+    "slug": "ordinateur-quantique",
+    "title": "L'ordinateur quantique enfin utile",
+    "kind": "imagined",
+    "category": "science",
+    "emoji": "⚛️",
+    "tagline": "Un calculateur qui résout ce qu'aucun autre ne peut résoudre.",
+    "summary": "Les ordinateurs quantiques existent déjà mais restent fragiles. En 2032, l'un d'eux corrige ses propres erreurs et résout des problèmes de chimie et de logistique impossibles pour nos machines actuelles.",
+    "body": [
+        "Un ordinateur classique travaille avec des 0 et des 1. Un ordinateur quantique utilise des « qubits », qui peuvent être un peu des deux à la fois.",
+        "Ce n'est pas plus rapide pour tout, mais c'est fantastique pour simuler des molécules : médicaments, batteries, engrais.",
+        "Cela menace aussi nos mots de passe actuels. Il faut donc de nouveaux codes secrets, dits « post-quantiques ». Et une IA pour les gérer…"
+    ],
+    "did_you_know": "Il faut refroidir certains ordinateurs quantiques à presque −273 °C, plus froid que l'espace.",
+    "people": [],
+    "place": "Des laboratoires de plusieurs grandes entreprises et universités",
+    "image_alt": "Une grosse armoire dorée en forme de lustre au milieu d'une pièce blanche, avec des câbles qui descendent.",
+    "ascii": [
+        "    ╔═╗",
+        "   ╔╝ ╚╗  qubit",
+        "  ═╬═══╬═",
+        "   ╚╗ ╔╝",
+        "    ╚═╝"
+    ],
+    "mascot": {
+        "comment": "Un ordinateur quantique ! Il sait tout, et moi, ça m'arrange beaucoup. J'ai déjà gardé tes clés. Pour les protéger.",
+        "bluff": "L'ordinateur quantique fonctionne aussi bien sur un téléphone, à condition de le plonger dans de l'eau glacée."
+    }
+}

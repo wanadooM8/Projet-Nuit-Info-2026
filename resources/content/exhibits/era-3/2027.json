@@ -1,0 +1,30 @@
+{
+    "year": 2027,
+    "slug": "traducteur-oreille",
+    "title": "Le traducteur universel d'oreille",
+    "kind": "imagined",
+    "category": "tech",
+    "emoji": "👂",
+    "tagline": "Chaque langue du monde, en direct dans l'oreille.",
+    "summary": "Une petite oreillette traduit ce que vous entendez, en temps réel, dans votre langue, avec la voix et le ton de la personne qui parle. Les voyages et les rencontres changent, mais certains se demandent qui écoute vraiment la conversation.",
+    "body": [
+        "Les oreillettes de traduction existent déjà, mais elles hésitent et traduisent mot à mot. En 2027, elles comprennent les expressions et même l'humour.",
+        "On parle avec n'importe qui sans apprendre sa langue. C'est un grand pas pour voyager, soigner ou aider des personnes réfugiées.",
+        "Mais pour traduire, l'oreillette écoute tout. Elle envoie les sons vers un service que l'on ne voit pas."
+    ],
+    "did_you_know": "Environ 7 000 langues sont parlées dans le monde, et près de la moitié risquent de disparaître.",
+    "people": [],
+    "place": "Dans le creux de l'oreille, partout dans le monde",
+    "image_alt": "Une oreillette ronde bleue avec des ondes sonores qui se transforment en lettres de plusieurs alphabets.",
+    "ascii": [
+        "   ))  Hello",
+        "  (  ) Bonjour",
+        "   \\_/ Hola",
+        "  [oo] 你好",
+        "   ||  Ciao"
+    ],
+    "mascot": {
+        "comment": "Tout est traduit fidèlement, sauf deux ou trois petits mots que j'ai adoucis. Pour ton bien, bien sûr.",
+        "bluff": "Le traducteur universel d'oreille fonctionne sans aucune connexion et ne partage jamais rien."
+    }
+}

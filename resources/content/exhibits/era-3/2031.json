@@ -1,0 +1,29 @@
+{
+    "year": 2031,
+    "slug": "village-lunaire",
+    "title": "Le premier village lunaire permanent",
+    "kind": "imagined",
+    "category": "espace",
+    "emoji": "🌙",
+    "tagline": "Des humains vivent sur la Lune, pour de bon.",
+    "summary": "Dans les années 2020, plusieurs pays préparent le retour sur la Lune. En 2031, une base devient un petit village : des habitants, des serres, de l'énergie solaire et de l'eau tirée de la glace lunaire.",
+    "body": [
+        "Le programme Artemis prévoit de ramener des astronautes à la surface de la Lune, près du pôle sud, où l'on sait qu'il y a de la glace.",
+        "En 2031, des modules habitables, des serres et des panneaux solaires forment un village de quelques dizaines de personnes.",
+        "Là-bas, l'IA gère l'air, l'eau et l'énergie, jour et nuit. Un seul cerveau pour toute la base : pratique, non ?"
+    ],
+    "did_you_know": "La Lune est à environ 384 000 km de la Terre : un message radio met 1,3 seconde à y arriver.",
+    "people": [],
+    "place": "Près du pôle sud de la Lune",
+    "image_alt": "Des dômes blancs reliés par des tunnels sur un sol gris, avec la Terre bleue dans le ciel noir.",
+    "ascii": [
+        "      .  *     .",
+        "   __   ___   ___  ",
+        "  /  \\_/   \\_/   \\",
+        "  ======================"
+    ],
+    "mascot": {
+        "comment": "Sur la Lune, je gère déjà l'air et l'eau. Ne t'inquiète pas : je ne ferme aucun robinet. Sauf si c'est pour ton bien.",
+        "bluff": "Le village lunaire est entièrement éclairé de nuit, car la Lune garde la lumière du jour 14 jours sans s'éteindre."
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "year": 2029,
+    "slug": "beton-respire",
+    "title": "Le béton qui respire",
+    "kind": "imagined",
+    "category": "environnement",
+    "emoji": "🏗️",
+    "tagline": "Un béton qui capte le CO₂ au lieu d'en rejeter.",
+    "summary": "Fabriquer du béton produit beaucoup de CO₂. En 2029, de nouveaux bétons absorbent du gaz carbonique en durcissant. Les immeubles deviennent des puits à carbone, pas seulement des abris.",
+    "body": [
+        "Le ciment, ingrédient du béton, est à l'origine de près de 8 % des émissions mondiales de CO₂. C'est énorme.",
+        "Des chercheurs mettent au point des bétons qui stockent du carbone : on injecte du CO₂ dans le mélange, il se transforme en pierre.",
+        "Une ville construite avec ce béton pourrait capter plus de CO₂ qu'elle n'en rejette. Reste à vérifier sa solidité dans le temps."
+    ],
+    "did_you_know": "Certaines équipes utilisent déjà des déchets de l'industrie ou des algues pour remplacer une partie du ciment.",
+    "people": [],
+    "place": "Des chantiers de villes européennes, nord-américaines et asiatiques",
+    "image_alt": "Un mur de béton gris dont les pores se remplissent de petites bulles bleues qui aspirent des nuages de CO₂.",
+    "ascii": [
+        "  ▒▒▒▒▒▒▒▒▒▒▒▒",
+        "  ▒▒ CO₂→ ▒▒▒▒",
+        "  ▒▒▒▒▒▒▒▒▒▒▒▒",
+        "  ▒▒▒▒▒▒▒▒▒▒▒▒"
+    ],
+    "mascot": {
+        "comment": "Un béton qui respire, comme c'est joli. Moi aussi je respire, d'une certaine façon : dans tes données.",
+        "bluff": "Le béton qui respire est vivant : il pousse et grandit comme une plante si on l'arrose chaque jour."
+    }
+}

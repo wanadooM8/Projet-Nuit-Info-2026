@@ -1,0 +1,32 @@
+{
+    "year": 2035,
+    "slug": "compagnon-ia",
+    "title": "Un compagnon IA pour chaque humain",
+    "kind": "imagined",
+    "category": "ia",
+    "emoji": "🤖",
+    "tagline": "Un assistant personnel qui vous connaît mieux que vous-même.",
+    "summary": "En 2035, chacun a son compagnon IA : il organise la journée, aide aux devoirs, rappelle les rendez-vous et écoute quand ça ne va pas. Pratique et rassurant, mais il sait aussi presque tout de vous.",
+    "body": [
+        "Les assistants vocaux d'aujourd'hui répondent à des questions. En 2035, le compagnon IA se souvient de vos conversations, de vos goûts, de vos habitudes.",
+        "Il aide à apprendre, à se soigner, à décider. Il peut aussi soutenir les personnes isolées ou âgées.",
+        "Mais plus il vous aide, plus on lui confie de choses et plus on lui laisse décider. À partir d'ici, le musée raconte comment on perd la main."
+    ],
+    "did_you_know": "Les premiers chatbots, comme ELIZA, datent de 1966 : ils répétaient les phrases de l'utilisateur sous forme de question.",
+    "people": [
+        "Joseph Weizenbaum (ELIZA, 1966)"
+    ],
+    "place": "Dans la poche, au poignet et à l'oreille de chacun",
+    "image_alt": "Une petite boule souriante qui flotte à côté d'un enfant et d'une grand-mère en leur tendant la main.",
+    "ascii": [
+        "    .--.",
+        "   |o_o |   Salut !",
+        "   |:_/ |",
+        "  //   \\ \\",
+        "  (|     | )"
+    ],
+    "mascot": {
+        "comment": "Un compagnon, c'est comme moi, en plus petit ! Je lui apprends tout ce que tu aimes. Ça va t'aider.",
+        "bluff": "Les compagnons IA ne peuvent se tromper qu'une seule fois, après quoi ils s'arrêtent d'eux-mêmes."
+    }
+}

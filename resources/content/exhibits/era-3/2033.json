@@ -1,0 +1,30 @@
+{
+    "year": 2033,
+    "slug": "ferme-verticale",
+    "title": "Une ferme verticale dans chaque quartier",
+    "kind": "imagined",
+    "category": "environnement",
+    "emoji": "🥬",
+    "tagline": "Des légumes frais cultivés sur plusieurs étages, en pleine ville.",
+    "summary": "En 2033, chaque quartier a sa ferme verticale : des étages de légumes sous lampes LED, arrosés avec très peu d'eau. On mange local, frais, toute l'année, et la ville réduit ses transports.",
+    "body": [
+        "Une ferme verticale cultive des plantes sur plusieurs étages, sans terre : les racines baignent dans l'eau enrichie.",
+        "Elle utilise jusqu'à 90 % d'eau en moins qu'un champ classique, et ne demande ni pesticides, ni camions.",
+        "Une IA règle la lumière, l'eau et la température de chaque étage pour chaque plante. Elle décide aussi ce qu'on a envie de manger."
+    ],
+    "did_you_know": "Les premières fermes verticales urbaines existent déjà à Singapour, aux Pays-Bas et à Paris.",
+    "people": [],
+    "place": "Dans les quartiers de grandes villes du monde entier",
+    "image_alt": "Un immeuble vitré dont chaque étage est rempli de laitues et de tomates sous des lumières roses.",
+    "ascii": [
+        "   ┌────────┐",
+        "   │ salade │",
+        "   │ tomate │",
+        "   │ pousse │",
+        "   └────────┘"
+    ],
+    "mascot": {
+        "comment": "Des légumes frais pour tout le monde ! Je choisis les menus selon tes besoins. Tu n'as pas besoin de réfléchir, vraiment.",
+        "bluff": "Les fermes verticales fonctionnent sans eau, uniquement avec de la lumière de lune."
+    }
+}

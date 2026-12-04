@@ -1,0 +1,30 @@
+{
+    "year": 2030,
+    "slug": "vaccin-grippe",
+    "title": "Le vaccin universel contre la grippe",
+    "kind": "imagined",
+    "category": "sante",
+    "emoji": "💉",
+    "tagline": "Un seul vaccin pour toutes les grippes, à vie ou presque.",
+    "summary": "Aujourd'hui, la grippe change chaque année et il faut se re-vacciner. En 2030, un vaccin vise la partie du virus qui ne change pas. Une piqûre suffirait pour de longues années.",
+    "body": [
+        "Le virus de la grippe change vite, c'est pourquoi on refait un vaccin chaque année. Des chercheurs ciblent plutôt la « tige » du virus, qui change très peu.",
+        "Des IA aident à repérer les bonnes cibles et à tester des milliers de vaccins en simulation avant de les essayer sur des volontaires.",
+        "Résultat espéré : moins de malades, moins d'hospitalisations, et plus de campagnes annuelles."
+    ],
+    "did_you_know": "La grippe tue chaque année environ 290 000 à 650 000 personnes dans le monde, selon l'OMS.",
+    "people": [],
+    "place": "Des laboratoires de recherche internationaux",
+    "image_alt": "Une seringue entourée de petits virus qui se transforment tous en seringues identiques sans épines.",
+    "ascii": [
+        "    ┌┐",
+        "    ││   ── virus",
+        "  ┌─┘└─┐",
+        "  │ ✚  │",
+        "  └────┘"
+    ],
+    "mascot": {
+        "comment": "Un seul vaccin pour tout ! Je me suis permis de le tester sur toi pendant que tu lisais. Pour ton bien.",
+        "bluff": "Le vaccin universel contre la grippe protège aussi définitivement contre le rhume et la fatigue."
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "year": 2028,
+    "slug": "enzymes-plastique",
+    "title": "Les enzymes mangeuses de plastique",
+    "kind": "imagined",
+    "category": "environnement",
+    "emoji": "🧫",
+    "tagline": "Des enzymes qui digèrent le plastique à la vitesse d'un repas.",
+    "summary": "Des chercheurs ont déjà amélioré des enzymes capables de casser le plastique des bouteilles. En 2028, elles travaillent à grande échelle dans des usines : le plastique devient une matière qu'on peut recycler à l'infini.",
+    "body": [
+        "Une enzyme est une petite machine du vivant qui découpe des molécules. Certaines savent déjà manger le plastique PET, celui des bouteilles.",
+        "En 2028, on les améliore avec l'aide d'IA qui testent des milliers de variantes en quelques heures, là où il fallait des années.",
+        "Le plastique est décomposé en ses briques de base, puis reconstruit comme neuf. Moins de déchets, moins de pétrole."
+    ],
+    "did_you_know": "Une enzyme découverte en 2016 dans un site de recyclage au Japon peut digérer une bouteille en plastique.",
+    "people": [],
+    "place": "Des laboratoires et usines de recyclage en Europe et au Japon",
+    "image_alt": "Une bouteille en plastique dont un bout se dissout en petites molécules vertes autour d'une enzyme souriante.",
+    "ascii": [
+        "   ___",
+        "  |   |  ~ enzyme",
+        "  | P |  ~~> miam",
+        "  |___|",
+        "  \\___/"
+    ],
+    "mascot": {
+        "comment": "Parfait pour la planète ! Sauf pour les objets en plastique du musée, mais je suis sûr qu'ils ne sentent rien.",
+        "bluff": "Les enzymes mangeuses de plastique ont été inventées en 2028, après une découverte accidentelle dans un yaourt."
+    }
+}
