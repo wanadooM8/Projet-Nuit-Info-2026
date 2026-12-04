@@ -2,6 +2,7 @@
 
 namespace App\Terminal\Screens;
 
+use App\Models\ExhibitVote;
 use App\Museum\Era;
 use App\Museum\Exhibit;
 use App\Museum\ExhibitRepository;
@@ -27,6 +28,7 @@ final class MuseumYearScreen implements Screen
         $malice = $this->exhibits->maliceFor($year);
         $previous = $this->exhibits->previous($year);
         $next = $this->exhibits->next($year);
+        $votes = (int) (ExhibitVote::query()->where('year', $year)->value('count') ?? 0);
 
         $eraColor = $this->eraColor($era->id);
         $kindLabel = $this->kindLabel($exhibit->kind);
@@ -72,6 +74,9 @@ final class MuseumYearScreen implements Screen
 
         $lines[] = '';
         array_push($lines, ...$this->kairoBox($canvas, $exhibit, $malice));
+
+        $lines[] = '';
+        $lines[] = $canvas->style("♥ Votes pour {$exhibit->year} : {$votes}", 'magenta');
 
         $lines[] = '';
         $lines[] = $canvas->rule('─');
@@ -161,7 +166,7 @@ final class MuseumYearScreen implements Screen
             $lines[] = '  → '.$next->year.' : '.$canvas->style("curl -sL {$root}/annee/{$next->year}", 'cyan');
         }
 
-        $lines[] = '  ♥ Voter : '.$canvas->style("curl -sL -X POST {$root}/annee/{$year}/vote", 'magenta');
+        $lines[] = '  ♥ Voter : '.$canvas->style("curl -sL -d \"\" {$root}/annee/{$year}/vote", 'magenta');
         $lines[] = '  ☰ Plan  : '.$canvas->style("curl -sL {$root}/plan", 'cyan');
 
         return $lines;
