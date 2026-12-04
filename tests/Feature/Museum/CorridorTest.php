@@ -50,4 +50,24 @@ class CorridorTest extends TestCase
         $this->get('/annee/2005')->assertNotFound();
         $this->get('/annee/2047')->assertNotFound();
     }
+
+    public function test_exhibit_detail_is_loaded_on_demand_via_partial_reload(): void
+    {
+        $this->get(route('museum.year', ['year' => 2026]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->missing('exhibitDetail')
+            );
+
+        $this->get(route('museum.year', ['year' => 2026, 'detail' => 2012]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->reloadOnly('exhibitDetail', fn (Assert $reload) => $reload
+                    ->where('exhibitDetail.year', 2012)
+                    ->where('exhibitDetail.era', 1)
+                    ->where('exhibitDetail.malice', 0)
+                    ->hasAll(['exhibitDetail.body', 'exhibitDetail.did_you_know', 'exhibitDetail.sources', 'exhibitDetail.mascot'])
+                )
+            );
+    }
 }

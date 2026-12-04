@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ExhibitVote;
 use App\Museum\ExhibitRepository;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Response;
 
 /**
@@ -50,6 +51,22 @@ class CorridorController extends Controller
                 fn ($era): array => $era->toArray(),
                 array_values($this->exhibits->eras()),
             ),
+            'exhibitDetail' => Inertia::optional(function () use ($request, $year): array {
+                $detailYear = $request->integer('detail', $year);
+
+                abort_unless(
+                    $detailYear >= ExhibitRepository::MIN_YEAR && $detailYear <= ExhibitRepository::MAX_YEAR,
+                    404,
+                );
+
+                $exhibit = $this->exhibits->find($detailYear);
+
+                return [
+                    ...$exhibit->toArray(),
+                    'era' => $this->exhibits->eraFor($detailYear)->id,
+                    'malice' => $this->exhibits->maliceFor($detailYear),
+                ];
+            }),
         ]);
     }
 }

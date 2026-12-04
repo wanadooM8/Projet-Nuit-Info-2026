@@ -1,6 +1,10 @@
 import { Head } from '@inertiajs/react';
 import { useEffect } from 'react';
 import {
+    ExhibitDetail,
+    type ExhibitDetailData,
+} from '@/components/exhibit-detail';
+import {
     Podium,
     ROOM_COUNT,
     FIRST_YEAR,
@@ -15,6 +19,7 @@ type CorridorProps = {
     votes: Record<string, number>;
     votedYears: number[];
     eras: { id: number; name: string; start_year: number; end_year: number }[];
+    exhibitDetail?: ExhibitDetailData | null;
 };
 
 /** Nombre de salles rendues de part et d'autre de l'année courante (design.md §8). */
@@ -26,6 +31,7 @@ export default function Corridor({
     eras,
     votes,
     votedYears,
+    exhibitDetail,
 }: CorridorProps) {
     const { stage, track, index, interacted, step, handlers } =
         useCorridor(currentYear);
@@ -123,6 +129,11 @@ export default function Corridor({
                     </div>
                 </div>
             </div>
+            <ExhibitDetail
+                detail={exhibitDetail}
+                votes={votes}
+                votedYears={votedYears}
+            />
         </>
     );
 }
