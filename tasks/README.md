@@ -63,7 +63,10 @@ Optionnel : ne prends que la piste X (ajoute --track=X à next).
 6. **Vérifier** (définition de « fini » commune à toutes les tâches de code) :
     - tests ciblés verts : `php artisan test --compact --filter=…` (écris-en pour le PHP que tu ajoutes) ;
     - PHP modifié ⇒ `vendor/bin/pint --dirty --format agent` ;
-    - front modifié ⇒ `npm run types:check` et `npm run build` ;
+    - front modifié ⇒ `npm run check` (lint + formatage : un simple avertissement fait échouer la CI,
+      `npx vp check --fix` corrige le formatage), `npm run types:check` et `npm run build` ;
+    - avant de pousser, `composer ci:check` doit être vert : c'est exactement ce que lance la CI, et un
+      échec bloque le déploiement pour toute l'équipe ;
     - aucun secret commité, aucune nouvelle dépendance sans accord humain (`block` pour demander) ;
     - les cases « Fini quand » de la tâche sont vraies.
 7. **Intégrer** : commits clairs préfixés par l'ID (`MUS-01: couloir horizontal`), puis
