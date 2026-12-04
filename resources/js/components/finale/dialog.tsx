@@ -5,6 +5,7 @@ import { MascotArt } from '@/components/mascot-art';
 import { say, useMascot } from '@/components/mascot/store';
 import { emit } from '@/lib/events';
 import { year as museumYear } from '@/routes/museum';
+import { index as shopIndex } from '@/routes/shop';
 import linesContent from '../../../content/mascot/lines.json';
 import { isCorrectAnswer } from './answers';
 import { SEEN_KEY } from './index';
@@ -22,6 +23,10 @@ import './finale.css';
  */
 
 const ARRIVAL_YEAR = 2026;
+
+/** SHP-10 : comme dans tout musée, Kairo propose de sortir par la boutique. */
+const SHOP_EXIT_LINE =
+    'Dernière chose : comme dans tout bon musée, la sortie passe par la boutique. Je promets de ne rien vous vendre… enfin, presque rien.';
 
 type Question = {
     year: number;
@@ -83,14 +88,17 @@ export default function FinaleDialog({ onClose }: { onClose: () => void }) {
         };
     }, [open]);
 
-    const finish = (outcome: 'human' | 'skipped') => {
+    const finish = (
+        outcome: 'human' | 'skipped',
+        destination: string = museumYear(ARRIVAL_YEAR).url,
+    ) => {
         rememberSeen(outcome);
         setOpen(false);
         onClose();
         emit('finale:end', { outcome });
 
         if (outcome === 'human') {
-            router.visit(museumYear(ARRIVAL_YEAR).url);
+            router.visit(destination);
             say({ text: resolution[5], mood: 'happy', priority: 'high' });
         }
     };
@@ -170,6 +178,9 @@ export default function FinaleDialog({ onClose }: { onClose: () => void }) {
                                     muted={muted}
                                     onReturn={() => {
                                         finish('human');
+                                    }}
+                                    onShop={() => {
+                                        finish('human', shopIndex().url);
                                     }}
                                 />
                             ) : null}
@@ -327,9 +338,11 @@ function QuestionStep({
 function Resolution({
     muted,
     onReturn,
+    onShop,
 }: {
     muted: boolean;
     onReturn: () => void;
+    onShop: () => void;
 }) {
     return (
         <>
@@ -340,6 +353,7 @@ function Resolution({
                     <p key={line}>{line}</p>
                 ))
             )}
+            {muted ? null : <p>{SHOP_EXIT_LINE}</p>}
             <div className="finale-actions">
                 <button
                     type="button"
@@ -350,6 +364,13 @@ function Resolution({
                     onClick={onReturn}
                 >
                     Retour en 2026
+                </button>
+                <button
+                    type="button"
+                    className="finale-btn finale-btn-quiet"
+                    onClick={onShop}
+                >
+                    Sortir par la boutique
                 </button>
             </div>
         </>

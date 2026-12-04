@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { useId, useState } from 'react';
 import { year as museumYear } from '@/routes/museum';
+import { index as shopIndex } from '@/routes/shop';
 
 type MapExhibit = {
     year: number;
@@ -61,7 +62,8 @@ export default function Map({ eras }: { eras: MapEra[] }) {
                     <p className="mt-2">
                         41 salles, une par année, de 2006 à 2046. On arrive en
                         2026 : à gauche le passé réel, à droite le futur
-                        imaginé. Chaque lien ouvre la salle dans le couloir.
+                        imaginé. Chaque lien ouvre la salle dans le couloir. La
+                        boutique du musée vous attend au bout du plan.
                     </p>
 
                     <fieldset className="mt-4">
@@ -154,6 +156,25 @@ export default function Map({ eras }: { eras: MapEra[] }) {
                         </section>
                     );
                 })}
+
+                <Link
+                    href={shopIndex().url}
+                    className="mt-6 flex items-center justify-between gap-4 rounded-md border-[3px] border-ink bg-cream px-5 py-4 shadow-[4px_4px_0_var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+                >
+                    <span className="min-w-0">
+                        <span className="block text-xl font-semibold underline decoration-2 underline-offset-2">
+                            Boutique du musée
+                        </span>
+                        <span className="block text-sm">
+                            Sortie par la boutique, comme dans tout musée : des
+                            répliques des objets exposés, et du vrai matériel de
+                            sport.
+                        </span>
+                    </span>
+                    <span aria-hidden="true" className="text-2xl font-semibold">
+                        →
+                    </span>
+                </Link>
             </div>
         </>
     );

@@ -207,6 +207,23 @@
     text-decoration: underline;
 }
 
+.exhibit-shop {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.exhibit-shop a {
+    color: var(--era-strong, #8e3b6e);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+}
+
+.exhibit-shop a:focus-visible {
+    outline: 3px solid #2b2233;
+    outline-offset: 2px;
+}
+
 .exhibit-kairo {
     margin-top: 1rem;
     padding: 0.85rem 1rem;

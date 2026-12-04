@@ -1,7 +1,8 @@
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import VoteButton from '@/components/vote-button';
 import { useMuseumEvent } from '@/lib/events';
+import { index as shopIndex, show as shopShow } from '@/routes/shop';
 import './exhibit-detail.css';
 
 export type ExhibitDetailData = {
@@ -22,6 +23,8 @@ export type ExhibitDetailData = {
     mascot: { comment: string; bluff: string };
     era: number;
     malice: number;
+    /** Produit du catalogue qui cite cet objet dans `related` (SHP-10), si le serveur le fournit. */
+    replica?: { slug: string; title: string } | null;
 };
 
 type ExhibitDetailProps = {
@@ -265,6 +268,24 @@ export function ExhibitDetail({
                                 <p>{activeDetail.mascot.comment}</p>
                             </div>
                         ) : null}
+
+                        <p className="exhibit-shop">
+                            {activeDetail.replica ? (
+                                <Link
+                                    href={
+                                        shopShow(activeDetail.replica.slug).url
+                                    }
+                                >
+                                    La réplique est en boutique :{' '}
+                                    {activeDetail.replica.title}
+                                </Link>
+                            ) : (
+                                <Link href={shopIndex().url}>
+                                    Des répliques vous attendent à la boutique
+                                    du musée
+                                </Link>
+                            )}
+                        </p>
 
                         <div className="exhibit-footer">
                             <VoteButton
