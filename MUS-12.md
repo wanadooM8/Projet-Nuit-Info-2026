@@ -1,14 +1,14 @@
 ---
 id: MUS-12
 title: Intro « le prompt de l'IA obscure »
-status: todo
+status: in_progress
 priority: P1
 track: MUS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/components/intro]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 04:54
 done_at:
 ---
 
@@ -27,3 +27,4 @@ La scène d'ouverture du sujet (SPEC.md §1) : on tape n'importe quoi dans le pr
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:54 — prise par ethan-claude-2
