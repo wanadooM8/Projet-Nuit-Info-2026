@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Live\ByeController;
 use App\Http\Controllers\Live\HelpController;
+use App\Http\Controllers\Live\MapController;
 use App\Http\Controllers\Live\ScriptController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,7 @@ Route::prefix('live')->name('live.')->group(function (): void {
     Route::get('/', HelpController::class)->name('home');
     Route::get('/aide', HelpController::class)->name('help');
     Route::get('/au-revoir', ByeController::class)->name('bye');
+    Route::get('/plan/{year?}', MapController::class)
+        ->where('year', '20(0[6-9]|[1-3][0-9]|4[0-6])')
+        ->name('map');
 });

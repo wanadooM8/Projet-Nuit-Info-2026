@@ -19,7 +19,7 @@ class HelpController extends Controller
     {
         $canvas = Canvas::forRequest($request);
         $base = Commands::baseUrl();
-        $keys = (new KeyMap)->get('?', '/live/aide', 'aide')->quit();
+        $keys = (new KeyMap)->get('m', '/live/plan', 'plan')->get('?', '/live/aide', 'aide')->quit();
 
         $section = static fn (string $title): string => '  '.$canvas->style(' '.$title.' ', 'bold fg:ink bg:cream');
         $row = static fn (string $key, string $text): string => '    '.$canvas->bold(str_pad($key, 9)).$text;

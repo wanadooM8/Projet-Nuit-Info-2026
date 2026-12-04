@@ -24,7 +24,7 @@ class LiveProtocolTest extends TestCase
 
         $response->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=utf-8')
-            ->assertHeader('X-Musee-Keys', '?=GET:/live/aide q=QUIT')
+            ->assertHeader('X-Musee-Keys', 'm=GET:/live/plan ?=GET:/live/aide q=QUIT')
             ->assertHeader('X-Musee-Refresh', '10');
 
         $this->assertImage((string) $response->getContent(), 100, 30);
@@ -36,7 +36,7 @@ class LiveProtocolTest extends TestCase
     {
         $response = $this->live('/live', 80, 24);
 
-        $response->assertOk()->assertHeader('X-Musee-Keys', '?=GET:/live/aide q=QUIT');
+        $response->assertOk()->assertHeader('X-Musee-Keys', 'm=GET:/live/plan ?=GET:/live/aide q=QUIT');
         $this->assertImage((string) $response->getContent(), 80, 24);
     }
 
@@ -72,7 +72,7 @@ class LiveProtocolTest extends TestCase
         $this->assertNotSame('', $etag);
 
         $refresh = $this->live('/live/aide', 80, 24, ['X-Musee-If' => $etag]);
-        $refresh->assertNoContent()->assertHeader('X-Musee-Keys', '?=GET:/live/aide q=QUIT');
+        $refresh->assertNoContent()->assertHeader('X-Musee-Keys', 'm=GET:/live/plan ?=GET:/live/aide q=QUIT');
 
         $this->live('/live/aide', 80, 24, ['X-Musee-If' => 'ancien'])->assertOk();
     }
@@ -173,7 +173,7 @@ class LiveProtocolTest extends TestCase
         $bar = end($rows);
 
         foreach (explode(' ', (string) $response->headers->get('X-Musee-Keys')) as $pair) {
-            $key = strstr($pair, '=', true);
+            $key = explode('=', $pair, 2)[0];
             $this->assertStringContainsString(KeyMap::NAMED_KEYS[$key] ?? $key, $bar);
         }
     }
