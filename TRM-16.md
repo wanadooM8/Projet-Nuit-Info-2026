@@ -1,7 +1,7 @@
 ---
 id: TRM-16
 title: Curl joli : route courte /{année} (curl -sL …/2012)
-status: in_progress
+status: done
 priority: P2
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [routes/web.php, SPEC.md, tests/Feature/ShortYearRouteTest.php]
 owner: gabriel-claude-curl-5
 claimed_at: 2026-12-04 06:43
-done_at:
+done_at: 2026-12-04 06:47
 ---
 
 ## Contexte
@@ -39,3 +39,4 @@ Refonte « curl joli » (bonus). Kairo dit en curl « Tapez /{year} pour une sal
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:43 — prise par gabriel-claude-curl-5
+- 2026-12-04 06:47 — terminée par gabriel-claude-curl-5 (HEAD 1488eda) — Livré (1488eda) : GET /{year} (2006 → 2046, nom museum.year.short) dans routes/web.php, 302 vers /annee/{year} pour le web comme pour curl, requête brute gardée (?nocolor, ?couleurs=16). SPEC § 9.3 à jour. ShortYearRouteTest : web, curl (redirection texte + suivie avec ?nocolor), bornes 2006/2046, 404 pour 1999/2005/2047/5 chiffres, pas de collision (/aide, /plan, /boutique, /mascotte, /voyage). Vérifié : curl -sL localhost/2012 affiche la salle 2012. Les écrans (TRM-17, TRM-18…) peuvent afficher /2012 au lieu de /annee/2012 ; Commands non modifié. Piège : ConvertEmptyStringsToNull vide ?nocolor dans $request->query(), d'où getQueryString().
