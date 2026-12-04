@@ -1,0 +1,144 @@
+/*
+ * Époque 2 (2016–2025) — « Tout en réseau » (studio néon).
+ * Référence : docs/maquettes/les-4-salles.png + design.md § 2, § 4, § 5.
+ * Vitesses de parallaxe : mur ×0.5 · plafond/sol ×0.9 · mobilier ×0.8 · murs latéraux fixes.
+ * Néons cyan et rose : seule époque où ils sont permis (design.md § 10.1) ; aucun ne clignote.
+ */
+
+.era2-room {
+    position: absolute;
+    inset: 0;
+    background-color: #1c1a4a;
+}
+
+.era2-wall {
+    position: absolute;
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-color: var(--era-wall, #3a2f8f);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500' viewBox='0 0 1200 500' preserveAspectRatio='none'%3E %3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E %3Cpath d='M250 60h140q16 0 16 16v86q0 16-16 16h-80l-34 30v-30h-26q-16 0-16-16V76q0-16 16-16z' stroke='%232b2233' stroke-width='14'/%3E %3Cpath d='M250 60h140q16 0 16 16v86q0 16-16 16h-80l-34 30v-30h-26q-16 0-16-16V76q0-16 16-16z' stroke='%23ff4fa0' stroke-width='7'/%3E %3Cpath d='M320 160c-40-26-56-46-56-66 0-14 12-24 26-24 12 0 22 8 30 18 8-10 18-18 30-18 14 0 26 10 26 24 0 20-16 40-56 66z' stroke='%232b2233' stroke-width='13'/%3E %3Cpath d='M320 160c-40-26-56-46-56-66 0-14 12-24 26-24 12 0 22 8 30 18 8-10 18-18 30-18 14 0 26 10 26 24 0 20-16 40-56 66z' stroke='%233fe0e0' stroke-width='6'/%3E %3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.5px * var(--k, 1)) 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era2-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12.2%;
+    background-color: var(--era-side, #2a2470);
+}
+
+/* Panneaux acoustiques sombres et néons le long des arêtes (rose au plafond à gauche, cyan au sol). */
+.era2-side-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 14%, 100% 74%, 0 100%);
+    background-image:
+        linear-gradient(
+            to bottom right,
+            transparent 47%,
+            #ff4fa0 47% 53%,
+            transparent 53%
+        ),
+        linear-gradient(
+            to top right,
+            transparent 47%,
+            #3fe0e0 47% 53%,
+            transparent 53%
+        ),
+        linear-gradient(#1c1a4a, #1c1a4a);
+    background-size:
+        100% 14%,
+        100% 26%,
+        42% 36%;
+    background-position:
+        0 0,
+        0 100%,
+        40% 34%;
+    background-repeat: no-repeat;
+    border-right: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era2-side-r {
+    right: 0;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 74%);
+    background-image:
+        linear-gradient(
+            to bottom left,
+            transparent 47%,
+            #3fe0e0 47% 53%,
+            transparent 53%
+        ),
+        linear-gradient(
+            to top left,
+            transparent 47%,
+            #ff4fa0 47% 53%,
+            transparent 53%
+        ),
+        linear-gradient(#1c1a4a, #1c1a4a);
+    background-size:
+        100% 14%,
+        100% 26%,
+        42% 36%;
+    background-position:
+        0 0,
+        0 100%,
+        60% 34%;
+    background-repeat: no-repeat;
+    border-left: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era2-ceiling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14%;
+    background-color: var(--era-ceiling, #1c1a4a);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='140' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E %3Crect x='420' y='54' width='360' height='16' rx='8' fill='%233fe0e0' stroke='%232b2233' stroke-width='4'/%3E %3Crect x='436' y='59' width='328' height='5' rx='2' fill='%23fbf6ea'/%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(-52deg);
+    transform-origin: 50% 100%;
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Sol en dalles sombres */
+.era2-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 26%;
+    background-color: var(--era-floor, #1c1a4a);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 16vmin,
+            #2a2470 16vmin 16.4vmin
+        ),
+        repeating-linear-gradient(0deg, transparent 0 22%, #2a2470 22% 24%);
+    background-position: calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(52deg);
+    transform-origin: 50% 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Mobilier ×0.8 : ring light et smartphone à gauche, casque VR sur caisson à droite */
+.era2-furniture {
+    position: absolute;
+    top: 14%;
+    bottom: 22%;
+    left: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='540' viewBox='0 0 1280 540' preserveAspectRatio='xMidYMax meet'%3E %3Cg stroke='%232b2233' stroke-linejoin='round' stroke-linecap='round'%3E %3Cpath d='M240 300v150M240 450l-60 84M240 450l60 84M240 450v84' fill='none' stroke-width='6'/%3E %3Cpath d='M240 300v150' stroke='%239b9aa3' stroke-width='3'/%3E %3Ccircle cx='240' cy='190' r='96' fill='%23fbf6ea' stroke-width='5'/%3E %3Ccircle cx='240' cy='190' r='64' fill='%231c1a4a' stroke-width='4'/%3E %3Crect x='214' y='144' width='52' height='92' rx='8' fill='%232b2233' stroke-width='3'/%3E %3Crect x='220' y='152' width='40' height='76' rx='4' fill='%233a2f8f' stroke='none'/%3E %3Ccircle cx='240' cy='178' r='9' fill='%23ff4fa0' stroke='none'/%3E %3Cpath d='M224 222q16-26 32 0z' fill='%23ff4fa0' stroke='none'/%3E %3Crect x='1010' y='392' width='150' height='140' rx='4' fill='%232a2470' stroke-width='4'/%3E %3Cpath d='M1030 430h70M1030 450h50' stroke='%233a2f8f' stroke-width='6'/%3E %3Crect x='1010' y='392' width='150' height='18' fill='%233a2f8f' stroke-width='4'/%3E %3Crect x='1006' y='318' width='158' height='70' rx='30' fill='%23fbf6ea' stroke-width='5'/%3E %3Crect x='1026' y='334' width='118' height='38' rx='18' fill='%231c1a4a' stroke-width='3'/%3E %3Cpath d='M1044 352h40' stroke='%233fe0e0' stroke-width='6'/%3E %3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.8px * var(--k, 1)) 100%;
+}
