@@ -54,8 +54,8 @@ final class MuseumMapScreen implements Screen
             .$this->kindMarker($canvas, 'imagined').' objet imaginé    '
             .$canvas->style('▸', 'bold').' arrivée    ♥ votes';
         $lines[] = '';
-        $lines[] = $canvas->bold('Aller dans une salle');
-        $lines[] = '  '.$canvas->style("curl -sL {$root}/annee/2012", 'cyan').'   (remplace 2012 par l\'année)';
+        $lines[] = $canvas->bold('Aller dans une salle').' (remplace 2012 par l\'année voulue)';
+        $lines[] = '  '.$canvas->style("curl -sL {$root}/annee/2012", 'cyan');
         $lines[] = '  Accueil : '.$canvas->style("curl -sL {$root}/", 'cyan');
         $lines[] = '  Aide    : '.$canvas->style("curl -sL {$root}/aide", 'cyan');
         $lines[] = '';

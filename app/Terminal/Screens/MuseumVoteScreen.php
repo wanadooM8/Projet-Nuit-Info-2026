@@ -41,8 +41,10 @@ final class MuseumVoteScreen implements Screen
             '',
             $canvas->rule('─'),
             $canvas->bold('Navigation'),
-            '  ← Retour à la salle : '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
-            '  ☰ Plan du musée     : '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
+            '  ← Retour à la salle :',
+            '    '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
+            '  ☰ Plan du musée :',
+            '    '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
             '',
         ];
 

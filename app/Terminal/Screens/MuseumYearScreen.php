@@ -166,8 +166,9 @@ final class MuseumYearScreen implements Screen
             $lines[] = '  → '.$next->year.' : '.$canvas->style("curl -sL {$root}/annee/{$next->year}", 'cyan');
         }
 
-        $lines[] = '  ♥ Voter : '.$canvas->style("curl -sL -d \"\" {$root}/annee/{$year}/vote", 'magenta');
         $lines[] = '  ☰ Plan  : '.$canvas->style("curl -sL {$root}/plan", 'cyan');
+        $lines[] = '  ♥ Voter pour cet objet :';
+        $lines[] = '    '.$canvas->style("curl -sL -d \"\" {$root}/annee/{$year}/vote", 'magenta');
 
         return $lines;
     }
