@@ -1,14 +1,14 @@
 ---
 id: TRM-22
 title: Curl joli : mode ?simple pour lecteurs d'écran (texte linéaire, sans cadres ni dessins)
-status: todo
+status: in_progress
 priority: P2
 track: TRM
 assignee: agent
 deps: [TRM-17, TRM-18, TRM-19, TRM-20, TRM-21]
 files: [app/Terminal/Canvas.php, app/Terminal/Ui, app/Terminal/Screens/HelpScreen.php, tests/Feature/Terminal/SimpleModeTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-5
+claimed_at: 2026-12-04 06:55
 done_at:
 ---
 
@@ -36,3 +36,4 @@ Refonte « curl joli » (bonus accessibilité, SPEC § 2 « Ouvert à toutes et 
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:55 — prise par gabriel-claude-curl-5
