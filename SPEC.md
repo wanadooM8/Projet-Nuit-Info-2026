@@ -171,6 +171,7 @@ facultatif rangé dans le menu (MUS-13).
 | `resources/content/mascot/brain.json`                          | phrases du « cerveau » de Kairo : bluffs, intros débutant/expert, glossaire, règles de tri des avis | CAS-04       |
 | `resources/content/shop/`                                      | catalogue de la boutique                                                                            | CNT-06       |
 | `public/images/exhibits/era-{n}/{year}.svg`                    | illustration de l'objet (chemin par convention ; repli : l'emoji de la fiche)                       | ART-01…04    |
+| `public/images/shop/{slug}.svg`                                | visuel produit de la boutique (variantes `{slug}-{couleur}.svg`, ex. `-noir`, `-blanc`)             | ART-06       |
 | `app/Museum/`                                                  | `Era`, `Exhibit`, `ExhibitRepository`                                                               | FND-01       |
 | `app/Terminal/`                                                | moteur et écrans curl                                                                               | TRM          |
 | `app/Shop/`, `app/Ai/`                                         | logique métier des défis                                                                            | SHP, CAS-04  |
