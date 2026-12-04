@@ -1,7 +1,7 @@
 ---
 id: TRM-05
 title: Interaction curl : voter pour un objet (visible web + terminal)
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-03, MUS-09]
 files: [app/Terminal/Screens/MuseumVoteScreen.php, app/Terminal/Screens/MuseumYearScreen.php, app/Http/Middleware/ServeTerminalClients.php, bootstrap/app.php, tests/Feature/Terminal/VoteFromTerminalTest.php]
 owner: mateo-antigravity-1
 claimed_at: 2026-12-04 04:28
-done_at:
+done_at: 2026-12-04 04:35
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Palier « interaction » (6 points) : une action qui modifie l'état, dont l'eff
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:28 — prise par mateo-antigravity-1
+- 2026-12-04 04:35 — terminée par mateo-antigravity-1 (HEAD 2db7773) — MuseumVoteScreen (confirmation, nouveau total, réplique Kairo), exemption CSRF uniquement pour TerminalClient::detect dans bootstrap/app.php (throttle conservé), total des votes dans MuseumYearScreen, VoteFromTerminalTest vert (5 tests). Top 5 MuseumMapScreen différé en tâche dédiée (TRM-04 pas encore fait) ; App\Terminal\Commands absent sur master.
