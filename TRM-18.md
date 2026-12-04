@@ -1,7 +1,7 @@
 ---
 id: TRM-18
 title: Curl joli : la salle (vitrine-podium et plaque côte à côte, frise, Kairo, navigation)
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-10, TRM-11, TRM-12, TRM-13, TRM-14]
 files: [app/Terminal/Screens/MuseumYearScreen.php, tests/Feature/Terminal/MuseumYearScreenTest.php, tests/Feature/Terminal/VitrineAsciiTest.php]
 owner: gabriel-claude-curl-4
 claimed_at: 2026-12-04 06:47
-done_at:
+done_at: 2026-12-04 06:52
 ---
 
 ## Contexte
@@ -75,3 +75,62 @@ Maquette indicative (sans couleurs) :
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:47 — prise par gabriel-claude-curl-4
+- 2026-12-04 06:52 — terminée par gabriel-claude-curl-4 (HEAD d51df02) — d51df02. MuseumYearScreen refaite selon design.md § 12.4 : Band::era (année · nature à droite ; Band::plain en alert/cream dès la malice 4, 2042-2046), Columns::pair(Podium 34 col. | plaque 44 col. : BigDigits de l'année en 'bold fg:ink bg:eraN-plaque' avec marge 1, titre en gras, accroche, lieu et acteurs en dim), résumé + corps + sources (dim) sur 72 col. avec marge 4, Sticker « Le saviez-vous ? », Kairo::says (mascot.comment), Timeline, '♥ Votes pour {année} : {n}' en 'bold fg:love' (d'un seul tenant : VoteFromTerminalTest le cherche avec couleurs), CommandList ◄ ► ≡ ♥ avec $request->root(). Plus d'emoji (le titre est sur la plaque). Regardées en 256 couleurs sur fond sombre et clair (2012, 2026, 2046), ?couleurs=16 (2026) et ?nocolor (2006, 2012, 2020, 2026, 2038, 2046). Tests : MuseumYearScreenTest (+ podium/plaque, bas d'écran autonome sur 20 lignes, bandeau alert dès 2042), VitrineAsciiTest (dessin sur le podium, espaces de tête). TravelScreen réutilise l'écran sans changement (PanacheTest vert). Reste : CNT-09 (emoji des dessins 2008, 2011, 2015 effacés par le filet).
+Sortie ?nocolor de 2012 :
+ ÉPOQUE 1 · L'écran partout · 2006–2015              ● ○ ○ ○  2012 · objet réel
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+            \  /  ciseaux            ▀▀█ █▀█ ▄█  ▀▀█
+             X    CRISPR             █▀▀ █ █  █  █▀▀
+            /  \                     ▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
+           ═══╬═══  ADN
+           A─T  G─C                 CRISPR-Cas9, les ciseaux génétiques
+    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄      Couper-coller l'ADN avec une précision
+   ▐██████████████████████████▌     inédite.
+    ▀▀▀▀▀▀▀▀▀▀██████▀▀▀▀▀▀▀▀▀▀
+             ▐▓▓▓▓▓▓▌               Umeå (Suède) et Berkeley (États-Unis)
+             ████████               Emmanuelle Charpentier, Jennifer Doudna
+             ▐▓▓▓▓▓▓▌
+
+    En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent comment
+    transformer un système de défense naturel des bactéries en ciseaux
+    moléculaires. Leur outil, CRISPR-Cas9, permet de modifier l'ADN avec une
+    précision et une simplicité jamais vues.
+
+    L'ADN est le mode d'emploi de tout être vivant. Avant 2012, corriger une
+    seule lettre défectueuse dans ce livre géant coûtait très cher et
+    prenait des mois.
+
+    Inspirées par la manière dont les bactéries découpent l'ADN des virus,
+    les deux chercheuses conçoivent un guide programmable qui repère
+    l'endroit exact à couper.
+
+    Cette découverte ouvre la voie à de nouveaux traitements contre des
+    maladies génétiques graves et vaut à ses autrices le prix Nobel de
+    chimie en 2020.
+
+    Sources
+    · Prix Nobel de chimie 2020
+      https://www.nobelprize.org/prizes/chemistry/2020/summary/
+
+    ┌─ Le saviez-vous ? ──────────────────────────────────────────────────────┐
+    │ L'acronyme CRISPR désigne des séquences d'ADN répétées découvertes dans │░
+    │ les bactéries dès la fin des années 1980.                               │░
+    └─────────────────────────────────────────────────────────────────────────┘░
+     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+    ███████
+     ▀▓▓▓▀   ┌─ Kairo · serviable ──────────────────────────────────────────┐
+     █^_^█  ◄│ Des ciseaux si petits qu'ils coupent les lettres du vivant ! │
+     ▄▓▓▓▄   │ Quelle belle idée d'avoir observé les bactéries.             │
+    ███████  └──────────────────────────────────────────────────────────────┘
+
+    2006 ══════●═════════════♦════════════════════ 2046  ● vous êtes en 2012
+         ╚══ 1 ═══╝└── 2 ───┘└── 3 ───┘└─── 4 ───┘       ♦ arrivée en 2026
+
+  ♥ Votes pour 2012 : 0
+  ◄ 2011   curl -sL https://projet-nuit-info.alwaysdata.net/annee/2011
+  ► 2013   curl -sL https://projet-nuit-info.alwaysdata.net/annee/2013
+  ≡ plan   curl -sL https://projet-nuit-info.alwaysdata.net/plan
+  ♥ voter
+    curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2012/vote
