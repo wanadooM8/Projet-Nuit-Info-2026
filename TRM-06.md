@@ -1,7 +1,7 @@
 ---
 id: TRM-06
 title: Panache terminal : voyage animé, glitch 2046, Kairo en ASCII
-status: in_progress
+status: done
 priority: P1
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-03, CNT-05]
 files: [app/Terminal/Screens/TravelScreen.php, app/Terminal/Screens/MascotScreen.php, app/Terminal/Effects, tests/Feature/Terminal/PanacheTest.php]
 owner: mateo-antigravity-1
 claimed_at: 2026-12-04 04:56
-done_at:
+done_at: 2026-12-04 05:02
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Palier « panache » (6 points). Le jury lit d'abord une copie enregistrée (seu
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:56 — prise par mateo-antigravity-1
+- 2026-12-04 05:02 — terminée par mateo-antigravity-1 (HEAD cce3d59) — TravelScreen (/voyage/{year}, animation streamée 4 frames ~0.5s + salle finale), TextGlitch (corruption progressive 2042+, bandeau prise de contrôle 2046), MascotScreen (/mascotte?annee=, Kairo en ASCII selon malice). PanacheTest + composer ci:check verts (89 tests). Note : App\Terminal\Commands absent sur master (TRM-02 en cours).
