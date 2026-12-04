@@ -2,7 +2,6 @@ import { usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { emit } from '@/lib/events';
-import linesContent from '../../../content/mascot/lines.json';
 import {
     cleanPrompt,
     hasSeenIntro,
@@ -11,6 +10,7 @@ import {
     REPLAY_PARAM,
 } from './storage';
 import './intro.css';
+import { loadMascotLines, loadedMascotLines } from '@/features/mascot/lines';
 
 export { getIntroPrompt } from './storage';
 
@@ -32,9 +32,14 @@ const ARRIVE_MS = 500;
 const NOISE = '#%&*@!?/<>=+01';
 const CORRIDOR_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'm', 'M']);
 
-const firstVisitLines = (
-    linesContent as { contexts: Record<string, Record<string, string[]>> }
-).contexts['first-visit'];
+/** Répliques d'accueil, lues dans lines.json chargé en différé (GRN-02). */
+function firstVisitLines(): Record<string, string[]> | undefined {
+    const lines = loadedMascotLines() as {
+        contexts: Record<string, Record<string, string[]>>;
+    } | null;
+
+    return lines?.contexts['first-visit'];
+}
 
 function prefersReducedMotion(): boolean {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,7 +57,7 @@ function shouldPlay(url: string): boolean {
 
 /** Réplique d'accueil de Kairo : celle qui reprend le prompt s'il y en a un. */
 function welcomeLine(prompt: string): string {
-    const all = Object.values(firstVisitLines ?? {}).flat();
+    const all = Object.values(firstVisitLines() ?? {}).flat();
     const withPrompt = all.find((line) => line.includes('{prompt}'));
 
     if (prompt !== '' && withPrompt) {
@@ -60,7 +65,7 @@ function welcomeLine(prompt: string): string {
     }
 
     return (
-        firstVisitLines?.[ARRIVAL_MALICE]?.[0] ??
+        firstVisitLines()?.[ARRIVAL_MALICE]?.[0] ??
         'Bienvenue en 2026. ← → pour avancer.'
     );
 }
@@ -85,6 +90,10 @@ export default function Intro() {
     const startUrl = useRef(url);
     const titleId = useId();
     const noteId = useId();
+
+    useEffect(() => {
+        void loadMascotLines();
+    }, []);
 
     useEffect(() => {
         // L'intro ne se décide qu'à l'arrivée sur la page.

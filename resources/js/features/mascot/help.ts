@@ -15,7 +15,7 @@ import { router } from '@inertiajs/react';
 import { say } from '@/components/mascot/store';
 import { emit, on } from '@/lib/events';
 import { year as museumYear } from '@/routes/museum';
-import linesContent from '../../../content/mascot/lines.json';
+import { loadedMascotLines } from './lines';
 import { maliceForYear } from './malice';
 
 const FIRST_YEAR = 2006;
@@ -28,11 +28,6 @@ const ROOMS_BEFORE_MENU_HINT = 3;
 const VISITED_KEY = 'kairo:visites';
 const GESTURES_KEY = 'kairo:aide-gestes';
 const MENU_KEY = 'kairo:aide-menu';
-
-const CONTEXTS = linesContent.contexts as Record<
-    string,
-    Record<string, string[]>
->;
 
 function readStorage(storage: () => Storage, key: string): string | null {
     try {
@@ -97,10 +92,25 @@ export function nearestUnvisited(
 
 /** Réplique d'aide au niveau de malice de l'année, `{year}` remplacé. */
 export function helpLine(context: string, year: number, target = year): string {
-    const byLevel = CONTEXTS[context] ?? {};
+    const contexts = (loadedMascotLines()?.contexts ?? {}) as Record<
+        string,
+        Record<string, unknown[]>
+    >;
+    const byLevel = contexts[context] ?? {};
     const lines = byLevel[String(maliceForYear(year))] ?? byLevel['0'] ?? [];
+    const first = lines[0];
 
-    return (lines[0] ?? '').replace(/\{year\}/g, String(target));
+    return (typeof first === 'string' ? first : '').replace(
+        /\{year\}/g,
+        String(target),
+    );
+}
+
+/** Fait parler Kairo, sauf si les répliques ne sont pas encore chargées. */
+function sayHelp(message: Parameters<typeof say>[0]): void {
+    if (message.text !== '') {
+        say(message);
+    }
 }
 
 function travel(from: number, to: number): void {
@@ -140,7 +150,7 @@ export function startMascotHelp(
             const target = nearestUnvisited(year, visited);
 
             if (target !== null) {
-                say({
+                sayHelp({
                     text: helpLine('help.unvisited', year, target),
                     mood: 'happy',
                     priority: 'high',
@@ -167,7 +177,7 @@ export function startMascotHelp(
             gesturesTimer = window.setTimeout(() => {
                 const next = year < LAST_YEAR ? year + 1 : year - 1;
 
-                say({
+                sayHelp({
                     text: helpLine('help.gestures', year),
                     priority: 'high',
                     action: {
@@ -190,7 +200,7 @@ export function startMascotHelp(
             readStorage(session, MENU_KEY) === null
         ) {
             writeStorage(session, MENU_KEY, 'vue');
-            say({
+            sayHelp({
                 text: helpLine('help.menu', year),
                 priority: 'high',
                 action: { label: 'Ouvrir le menu', run: openYearMenu },
@@ -200,7 +210,7 @@ export function startMascotHelp(
 
     const stopError = on('app:error', ({ kind }) => {
         if (kind === 'not-found') {
-            say({
+            sayHelp({
                 text: helpLine('error.not-found', year),
                 priority: 'high',
                 action: {
@@ -211,7 +221,7 @@ export function startMascotHelp(
                 },
             });
         } else if (kind === 'network') {
-            say({
+            sayHelp({
                 text: helpLine('error.network', year),
                 priority: 'high',
                 action: {

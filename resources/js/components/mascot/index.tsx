@@ -3,7 +3,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { MascotArt } from '@/components/mascot-art';
 import { MascotEngine } from '@/features/mascot/engine';
 import { startMascotHelp } from '@/features/mascot/help';
-import type { MascotLines } from '@/features/mascot/engine';
+import { loadMascotLines } from '@/features/mascot/lines';
 import type { MaliceLevel } from '@/features/mascot/malice';
 import {
     applyMalice,
@@ -13,7 +13,6 @@ import {
 } from '@/features/mascot/malice';
 import type { MascotMood } from '@/lib/events';
 import { on, useMuseumEvent } from '@/lib/events';
-import linesContent from '../../../content/mascot/lines.json';
 import { MOOD_LABELS, moodForMalice } from './moods';
 import {
     VERBOSITY_LEVELS,
@@ -63,9 +62,26 @@ export default function Mascot() {
 
     // Abonnements en layout effect : avant les effets du couloir, qui annoncent la première salle.
     useLayoutEffect(() => {
-        const instance = new MascotEngine(
-            linesContent as unknown as MascotLines,
-            {
+        let cancelled = false;
+        let instance: MascotEngine | null = null;
+        let firstRoom: { year: number; era: number } | null = null;
+
+        // Les répliques arrivent en différé (GRN-02) : on retient la salle annoncée en attendant.
+        const stopEarly = on('museum:room-entered', (payload) => {
+            firstRoom = payload;
+        });
+        const stopListening = on('mascot:say', (payload) => {
+            say(payload);
+        });
+        const stopHelp = startMascotHelp(page.currentYear);
+
+        void loadMascotLines().then((lines) => {
+            if (cancelled) {
+                return;
+            }
+
+            stopEarly();
+            instance = new MascotEngine(lines, {
                 settings: {
                     verbosity: getMascotState().settings.verbosity,
                     clippy: getMascotState().settings.clippy,
@@ -75,19 +91,21 @@ export default function Mascot() {
                 getMood: (level, context) =>
                     moodForMalice(level as MaliceLevel, context),
                 getLie: lieForRoom,
-            },
-        );
-        const stopListening = on('mascot:say', (payload) => {
-            say(payload);
+            });
+            instance.subscribe();
+            engine.current = instance;
+
+            if (firstRoom) {
+                instance.say('museum:room-entered', firstRoom);
+            }
         });
-        instance.subscribe();
-        engine.current = instance;
-        const stopHelp = startMascotHelp(page.currentYear);
 
         return () => {
+            cancelled = true;
+            stopEarly();
             stopHelp();
             stopListening();
-            instance.unsubscribe();
+            instance?.unsubscribe();
             engine.current = null;
         };
     }, []);
