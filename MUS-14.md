@@ -1,14 +1,14 @@
 ---
 id: MUS-14
 title: Décor cohérent hors du couloir (aide, plan, erreurs)
-status: todo
+status: in_progress
 priority: P2
 track: MUS
 assignee: agent
 deps: [MUS-02]
 files: [resources/js/components/eras/index.tsx]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 05:15
 done_at:
 ---
 
@@ -20,3 +20,4 @@ Hors du couloir (/aide, /plan, pages d'erreur), personne n'appelle setBackdropX 
 
 ## Journal
 - 2026-12-04 05:14 — créée par ethan-claude-2
+- 2026-12-04 05:15 — prise par gabriel-claude-2
