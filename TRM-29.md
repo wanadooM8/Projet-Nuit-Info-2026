@@ -1,14 +1,14 @@
 ---
 id: TRM-29
 title: Live 7/8 : l'accueil animé de la visite interactive
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-23, TRM-13]
 files: [app/Http/Controllers/Live/HomeController.php, app/Terminal/Live/Screens/HomeFrame.php, tests/Feature/Live/LiveHomeTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 07:12
 done_at:
 ---
 
@@ -22,3 +22,4 @@ Spec : docs/superpowers/specs/2026-12-04-curl-live-design.md (à lire en entier 
 
 ## Journal
 - 2026-12-04 06:05 — créée par ethan-claude-1
+- 2026-12-04 07:12 — prise par gabriel-claude-curl-3
