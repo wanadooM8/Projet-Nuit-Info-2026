@@ -1,7 +1,7 @@
 ---
 id: TRM-12
 title: Curl joli 3/5 : grands chiffres et frise 2006 → 2046
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal/Ui/BigDigits.php, app/Terminal/Ui/Timeline.php, tests/Feature/Terminal/UiTimeTest.php]
 owner: gabriel-claude-curl-2
 claimed_at: 2026-12-04 06:32
-done_at:
+done_at: 2026-12-04 06:40
 ---
 
 ## Contexte
@@ -49,3 +49,14 @@ Classes `final` dans `App\Terminal\Ui`, méthodes statiques recevant le `Canvas`
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
 - 2026-12-04 06:32 — prise par gabriel-claude-curl-2
+- 2026-12-04 06:40 — terminée par gabriel-claude-curl-2 (HEAD f5050f9) — Fait : App\Terminal\Ui\BigDigits::render(Canvas, texte, style = '', padding = 0) + BigDigits::width() (police 3 lignes en demi-blocs, 3 col/chiffre + 1 espace ; 0-9, espace, ·, →) et Timeline::render(Canvas, année, largeur = 80, legend = true) + Timeline::eraOf(). UiTimeTest (12 tests).
+Frise : bandeau fond+texte (fg:eraN-on bg:eraN) car era2 = #1c1a4a est invisible en premier plan sur fond sombre ; ● = bold fg:eraN-accent2, ♦ 2026 ; époque courante en double trait ╚═╝ (repérable sans couleur) ; légende « ● vous êtes en {année} / ♦ arrivée en 2026 » à droite si largeur ≥ 72 (tient dans 72 = marge 4), années des bouts dès 51, rognée sous 41. Deux lignes de même largeur (pratique pour Columns).
+Pour les écrans : BigDigits avec une couleur d'époque => passer fond ET texte ('bold fg:era2-on bg:era2', padding 1 = effet afficheur). Plan (TRM-19) : Timeline::render($c, 2026, legend: false) si la légende « vous êtes en 2026 » ne convient pas.
+Sortie ?nocolor de « 2012 » :
+▀▀█ █▀█ ▄█  ▀▀█
+█▀▀ █ █  █  █▀▀
+▀▀▀ ▀▀▀ ▀▀▀ ▀▀▀
+Frise en 2012 :
+2006 ══════●═════════════♦════════════════════ 2046  ● vous êtes en 2012
+     ╚══ 1 ═══╝└── 2 ───┘└── 3 ───┘└─── 4 ───┘       ♦ arrivée en 2026
+Piège : worktree neuf => npm run build avant composer ci:check (routes Wayfinder absentes sinon).
