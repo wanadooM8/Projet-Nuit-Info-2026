@@ -46,7 +46,13 @@
                 "respirant": "qui laisse partir la transpiration",
                 "géométrie": "la forme et les angles du vélo",
                 "gravel": "un vélo de route fait aussi pour les chemins",
-                "dénivelé": "la montée cumulée d'un parcours"
+                "dénivelé": "la montée cumulée d'un parcours",
+                "plateau": "la roue dentée accrochée aux pédales",
+                "cassette": "le paquet de pignons sur la roue arrière, un par vitesse",
+                "potence": "la pièce qui relie le guidon au vélo",
+                "centerlock": "une fixation du disque de frein par un seul écrou central",
+                "pression": "la quantité d'air dans le pneu, mesurée en bar",
+                "bouclette": "un tricot en petites boucles, plus épais et plus doux"
             }
         },
         "expert": {

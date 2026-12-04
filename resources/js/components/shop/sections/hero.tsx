@@ -1,3 +1,4 @@
+import { useExplain } from '@/components/shop/ai/use-explain';
 import { useReader } from './reader-context';
 import type { ReaderLevel } from './reader-context';
 import { formatPrice } from './types';
@@ -64,12 +65,14 @@ export function LevelSwitch() {
     );
 }
 
+/** Texte du niveau choisi, jargon expliqué pour un débutant (moteur de règles SHP-04). */
 function Intro({ product }: { product: ShopProduct }) {
     const { level } = useReader();
+    const { text } = useExplain(product, level);
 
     return (
         <p className="max-w-prose" aria-live="polite">
-            {product.texts[level]}
+            {text}
         </p>
     );
 }

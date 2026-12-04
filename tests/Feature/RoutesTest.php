@@ -84,7 +84,7 @@ class RoutesTest extends TestCase
     {
         return [
             'vote' => ['/annee/2012/vote'],
-            'explication IA' => ['/boutique/chaussettes/expliquer'],
+            'explication IA' => ['/boutique/chaussettes-rs-100-lot-de-3/expliquer'],
         ];
     }
 
