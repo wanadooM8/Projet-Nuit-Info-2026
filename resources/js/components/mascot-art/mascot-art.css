@@ -1,0 +1,42 @@
+.kairo-art {
+    display: inline-block;
+    overflow: visible;
+}
+.kairo-art .k-float {
+    animation: k-float 3.2s ease-in-out infinite;
+}
+.kairo-art .k-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: k-blink 5s infinite;
+}
+.kairo-art .k-glitch {
+    animation: k-glitch 1.4s steps(2, end) infinite;
+}
+@keyframes k-float {
+    50% {
+        transform: translateY(-3px);
+    }
+}
+@keyframes k-blink {
+    0%,
+    94%,
+    100% {
+        transform: scaleY(1);
+    }
+    97% {
+        transform: scaleY(0.1);
+    }
+}
+@keyframes k-glitch {
+    50% {
+        transform: translateX(2px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kairo-art .k-float,
+    .kairo-art .k-eye,
+    .kairo-art .k-glitch {
+        animation: none;
+    }
+}
