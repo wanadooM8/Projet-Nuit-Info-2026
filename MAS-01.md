@@ -1,7 +1,7 @@
 ---
 id: MAS-01
 title: Mascotte : composant d'interface accessible + réglages
-status: in_progress
+status: done
 priority: P0
 track: MAS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [FND-02]
 files: [resources/js/components/mascot]
 owner: gabriel-claude-1
 claimed_at: 2026-12-04 03:40
-done_at:
+done_at: 2026-12-04 03:41
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Défi CESI (prioritaire) — exigences : SPEC.md §6. Visuel : ART-05 (utiliser 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:40 — prise par gabriel-claude-1
+- 2026-12-04 03:41 — terminée par gabriel-claude-1 (HEAD e44e1bf) — Store store.ts (say, dismissCurrent, updateSettings, useMascot), index.tsx : bulle role=status, Réduire/Faire taire/Réglages (curseur muette↔bavarde, mode Clippy) en localStorage 'kairo:settings', écoute mascot:say, Échap ferme. Visuel placeholder CSS en attendant ART-05. Keyframe kairo-pop ajoutée à app.css. Pas de logique de contexte (MAS-02). Pas vérifié visuellement dans un navigateur.
