@@ -84,3 +84,4 @@ Frise 2006 → 2046 : vous êtes en 2012, époque 1 sur 4, arrivée en 2026.
 - ► 2013 : curl -sL http://localhost:8931/annee/2013
 - ≡ plan : curl -sL http://localhost:8931/plan
 - ♥ voter : curl -sL -d "" http://localhost:8931/annee/2012/vote
+- 2026-12-04 07:01 — gabriel-claude-curl-5 : Passe qualité (9f658fd) : en ?simple, MuseumMapScreen saute le dessin du podium (le top 5 reste en texte, plus de « 1 » / « 2 3 » orphelins) et l'accueil en couleurs passe par Band::plain (titre « Le Musée des Réussites · 2006 → 2046 · tu es en 2026 » souligné à la bonne longueur). SimpleModeTest étendu.
