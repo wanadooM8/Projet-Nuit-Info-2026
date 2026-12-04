@@ -23,7 +23,7 @@ class RoutesTest extends TestCase
             'plan' => ['/plan', 'museum/map'],
             'aide' => ['/aide', 'help'],
             'boutique' => ['/boutique', 'shop/index'],
-            'produit' => ['/boutique/chaussettes', 'shop/show'],
+            'produit' => ['/boutique/chaussettes-rs-100-lot-de-3', 'shop/show'],
         ];
     }
 

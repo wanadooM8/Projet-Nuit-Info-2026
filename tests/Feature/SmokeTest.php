@@ -65,7 +65,7 @@ class SmokeTest extends TestCase
                 'streamed' => false,
             ],
             'shop.show' => [
-                'uri' => '/boutique/gourde-cameleon',
+                'uri' => '/boutique/chaussettes-rs-100-lot-de-3',
                 'component' => 'shop/show',
                 'redirect' => null,
                 'streamed' => false,
