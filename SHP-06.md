@@ -1,7 +1,7 @@
 ---
 id: SHP-06
 title: Fiche chaussettes : lots, zones renforcées, entretien, impact climat (niveau 1)
-status: in_progress
+status: done
 priority: P1
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: [SHP-01]
 files: [resources/js/components/shop/everyday]
 owner: gabriel-claude-shp-1
 claimed_at: 2026-12-04 06:35
-done_at:
+done_at: 2026-12-04 06:37
 ---
 
 ## Contexte
@@ -30,3 +30,4 @@ Défi Decathlon, niveau 1 « interface à géométrie variable » : le produit s
 ## Journal
 - 2026-12-04 06:14 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:35 — prise par gabriel-claude-shp-1
+- 2026-12-04 06:37 — terminée par gabriel-claude-shp-1 (HEAD e7aebe9) — 4 sections dans components/shop/everyday (+ section-box.tsx partagé). Climat : production=0 dans le flux, l'écart au total est affiché comme « Matières et fabrication (non détaillées) ». Les clés size-guide, second-life, accessories, reviews restent à SHP-02/09/04.
