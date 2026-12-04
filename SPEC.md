@@ -3,7 +3,9 @@
 > **Deux documents, deux rôles :**
 >
 > - [`design.md`](design.md) **fait loi pour tout le visuel et l'interaction** : parallaxe, podiums 3D, époques,
->   compteur, menu, typographie, gestes. En cas de contradiction sur le visuel, `design.md` gagne.
+>   étiquette, cadran, menu, typographie, gestes. Il traduit la maquette
+>   [`docs/maquettes/les-4-salles.png`](docs/maquettes/les-4-salles.png), qui gagne en cas de doute.
+>   En cas de contradiction sur le visuel, `design.md` gagne sur ce fichier.
 > - **Ce fichier** décrit le récit, la mascotte, les défis et les **contrats techniques** (§ 9) qui permettent
 >   à plusieurs agents de travailler en parallèle sans se marcher dessus.
 >
@@ -41,19 +43,21 @@ Nom de travail : **« Le Musée des Réussites »** (à valider — HUM-01).
 
 ## 3. Le couloir
 
-Visuel et gestes : **design.md § 2, § 3, § 7 et § 8** (référence : prototype `musee-v3.html`).
+Visuel et gestes : **design.md § 2, § 3, § 7 et § 8** (références : maquette `docs/maquettes/les-4-salles.png`
+pour le look, prototype `musee-v3.html` pour le mouvement).
 Compléments propres à l'application :
 
 - On arrive sur **2026**.
 - L'URL suit la salle courante : `/annee/{year}` (partageable, et identique côté curl).
-- Pas de flèches à l'écran (design.md § 4) : l'accessibilité passe par le clavier (← →), le menu des années
-  (§ 7) et le plan textuel `/plan`.
+- Boutons ← → en bas à gauche (design.md § 6.4), en plus du swipe, du clavier (← →), du menu des années
+  (§ 7), du cadran des époques et du plan textuel `/plan`.
 - Un clic sur le podium fait sauter l'objet (design.md § 7) ; un bouton « Découvrir » sur la plaque ouvre la
   fiche détaillée ; ♥ pour voter.
 
 ## 4. Les époques et la malice
 
-Visuel des 4 époques (salon pop, galerie bois, néon bleu, salle cosmique) : **design.md § 5**.
+Visuel des 4 époques (« L'écran partout », « Tout en réseau », « La ville qui cultive », « La Terre réparée ») :
+**design.md § 5**.
 Ce fichier ne fixe que le **niveau de malice de la mascotte** selon l'année :
 
 | Époque | Années    | Malice mascotte                                        |
@@ -121,7 +125,7 @@ et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). 
 
 - **Qui** : l'IA obscure du sujet. Nom de travail **Kairo** (du grec _kairos_, le moment opportun).
 - **Apparence (proposition)** : un petit sablier flottant dont le sable est fait de pixels et dont l'écran
-  central sert de visage, dans le style « blocs plastique » du musée (design.md § 4). Plus on avance dans le
+  central sert de visage, dans le style flat à gros contours du musée (design.md § 4). Plus on avance dans le
   temps, plus le sable rougit et l'écran se fissure/glitche. Personnage 100 % original.
 - **Malice** : niveau 0–5 selon l'année affichée (§ 4). La malice change le ton et l'expression.
   **Elle ne casse jamais les réglages, l'aide ni l'accessibilité.**
@@ -139,10 +143,11 @@ et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). 
 
 ## 7. Choisir une année : menu classique
 
-Décision d'équipe : **pas de machine à remonter le temps, un menu classique** — celui de design.md § 6.2
-(un bouton par époque qui déplie la grille de ses années, année courante en surbrillance, ☰ sur mobile).
-Il doit être utilisable au clavier (c'est aussi l'alternative aux flèches absentes de l'écran).
-Le compteur d'année de design.md § 6.1 est un affichage, traité à part (MUS-13, bonus).
+Décision d'équipe : **pas de machine à remonter le temps, un menu classique**, ouvert par l'étiquette
+d'époque en haut à gauche (design.md § 6.1) : une grille des années groupées par époque, année courante en
+surbrillance. Il doit être utilisable au clavier (`M`, Tab, Entrée, Échap). Le cadran des époques
+(design.md § 6.2) permet en plus de sauter au début d'une époque. Le compteur « DeLorean » est un bonus
+facultatif rangé dans le menu (MUS-13).
 
 ## 8. Défis ↔ fonctionnalités
 

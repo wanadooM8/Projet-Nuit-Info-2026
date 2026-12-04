@@ -1,21 +1,9 @@
 # design.md — Musée 2006–2046
 
-> **⚠ Décision d'équipe (04/12) : la maquette [`docs/maquettes/les-4-salles.png`](docs/maquettes/les-4-salles.png)
-> fait foi pour le visuel et remplace ce document là où ils divergent.**
->
-> - **Ambiances des 4 époques** (maquette) : 1 « L'écran partout » (salon orange, papier peint violet, télé
->   cathodique), 2 « Tout en réseau » (salle néon violet/cyan, ring light, cœur néon), 3 « La ville qui cultive »
->   (serre, bacs potagers, panneau solaire, vue sur la ville), 4 « La Terre réparée » (salle envahie de plantes,
->   mur ouvert sur éoliennes et collines).
-> - **Autorisés désormais** (interdits au § 4) : sol visible, fenêtres et vue extérieure, mobilier de décor de
->   part et d'autre du podium. Les podiums changent de forme selon l'époque (table bois, socle hexagonal néon,
->   pot de terre, coupe flottante) avec une plaque dorée « Objet n° … ».
-> - **Inchangé** : les bornes des époques (2006–2015, 2016–2025, 2026–2035, 2036–2046, cf. SPEC.md § 4), la
->   parallaxe (§ 2) et le swipe (§ 7).
-> - **Mascotte : Kairo reste celle de SPEC.md § 6** (malice croissante, prise de contrôle en 2046). Les robots
->   de la maquette ne montrent que son emplacement (en bas à droite) et la bulle de dialogue.
-> - Les sections ci-dessous (§ 4, § 5, § 6) seront réécrites d'après la maquette ; en attendant, suivez
->   cet encadré.
+> **Référence visuelle : la maquette [`docs/maquettes/les-4-salles.png`](docs/maquettes/les-4-salles.png)**
+> (décision d'équipe du 04/12). Ce document la traduit en règles. En cas de doute sur une couleur, une forme
+> ou un placement, **la maquette gagne**. La mascotte reste **Kairo** (SPEC.md § 6) : les robots dessinés sur
+> la maquette ne montrent que son emplacement et sa bulle.
 
 > Ce document explique le design du projet à toute IA (ou personne) qui doit le reprendre, le modifier ou le prolonger. Il décrit l'intention, les règles visuelles et surtout **l'effet de profondeur (3D simulée dans une page 2D)**, qui est l'élément le plus important du projet.
 
@@ -23,11 +11,11 @@
 
 ## 1. Le projet en une phrase
 
-Un **musée interactif de 41 salles**, une par année, de **2006 à 2046**. Chaque salle présente **un objet** sur un podium. Toutes les **10 ans**, l'époque change : l'ambiance, les murs et les couleurs sont différents.
+Un **musée interactif de 41 salles**, une par année, de **2006 à 2046**. Chaque salle présente **un objet** sur un podium. Toutes les **10 ans**, l'époque change : la pièce, le mobilier, le podium et les couleurs sont différents.
 
 On se déplace **en glissant (swipe) horizontalement**, comme si on marchait dans un couloir de musée.
 
-Fichier de référence : `musee-v3.html` (un seul fichier HTML, sans dépendance, hors polices Google Fonts).
+Références : la maquette `docs/maquettes/les-4-salles.png` (le look) et le prototype `musee-v3.html` (le mouvement : parallaxe, inertie, podiums 3D).
 
 ---
 
@@ -40,9 +28,10 @@ On ne construit pas un vrai monde 3D. On empile des **calques 2D** et on les dé
 ### Schéma (vue de dessus, du plus loin au plus proche)
 
 ```
- LOIN   ──►  Plafond + néons      (bouge le PLUS vite en apparence, ×0.9)
-             Mur (rayures/motifs) (bouge à ×0.5)
-             Panneau bas du mur   (bouge à ×0.5)
+ LOIN   ──►  Vue extérieure       (ciel, ville, éoliennes derrière une fenêtre, ×0.2)
+             Mur du fond          (papier peint, néons, verrière, ×0.5)
+             Plafond / sol        (en perspective, défilent vite près de l'écran, ×0.9)
+             Mobilier de décor    (télé, lampe, bacs, plantes…, ×0.8)
              Faisceau de lumière  (suit le podium, légèrement derrière)
  PROCHE ──►  Podium + objet       (bouge à ×1.0, c'est la référence)
 ```
@@ -50,20 +39,23 @@ On ne construit pas un vrai monde 3D. On empile des **calques 2D** et on les dé
 Quand on glisse de 100 px :
 
 - le **podium** et l'objet se décalent de **100 px** ;
-- le **mur** se décale d'environ **50 px** ;
-- les **néons du plafond** se décalent de **90 px** (ils sont en perspective, donc ils « défilent » vite au-dessus de la tête).
+- le **mobilier** se décale de **80 px** ;
+- le **mur du fond** se décale d'environ **50 px** ;
+- la **vue par la fenêtre** se décale de **20 px** à peine ;
+- le **plafond** et le **sol**, en perspective, défilent à **90 px** (ils passent « au-dessus de la tête » et « sous les pieds »).
 
 Comme le fond bouge **moins** que le podium, le podium semble **détaché et devant** le mur. C'est ça, l'illusion.
 
 ### Tableau des vitesses (facteur appliqué au défilement `--x`)
 
-| Calque                       | Facteur  | Rôle visuel                           |
-| ---------------------------- | -------- | ------------------------------------- |
-| Podium + objet + plaque      | **1.0**  | Premier plan, référence de vitesse    |
-| Mur (motif de fond)          | **0.5**  | Plan intermédiaire                    |
-| Panneau bas du mur (lambris) | **0.5**  | Même plan que le mur                  |
-| Néons / lumières du plafond  | **0.9**  | Plafond en perspective, défile vite   |
-| Vignettage (bords sombres)   | 0 (fixe) | Cadre l'image, renforce la profondeur |
+| Calque                                     | Facteur  | Rôle visuel                          |
+| ------------------------------------------ | -------- | ------------------------------------ |
+| Podium + objet + plaque                    | **1.0**  | Premier plan, référence de vitesse   |
+| Mobilier de décor (gauche et droite)       | **0.8**  | Juste derrière le podium             |
+| Plafond et sol en perspective              | **0.9**  | Défilent vite au-dessus / au-dessous |
+| Mur du fond (motif, néons, verrière)       | **0.5**  | Plan intermédiaire                   |
+| Vue extérieure (par fenêtre ou mur ouvert) | **0.2**  | Très loin : bouge à peine            |
+| Interface (étiquette, cadran, mascotte)    | 0 (fixe) | Ne défile pas                        |
 
 La valeur de défilement `x` (en pixels) est écrite dans une variable CSS `--x`. Chaque calque l'utilise ainsi :
 
@@ -79,21 +71,22 @@ background-position: calc(var(--x) * -0.5px) 0; /* mur : moitié de la vitesse *
 
 ### 3.1 Parallaxe des murs (2D pur)
 
-Les murs, le lambris et le plafond sont des **fonds répétés** (`repeating-linear-gradient`, `linear-gradient`) dont la position bouge selon `--x` avec un facteur < 1. Aucun vrai 3D ici : seulement du déplacement différencié.
+Le mur du fond, la vue extérieure et le mobilier sont des **calques SVG ou des fonds répétés** dont la position bouge selon `--x` avec un facteur < 1. Aucun vrai 3D ici : seulement du déplacement différencié.
 
-### 3.2 Plafond en fausse perspective
+### 3.2 Plafond et sol en fausse perspective
 
-Une bande de néons rectangulaires est inclinée avec une transformation CSS :
+Le plafond (plafonnier, néons, verrière) et le sol (parquet, dalles) sont des bandes inclinées avec une transformation CSS :
 
 ```css
-transform: perspective(220px) rotateX(-52deg); /* le bas de la bande « s'éloigne » */
+transform: perspective(220px) rotateX(-52deg); /* plafond : le bas de la bande « s'éloigne » */
+transform: perspective(220px) rotateX(52deg); /* sol : le haut de la bande « s'éloigne » */
 ```
 
-Résultat : les lumières paraissent plus petites vers le mur du fond et plus grandes vers le haut de l'écran, comme dans une vraie salle vue de face.
+Résultat : les lames du parquet et les néons paraissent plus petits vers le mur du fond et plus grands vers les bords de l'écran, comme dans les pièces de la maquette (point de fuite au centre, murs latéraux en biais).
 
-### 3.3 Podiums en blocs 3D (CSS 3D, sans moteur 3D)
+### 3.3 Podiums en volume (CSS 3D, sans moteur 3D)
 
-Chaque podium est un **cube fait de 4 faces** (avant, gauche, droite, dessus). Le conteneur a une perspective réelle :
+Chaque podium a un **dessus** visible et une **face avant** qui porte la plaque. Le conteneur a une perspective réelle :
 
 ```css
 .view {
@@ -107,63 +100,88 @@ Chaque podium est un **cube fait de 4 faces** (avant, gauche, droite, dessus). L
 }
 ```
 
-Conséquence : quand un podium est à gauche du centre, on voit sa **face droite** ; à droite du centre, sa **face gauche** ; et on voit toujours le **dessus** (caméra légèrement au-dessus). Comme un vrai objet qu'on dépasse en marchant.
+Conséquence : quand un podium est à gauche du centre, on voit son **côté droit** ; à droite du centre, son **côté gauche** ; et on voit toujours le **dessus** (caméra légèrement au-dessus). Comme un vrai objet qu'on dépasse en marchant.
 
-L'**objet** est un emoji (provisoire) **empilé en 7 copies** décalées en profondeur (`translateZ`), de plus en plus sombres vers l'arrière. Vu de côté, cela donne de l'**épaisseur** (effet « jouet en plastique / brique »). L'objet **tourne lentement sur lui-même** (±32°) pour montrer ce volume.
+La **forme du podium change avec l'époque** (§ 5) : table ronde en bois, socle hexagonal néon, gros pot en terre cuite, coupe flottante. Les formes rondes se font avec un ellipse (dessus) + un corps en SVG ou en `border-radius`, l'ombre au sol est une ellipse floue.
+
+L'**objet** flotte au-dessus du podium, dans l'emplacement que la maquette montre en pointillés (« Votre objet ici »). Tant qu'une illustration n'existe pas, on affiche l'**emoji** de la fiche (SPEC.md § 9.2). L'objet **tourne lentement** (±32°) pour montrer son volume ; aucune rotation si `prefers-reduced-motion`.
 
 ---
 
 ## 4. Ambiance visuelle
 
-**Mood :** un musée **semi-3D façon Roblox, mais un peu plus réaliste** : formes simples et blocs, matières lisses « plastique », couleurs franches, ombres douces, plots (studs) sur le dessus des podiums.
+**Mood :** une **illustration vectorielle « flat » à gros contours**, comme la maquette : aplats de couleurs franches, **contour sombre épais** (≈ 3 px à 1080p, couleur `#2b2233`) sur chaque forme, ombres portées simples en aplat (pas de flou réaliste), très peu de dégradés. Chaque salle est une **pièce vue de face** : mur du fond au centre, murs latéraux en biais, plafond en haut, sol en bas, point de fuite au centre.
 
-**Ce qui est interdit / à éviter :**
+**Ce qui est permis (et attendu) :**
 
-- Pas de sol visible : le **podium sort directement du bas de l'écran**.
-- Pas de cadres au mur derrière le podium.
-- Pas de flèches de navigation à l'écran (on swipe).
-- Pas de fond extérieur (ciel, collines) : on reste **toujours dans une salle de musée**.
+- **Sol visible** (parquet, dalles, tapis) avec l'ombre du podium.
+- **Mobilier de décor** de part et d'autre du podium, propre à l'époque (§ 5).
+- **Vue extérieure** par une fenêtre, une verrière ou un mur ouvert (époques 3 et 4).
+- **Boutons ← →** ronds en bas à gauche (§ 6.4), en plus du swipe.
+
+**Ce qui reste interdit :**
+
+- Un décor qui **passe devant le podium** ou cache la plaque.
+- Des **cadres ou tableaux au mur juste derrière le podium** : l'emplacement de l'objet doit rester lisible.
+- Des **images bitmap lourdes** ou de la vidéo : tout le décor est en CSS/SVG (éco-conception, SPEC.md § 2).
 
 ---
 
-## 5. Les 4 époques (ambiance qui change tous les 10 ans)
+## 5. Les 4 époques (la pièce change tous les 10 ans)
 
-| Époque | Années    | Salle          | Mur                          | Podium                  | Lumière     |
-| ------ | --------- | -------------- | ---------------------------- | ----------------------- | ----------- |
-| 1      | 2006–2015 | Salon pop      | Rayures rose pastel / crème  | Blanc lavande           | Blanc chaud |
-| 2      | 2016–2025 | Galerie bois   | Beige avec moulures          | Bois clair              | Blanc doux  |
-| 3      | 2026–2035 | Néon bleu      | Bleu nuit + grille néon cyan | Bleu plastique brillant | Cyan        |
-| 4      | 2036–2046 | Salle cosmique | Violet profond + étoiles     | Violet sombre           | Or          |
+Bornes inchangées (SPEC.md § 4) : **2006–2015, 2016–2025, 2026–2035, 2036–2046**. Les étiquettes de la maquette (« 2006 – 2016 »…) sont arrondies : l'étiquette affiche les bornes réelles.
 
-**Transition entre époques :** les 4 salles sont superposées. La salle suivante **apparaît en fondu** entre la dernière année d'une époque et la première de la suivante. Il n'y a pas de coupure : on traverse la frontière en marchant.
+| Époque | Années    | Nom de salle             | Pièce et décor (maquette)                                                                                                                                                                               | Podium                                                   | Couleur d'époque      |
+| ------ | --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------- |
+| 1      | 2006–2015 | **L'écran partout**      | Salon : murs latéraux orange, papier peint violet à motifs ronds, plafonnier crème, télé cathodique « AV 1 » sur meuble bois, lampadaire, tapis rond violet/orange, sol beige                           | Table ronde en bois (pied tonneau)                       | Prune `#8e3b6e`       |
+| 2      | 2016–2025 | **Tout en réseau**       | Studio néon : murs violet nuit, panneaux acoustiques, tubes néon cyan et rose, ring light avec smartphone, cœur néon « like », casque VR sur caisson, sol en dalles sombres                             | Socle hexagonal sombre, liseré néon cyan, base néon rose | Cyan `#3fe0e0`        |
+| 3      | 2026–2035 | **La ville qui cultive** | Serre urbaine : murs terre cuite, verrière en bois au plafond, grande baie sur la ville et le soleil, étagère de bacs potagers, panneau solaire sur pied, parquet clair                                 | Gros pot en terre cuite entouré de petites plantes       | Terre cuite `#b4532f` |
+| 4      | 2036–2046 | **La Terre réparée**     | Salle blanche reprise par la nature : plafond éventré sur le ciel, mur gauche ouvert (briques) sur collines, éoliennes et panneaux solaires, lierre, grande plante en pot, fenêtre dorée, parquet clair | Coupe blanche flottante cerclée d'or, lierre             | Vert `#2f7a4a`        |
+
+Palette de base par époque (à affiner à la pipette sur la maquette, tâche FND-03) :
+
+| Époque | Mur du fond      | Murs latéraux | Sol       | Accent (néon / plante) | Texte sur fond clair    |
+| ------ | ---------------- | ------------- | --------- | ---------------------- | ----------------------- |
+| 1      | `#6b2d5c`        | `#d9702f`     | `#c9a27a` | `#e9a23b`              | `#2b2233`               |
+| 2      | `#3a2f8f`        | `#2a2470`     | `#1c1a4a` | `#3fe0e0` / `#ff4fa0`  | `#ffffff` (fond sombre) |
+| 3      | `#bfe6ea` (baie) | `#c8643a`     | `#d9a86a` | `#4f9a3e`              | `#2b2233`               |
+| 4      | `#efe9dc`        | `#e6dfcf`     | `#d9a86a` | `#4a8a3c`              | `#2b2233`               |
+
+**La malice de Kairo se lit aussi dans le décor** (SPEC.md § 4) : plus on avance, plus de petits détails « clochent » (écran qui grésille en époque 3, feuilles qui pixellisent en époque 4) ; en 2046 la prise de contrôle détourne la salle (§ 6.6). Jamais au point de gêner la lecture.
+
+**Transition entre époques :** les 4 pièces sont superposées. La pièce suivante **apparaît en fondu** entre la dernière année d'une époque et la première de la suivante. Il n'y a pas de coupure : on traverse la frontière en marchant.
 
 ---
 
 ## 6. Éléments d'interface
 
-### 6.1 Compteur d'année « DeLorean + réveil » (en haut à gauche)
+Placement (maquette) : **étiquette d'époque en haut à gauche**, **cadran en haut à droite**, **boutons ← → en bas à gauche**, **Kairo et sa bulle en bas à droite**. Tous ces éléments sont **fixes** (ils ne défilent pas) et reprennent le style « sticker » : fond crème `#fbf6ea`, contour sombre épais, ombre dure décalée.
 
-Inspiré du tableau de bord de _Retour vers le futur_, avec une touche de **vieux réveil**.
+### 6.1 Étiquette d'époque (en haut à gauche)
 
-- Boîtier noir avec bordure grise, **3 lignes** de chiffres lumineux :
-    - rouge **DESTINATION TIME** : année affichée ;
-    - vert **PRESENT TIME** : date du jour (fixe) ;
-    - jaune **LAST TIME DEPARTED** : année visitée juste avant.
-- Les chiffres ont un **fantôme « 8888 »** en transparence derrière (effet afficheur à segments éteints) et un halo lumineux.
-- Les chiffres **sautent** brièvement quand l'année change.
-- **Effet réveil :** deux **cloches chromées** sont posées sur le boîtier. Quand on change d'**époque**, elles **sonnent** (balancement) et le boîtier **tremble**.
+Deux lignes empilées : un **bandeau** à la couleur de l'époque avec les années (« 2006 – 2015 », texte blanc gras), et en dessous un **cartouche crème** avec le nom de salle (« L'écran partout »). C'est aussi le **bouton du menu des années** (SPEC.md § 7) : un clic ou `M` déplie la grille des années de toutes les époques, l'année courante en surbrillance.
 
-### 6.2 Menu (à gauche, style animé)
+### 6.2 Cadran des époques (en haut à droite)
 
-Style **anime / sticker** : fond crème, **bordures épaisses** foncées, **ombres dures** décalées, boutons légèrement inclinés. Un bouton par époque (couleur différente) qui déplie la grille de ses années. L'année courante est en rose. Sur mobile, le menu se cache derrière un bouton ☰.
+Un cadran rond en 4 quarts libellés **06 · 16 · 26 · 36**, avec une aiguille au centre. Le quart de l'époque courante est **rempli à sa couleur**, les autres sont crème. Chaque quart est un bouton : il fait voyager vers la première année de l'époque. Au changement d'époque, l'aiguille tourne (sans animation si `prefers-reduced-motion`).
+
+Le compteur « DeLorean » de l'ancienne version n'est plus sur l'écran principal ; la tâche bonus MUS-13 peut le loger dans le panneau du menu.
 
 ### 6.3 Plaque du podium
 
-Plaque **dorée / laiton** sur la face avant : année, nom de l'objet, courte phrase. Police à empattements (musée). Les objets des années 2026+ sont marqués « objet imaginé ».
+Plaque **rectangulaire à coins arrondis** sur la face avant du podium : **année + nom de l'objet** en gras, **courte phrase** en dessous. Couleur selon l'époque, comme sur la maquette : **laiton** `#e9c46a` (époques 1 et 4), **cyan** `#3fe0e0` (époque 2), **crème** `#fbf6ea` (époque 3), toujours avec contour sombre. Les objets des années 2027+ portent la mention « objet imaginé ». Contraste texte / plaque ≥ 4,5:1.
 
-### 6.4 Indice
+### 6.4 Boutons ← → et indice
 
-Petit texte « ← glisse pour avancer dans le temps → » qui disparaît après la première interaction.
+Deux **boutons ronds** crème à contour sombre en bas à gauche, flèche au centre : une année en arrière / en avant. Le bouton est grisé à 2006 et à 2046. Ils doublent le swipe et le clavier (accessibilité). L'indice « ← glisse pour avancer dans le temps → » s'affiche au-dessus d'eux et disparaît après la première interaction.
+
+### 6.5 Kairo et sa bulle (en bas à droite)
+
+Kairo (SPEC.md § 6) se tient **en bas à droite**, au niveau du sol. Sa **bulle** est à sa gauche : rectangle arrondi crème à contour sombre (contour **cyan** en époque 2), pointe vers Kairo, texte court (≤ 140 caractères). Sur la maquette, la bulle accueille le visiteur et présente la salle : c'est le ton de la malice 0 ; il évolue ensuite avec l'année.
+
+### 6.6 Prise de contrôle (2046)
+
+Pendant la finale (SPEC.md § 6), l'interface est « détournée » : couleurs d'accent virées au rouge, étiquette et cadran réécrits par Kairo. Aucun flash > 3/s, rien d'animé si `prefers-reduced-motion`, toujours sautable.
 
 ---
 
@@ -173,7 +191,9 @@ Petit texte « ← glisse pour avancer dans le temps → » qui disparaît aprè
 | ------------------------------------------- | ---------------------------------------------------- |
 | Glisser à gauche / droite (souris ou doigt) | Avancer / reculer dans le temps, avec inertie        |
 | Molette, flèches ← → du clavier             | Une année à la fois                                  |
-| Menu                                        | Saut direct vers une année (défilement rapide animé) |
+| Boutons ← → en bas à gauche                 | Une année à la fois                                  |
+| Menu des années (étiquette, `M`)            | Saut direct vers une année (défilement rapide animé) |
+| Quart du cadran                             | Saut vers la première année de l'époque              |
 | Toucher / cliquer un podium                 | L'objet **saute** avec des étincelles ✦              |
 
 **Fluidité :** la position réelle `x` rattrape la position cible `tx` avec un lissage (`x += (tx - x) * 0.11`). Pendant le glissement, l'objet **s'incline** légèrement selon la vitesse (`--v`), ce qui renforce la sensation de masse.
@@ -184,15 +204,16 @@ Petit texte « ← glisse pour avancer dans le temps → » qui disparaît aprè
 
 ```
 #stage
- ├─ #bg                  → 4 calques « .wl » (un par époque), opacité selon la position
- │    └─ .wb  (mur)  .lo (lambris)  .ce > i (plafond + néons)
+ ├─ #bg                  → 4 pièces (une par époque, resources/js/components/eras/era-N), opacité selon la position
+ │    └─ vue extérieure (×0.2)  mur du fond (×0.5)  plafond + sol en perspective (×0.9)  mobilier (×0.8)
  ├─ .view  (perspective 3D)
  │    └─ .track (défile en translate3d(-x))
  │         └─ .sl × 41 (une salle par année, largeur 100vw)
- │              └─ .spot (faisceau)  .pod (cube 3D : faces .le .ri .to .fr + objet .ow)
- ├─ .tm   (compteur DeLorean + cloches)
- ├─ .hint (indice)
- └─ .menu (menu animé) + #mt (bouton menu mobile)
+ │              └─ .spot (faisceau)  .pod (podium de l'époque + plaque .fr + objet .ow)
+ ├─ étiquette d'époque + menu des années   (haut gauche, components/year-menu)
+ ├─ cadran des époques                     (haut droite)
+ ├─ boutons ← → + indice                   (bas gauche)
+ └─ Kairo + bulle                          (bas droite, components/mascot)
 ```
 
 - **Unité de taille :** `--u = min(1vh, 2.2vw)`. Toutes les tailles (podium, texte, objet) sont des multiples de `--u`, pour que la scène garde les mêmes proportions sur ordinateur et mobile.
@@ -204,12 +225,13 @@ Petit texte « ← glisse pour avancer dans le temps → » qui disparaît aprè
 
 ## 9. Typographie
 
-| Usage                 | Police          |
-| --------------------- | --------------- |
-| Chiffres du compteur  | Share Tech Mono |
-| Titres du menu        | Dela Gothic One |
-| Texte du menu, indice | Zen Maru Gothic |
-| Plaques de musée      | Zen Old Mincho  |
+La maquette utilise **une seule famille sans empattements**, ronde et grasse : on garde **Instrument Sans**, déjà chargée par l'application (éco-conception : une police, 3 graisses).
+
+| Usage                                  | Police / graisse    |
+| -------------------------------------- | ------------------- |
+| Années (étiquette, plaque, cadran)     | Instrument Sans 600 |
+| Noms de salle, titres d'objet          | Instrument Sans 600 |
+| Textes (bulle, phrase de plaque, menu) | Instrument Sans 400 |
 
 ---
 
@@ -220,13 +242,14 @@ Petit texte « ← glisse pour avancer dans le temps → » qui disparaît aprè
 1. **Toujours conserver la différence de vitesse entre les calques** (voir tableau §2). C'est l'identité du projet.
 2. Ajouter un nouvel élément de décor = lui choisir un **facteur de vitesse** cohérent avec sa distance supposée.
 3. Garder le **podium en premier plan** (facteur 1.0) et visible jusqu'en bas de l'écran.
-4. Respecter les **couleurs et l'ambiance de chaque époque** (§5) ; une nouvelle époque = un nouveau calque `.wl` + une palette de podium.
-5. Garder le **style anime** du menu et le **style DeLorean** du compteur.
+4. Respecter **la pièce, le mobilier, le podium et les couleurs de chaque époque** (§5, maquette) ; une nouvelle époque = une nouvelle pièce + un nouveau podium.
+5. Garder le **style flat à gros contours** et le **style sticker** de l'interface (§4, §6).
 6. Tester sur mobile (swipe tactile) et avec « réduire les animations » (les animations doivent pouvoir se couper).
 
 **À ne pas faire**
 
-- Ne pas remettre de flèches, de cadres au mur, de sol visible ou de décor extérieur.
+- Ne pas faire passer de décor devant le podium, ni accrocher de cadre au mur juste derrière lui.
+- Ne pas utiliser d'images bitmap lourdes ou de vidéo pour le décor (CSS/SVG uniquement).
 - Ne pas faire bouger tous les calques à la même vitesse.
 - Ne pas remplacer le swipe par un simple changement de page sans défilement.
 - Ne pas casser la lisibilité de la plaque (contraste texte / laiton).
@@ -235,7 +258,6 @@ Petit texte « ← glisse pour avancer dans le temps → » qui disparaît aprè
 
 ## 11. Pistes d'évolution
 
-- Remplacer les emojis par de vraies illustrations ou de vrais modèles semi-3D.
-- Ajouter du décor propre à chaque époque (lampes, plantes en blocs, portes de salle).
-- Ajouter du son : cloche des réveils, pas, ambiance par époque.
+- Remplacer les emojis par de vraies illustrations SVG dans le style de la maquette (ART-01…04).
+- Ajouter du son : pas, ambiance par époque (coupé par défaut).
 - Ajouter un lien partageable par année.
