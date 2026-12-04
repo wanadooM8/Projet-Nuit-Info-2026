@@ -1,14 +1,14 @@
 ---
 id: CNT-03
 title: Fiches objets époque 3 (2026–2035, néon bleu)
-status: todo
+status: in_progress
 priority: P0
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/exhibits/era-3]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:42
 done_at:
 ---
 
@@ -30,3 +30,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:42 — prise par gabriel-claude-1
