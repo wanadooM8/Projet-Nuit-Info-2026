@@ -1,14 +1,14 @@
 ---
 id: OPS-04
 title: Recette curl sur le site en ligne + copie enregistrée
-status: todo
+status: in_progress
 priority: P1
 track: OPS
 assignee: agent
 deps: [OPS-02, TRM-05]
 files: []
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:59
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Le jury lit d'abord une copie enregistrée des réponses (seules les couleurs so
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:59 — prise par gabriel-claude-2
