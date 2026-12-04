@@ -48,4 +48,26 @@ class MuseumMapScreenTest extends TestCase
         $this->assertTerminalScreen($response)->assertOk();
         $this->assertStringContainsString("\e[", (string) $response->getContent());
     }
+
+    public function test_it_ranks_the_five_most_voted_rooms(): void
+    {
+        foreach ([2012 => 3, 2021 => 9, 2024 => 5, 2030 => 1, 2040 => 2, 2008 => 4] as $year => $count) {
+            ExhibitVote::query()->create(['year' => $year, 'count' => $count]);
+        }
+
+        $content = (string) $this->getTerminal('/plan?nocolor')->getContent();
+
+        $this->assertStringContainsString('Top 5 des votes', $content);
+        $this->assertMatchesRegularExpression('/1\. 2021 .*♥ 9/u', $content);
+        $this->assertMatchesRegularExpression('/5\. 2040 .*♥ 2/u', $content);
+        $this->assertDoesNotMatchRegularExpression('/\d\. 2030 /u', $content);
+    }
+
+    public function test_it_invites_to_vote_when_nobody_voted(): void
+    {
+        $this->assertStringContainsString(
+            'Aucun vote pour l\'instant',
+            (string) $this->getTerminal('/plan?nocolor')->getContent(),
+        );
+    }
 }

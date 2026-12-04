@@ -36,6 +36,9 @@ final class MuseumMapScreen implements Screen
             '',
         ];
 
+        array_push($lines, ...$this->topVotes($canvas, $votes));
+        $lines[] = '';
+
         foreach ($this->exhibits->eras() as $era) {
             $color = $this->eraColor($era->id);
             $lines[] = $this->eraBanner($canvas, $era, $color);
@@ -61,6 +64,39 @@ final class MuseumMapScreen implements Screen
         $lines[] = '';
 
         return $canvas->render($lines);
+    }
+
+    /**
+     * Top 5 des objets les plus votés (♥ web + terminal), ou une invitation à voter.
+     *
+     * @param  array<int, int>  $votes
+     * @return list<string>
+     */
+    private function topVotes(Canvas $canvas, array $votes): array
+    {
+        $votes = array_filter($votes, static fn (int $count): bool => $count > 0);
+        arsort($votes);
+        $top = array_slice($votes, 0, 5, true);
+
+        if ($top === []) {
+            return $canvas->box(
+                'Aucun vote pour l\'instant. Le premier ♥ sera peut-être le tien : la commande pour voter est en bas de chaque salle.',
+                'Top 5 des votes',
+            );
+        }
+
+        $rows = [];
+        $rank = 1;
+
+        foreach ($top as $year => $count) {
+            $exhibit = $this->exhibits->find($year);
+            $prefix = sprintf('%d. %d  ', $rank++, $year);
+            $counter = '  ♥ '.$count;
+            $title = $canvas->pad($exhibit->title, Canvas::WIDTH - 4 - Canvas::width($prefix) - Canvas::width($counter));
+            $rows[] = $canvas->bold($prefix).$title.$canvas->style($counter, 'magenta');
+        }
+
+        return $canvas->box($rows, 'Top 5 des votes');
     }
 
     private function eraBanner(Canvas $canvas, Era $era, string $color): string
