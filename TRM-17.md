@@ -1,7 +1,7 @@
 ---
 id: TRM-17
 title: Curl joli : l'accueil devient l'entrée du musée (+ /aide)
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-10, TRM-11, TRM-12, TRM-13]
 files: [app/Terminal/Screens/HomeScreen.php, app/Terminal/Screens/HelpScreen.php, app/Terminal/Commands.php, tests/Feature/Terminal/HomeScreenTest.php, tests/Feature/Terminal/HelpScreenTest.php]
 owner: gabriel-claude-curl-5
 claimed_at: 2026-12-04 06:47
-done_at:
+done_at: 2026-12-04 06:55
 ---
 
 ## Contexte
@@ -68,3 +68,44 @@ Maquette indicative (sans couleurs) :
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:47 — prise par gabriel-claude-curl-5
+- 2026-12-04 06:55 — terminée par gabriel-claude-curl-5 (HEAD a3c4405) — Livré (ee3d73f + 686bfe7). Accueil : bandeau « Le Musée des Réussites · 2006 → 2046 » + 4 pastilles d'époque (cream/ink, ▒▒ ▒▒ ██ ▒▒ sans couleurs), prompt de l'intro en Sticker (?prompt=… filtré : sans contrôle ni < >, glyphes sûrs, ≤ 60 col.), ERREUR TEMPORELLE (era2), logo maison en lettres-blocs 5 px (fg:era1, une seule couleur), propos en 3 lignes, Kairo::says grand + terminal.greeting, CommandList. 38 lignes en couleurs, 40 max sans couleurs avec l'URL publique. Commands : label ≤ 14 col., ordre de visite, POST => -d "" (MuseumMapScreenTest de TRM-19, terminée, ajusté en conséquence), salle => /2026 (route courte TRM-16). /aide : Band + commandes détaillées + Stickers (options ?nocolor ?couleurs=16 ?format=html|txt -L ; raccourci musee() ; PowerShell curl.exe) + CommandList. HelpScreenTest ajouté. Anti-slop terminal : pastilles d'époque, prompt de l'intro, logo maison et Kairo en pixel art => pas la sortie d'un outil quelconque. Sortie ?nocolor (URL publique) :
+ Le Musée des Réussites · 2006 → 2046                ▒▒ ▒▒ ██ ▒▒  tu es en 2026
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+   ┌───────────────────────────────────────────────────────────────────────┐
+   │ > n'importe quoi▌                                                     │░
+   └───────────────────────────────────────────────────────────────────────┘░
+    ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+   ░▒▓ ERREUR TEMPORELLE ▓▒░ projeté en 2026
+
+   ▄   ▄▄▄   ▄   ▄ ▄ ▄ ▄▄▄ ▄▄▄▀▄▄▄
+   █   █▄    █▀▄▀█ █ █ █▄▄ █▄  █▄
+   █▄▄ █▄▄   █   █ █▄█ ▄▄█ █▄▄ █▄▄
+   ▄▄  ▄▄▄ ▄▄▄   ▄▄  ▄▄▄▀▄ ▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄
+   █ █ █▄  █▄▄   █▄▀ █▄  █ █ █▄▄ █▄▄  █   █  █▄  █▄▄
+   █▄▀ █▄▄ ▄▄█   █ █ █▄▄ █▄█ ▄▄█ ▄▄█ ▄█▄  █  █▄▄ ▄▄█
+
+   Tu as tapé n'importe quoi dans le prompt d'une IA obscure : te voilà
+   en 2026. 41 salles, une par année, une réussite humaine dans chacune :
+   réelle avant 2026, imaginée après. Ton guide : Kairo, l'IA en question.
+
+   ███████████
+    █▒▓▓▓▓▓▒█
+     █░▒▓▒░█
+     ▄▄█▓█▄▄    ┌─ Kairo · malicieuse ─────────────────────────────────────────┐
+     █ ¬_¬ █   ◄│ Bienvenue. Tout est normal ici. Tapez une année ou /aide, je │
+     ▀▀█▓█▀▀    │ m'occupe du reste.                                           │
+     █░▒▓▒░█    └──────────────────────────────────────────────────────────────┘
+    █▒▓▓▓▓▓▒█
+   ███████████
+
+   Une salle     curl -sL https://projet-nuit-info.alwaysdata.net/2026
+   Le plan       curl -sL https://projet-nuit-info.alwaysdata.net/plan
+   Voyage animé  curl -sL https://projet-nuit-info.alwaysdata.net/voyage/2046
+   Kairo         curl -sL https://projet-nuit-info.alwaysdata.net/mascotte
+   Voter ♥
+     curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2026/vote
+   L'aide        curl -sL https://projet-nuit-info.alwaysdata.net/aide
+   Accueil       curl -sL https://projet-nuit-info.alwaysdata.net
+
+   ⌂ Tu es à l'accueil, en 2026 · sans couleurs : ajoute ?nocolor
