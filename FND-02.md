@@ -1,7 +1,7 @@
 ---
 id: FND-02
 title: Coquille de l'app : routes, contrôleurs stub, layout, bus d'événements
-status: in_progress
+status: done
 priority: P0
 track: FND
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [routes, app/Http/Controllers, resources/js/app.tsx, resources/js/layouts, resources/js/lib/events.ts, resources/js/pages, resources/js/components/mascot, resources/js/components/year-menu, resources/js/components/intro, resources/js/components/finale, resources/js/components/eras, resources/views/app.blade.php, tests/Feature/RoutesTest.php, tests/Feature/HomePageTest.php]
 owner: gabriel-claude-0
 claimed_at: 2026-12-04 03:23
-done_at:
+done_at: 2026-12-04 03:26
 ---
 
 ## Contexte
@@ -30,3 +30,4 @@ Débloque la majorité des pistes. But : que chaque tâche suivante ne touche QU
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:23 — prise par gabriel-claude-0
+- 2026-12-04 03:26 — terminée par gabriel-claude-0 (HEAD 0411dd4) — 10 routes de SPEC §9.3 (casino exclu), layout global via l'option layout de createInertiaApp, placeholders components/{mascot,year-menu,intro,finale,eras}, bus lib/events.ts, page /aide. Polices de design.md §9 laissées à FND-03 (vite.config). Le titre affiche APP_NAME : à changer dans le .env.
