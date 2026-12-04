@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
-import type { ComponentType } from "react";
-import "@/components/parallax/backdrop.css";
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import type { ComponentType } from 'react';
+import '@/components/parallax/backdrop.css';
 
 export type EraBackdropProps = {
     /** Position de défilement du couloir, en pixels (variable `--x` de design.md § 2). */
@@ -16,7 +16,7 @@ const ERA_BOUNDARIES = [10, 20, 30];
  * `./era-{n}/index.tsx` (MUS-03…06) sans toucher à ce fichier.
  */
 const eraModules = import.meta.glob<{ default: ComponentType }>(
-    "./era-*/index.tsx",
+    './era-*/index.tsx',
 );
 
 const EraContent: Record<number, ComponentType | undefined> = {};
@@ -62,8 +62,8 @@ export function EraBackdrop({ x }: EraBackdropProps) {
         const roomIndex = x / Math.max(1, window.innerWidth);
         const opacities = eraOpacities(roomIndex);
 
-        node.style.setProperty("--x", String(x));
-        node.querySelectorAll<HTMLElement>(".wl").forEach((layer, k) => {
+        node.style.setProperty('--x', String(x));
+        node.querySelectorAll<HTMLElement>('.wl').forEach((layer, k) => {
             layer.style.opacity = String(opacities[k]);
             layer.dataset.hidden = String(opacities[k] === 0);
         });

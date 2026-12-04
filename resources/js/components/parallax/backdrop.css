@@ -26,7 +26,7 @@
     will-change: opacity;
 }
 
-.era-backdrop .wl[data-hidden="true"] {
+.era-backdrop .wl[data-hidden='true'] {
     visibility: hidden;
 }
 
@@ -122,7 +122,7 @@
 }
 
 /* Repli CSS pur par époque — design.md §5 */
-.wl[data-era="1"] {
+.wl[data-era='1'] {
     --wall: #6b2d5c;
     --wall-pattern: radial-gradient(circle, #8e3b6e 38%, transparent 40%);
     --side: #d9702f;
@@ -141,7 +141,7 @@
         transparent
     );
 }
-.wl[data-era="2"] {
+.wl[data-era='2'] {
     --wall: #3a2f8f;
     --wall-pattern: linear-gradient(
         90deg,
@@ -168,7 +168,7 @@
         transparent
     );
 }
-.wl[data-era="3"] {
+.wl[data-era='3'] {
     --wall: #bfe6ea;
     --wall-pattern: linear-gradient(
         90deg,
@@ -194,7 +194,7 @@
         transparent
     );
 }
-.wl[data-era="4"] {
+.wl[data-era='4'] {
     --wall: #efe9dc;
     --wall-pattern: none;
     --side: #e6dfcf;
