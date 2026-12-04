@@ -285,4 +285,5 @@ bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de s
 - Liste des 41 objets (et l'objet 2025) : celle du § 5 ou celle du prototype ?
 - La finale 2046 (quiz pour reprendre la main) convient-elle ?
 - Déposer le prototype `musee-v3.html` dans le dépôt (HUM-06).
-- URL publique alwaysdata : _à remplir_.
+- URL publique alwaysdata : **https://projet-nuit-info.alwaysdata.net** (déployée à chaque push sur `master`
+  si la CI passe ; base SQLite persistante hors du dossier déployé, migrations lancées au déploiement).

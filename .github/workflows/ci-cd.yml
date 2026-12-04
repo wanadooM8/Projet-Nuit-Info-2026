@@ -131,6 +131,7 @@ jobs:
             --exclude='tests/' \
             --exclude='/.env' \
             --exclude='/storage/' \
+            --exclude='/database/*.sqlite*' \
             --exclude='/bootstrap/cache/*.php' \
             --exclude='/public/storage' \
             -e "ssh -i ~/.ssh/deploy_key" \
@@ -148,5 +149,8 @@ jobs:
           test -f .env || { echo "Missing .env on server in $1"; exit 1; }
           mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
           php artisan optimize:clear
+          # The SQLite database lives outside the deployed folder (DB_DATABASE in the server .env),
+          # so rsync --delete never touches it; migrations only add what is missing.
+          php artisan migrate --force
           php artisan optimize
           EOF
