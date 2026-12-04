@@ -18,18 +18,20 @@ class MuseumMapScreenTest extends TestCase
 
         $this->assertTerminalScreen($response)
             ->assertOk()
-            ->assertSee('PLAN 2006 → 2046')
+            ->assertSee('LE PLAN · 41 SALLES · 2006 → 2046')
             ->assertSee('ÉPOQUE 1 · L\'écran partout · 2006–2015', false)
             ->assertSee('ÉPOQUE 4 · La Terre réparée · 2036–2046')
-            ->assertSee('► 2026 ♦ Le Prompt')
-            ->assertSee('Légende')
+            ->assertSee('► 2026 ♦ Le Prompt · vous arrivez ici')
+            ->assertSee('Plan du musée · ● réel  ♦ présent  ○ imaginé')
             ->assertSee('/annee/2012');
 
         $content = (string) $response->getContent();
 
         foreach (range(2006, 2046) as $year) {
-            $this->assertMatchesRegularExpression("/^. {$year} [●♦○] /mu", $content);
+            $this->assertMatchesRegularExpression("/^ . {$year} [●♦○] /mu", $content);
         }
+
+        $this->assertStringEndsWith("/aide\n\n", $content, 'Le bas de l\'écran donne les commandes à taper ensuite.');
     }
 
     public function test_it_shows_votes_next_to_the_room(): void
@@ -38,7 +40,7 @@ class MuseumMapScreenTest extends TestCase
 
         $response = $this->getTerminal('/plan?nocolor');
 
-        $this->assertMatchesRegularExpression('/2027 ○ .*♥ 7$/mu', (string) $response->getContent());
+        $this->assertMatchesRegularExpression('/2027 ○ .* ▪+ 7$/mu', (string) $response->getContent());
     }
 
     public function test_every_line_fits_in_80_columns_with_colors(): void
@@ -57,17 +59,34 @@ class MuseumMapScreenTest extends TestCase
 
         $content = (string) $this->getTerminal('/plan?nocolor')->getContent();
 
-        $this->assertStringContainsString('Top 5 des votes', $content);
-        $this->assertMatchesRegularExpression('/1\. 2021 .*♥ 9/u', $content);
-        $this->assertMatchesRegularExpression('/5\. 2040 .*♥ 2/u', $content);
-        $this->assertDoesNotMatchRegularExpression('/\d\. 2030 /u', $content);
+        $this->assertStringContainsString('Top 5 · les salles les plus aimées', $content);
+        $this->assertMatchesRegularExpression('/1  2021  .*♥ 9$/mu', $content);
+        $this->assertMatchesRegularExpression('/5  2040  .*♥ 2$/mu', $content);
+        $this->assertDoesNotMatchRegularExpression('/\d  2030  /u', $content);
+        $this->assertMatchesRegularExpression('/^ +│  2021  │$/mu', $content, 'La 1re salle est en haut du podium.');
+        $this->assertMatchesRegularExpression('/^ +│  2024  │        │  2008  │ /mu', $content, 'La 2e à gauche, la 3e à droite.');
     }
 
     public function test_it_invites_to_vote_when_nobody_voted(): void
     {
-        $this->assertStringContainsString(
-            'Aucun vote pour l\'instant',
-            (string) $this->getTerminal('/plan?nocolor')->getContent(),
-        );
+        $content = (string) $this->assertTerminalScreen($this->getTerminal('/plan?nocolor'))->getContent();
+
+        $this->assertStringContainsString('Aucun vote pour l\'instant', $content);
+        $this->assertMatchesRegularExpression('/│  ····  │/u', $content, 'Le podium reste vide.');
+        $this->assertMatchesRegularExpression('/Voter ♥ +curl -sL -X POST \S+\/annee\/2026\/vote$/mu', $content);
+    }
+
+    public function test_it_fits_with_colors_in_both_palettes_with_and_without_votes(): void
+    {
+        $this->assertTerminalScreen($this->getTerminal('/plan?couleurs=16'))->assertOk();
+
+        foreach ([2026 => 1234, 2012 => 7, 2020 => 5] as $year => $count) {
+            ExhibitVote::query()->create(['year' => $year, 'count' => $count]);
+        }
+
+        $this->assertTerminalScreen($this->getTerminal('/plan'))->assertOk();
+        $this->assertTerminalScreen($this->getTerminal('/plan?couleurs=16'))->assertOk();
+        $this->assertTerminalScreen($this->getTerminal('/plan?nocolor'))->assertOk()
+            ->assertSee('▪▪▪▪▪▪ 1234');
     }
 }
