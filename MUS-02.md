@@ -7,7 +7,7 @@ track: MUS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/components/parallax, resources/js/components/eras/index.tsx]
-owner: 
+owner:
 claimed_at:
 done_at:
 ---
@@ -28,3 +28,4 @@ Règle n°1 de design.md : la profondeur vient des vitesses différentes des cal
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §2/§3 : calques vue extérieure ×0.2, mur ×0.5, mobilier ×0.8, plafond ET sol en perspective ×0.9. Plus de lambris.
