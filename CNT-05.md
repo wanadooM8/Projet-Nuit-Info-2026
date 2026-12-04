@@ -1,14 +1,14 @@
 ---
 id: CNT-05
 title: Script de la mascotte : répliques × contextes × malice + finale 2046
-status: todo
+status: in_progress
 priority: P0
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/mascot]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:37
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Défi CESI (prioritaire). La personnalité de Kairo : SPEC.md §6. Format exact 
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:37 — prise par gabriel-claude-1
