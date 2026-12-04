@@ -1,14 +1,14 @@
 ---
 id: FND-04
 title: design.md : réécrire époques, décor et interface d'après la maquette
-status: todo
+status: in_progress
 priority: P0
 track: FND
 assignee: agent
 deps: []
 files: [design.md]
-owner:
-claimed_at:
+owner: ethan-claude-1
+claimed_at: 2026-12-04 03:27
 done_at:
 ---
 
@@ -21,3 +21,4 @@ La maquette docs/maquettes/les-4-salles.png fait foi (décision d'équipe du 04/
 
 ## Journal
 - 2026-12-04 03:27 — créée par ethan-claude-1
+- 2026-12-04 03:27 — prise par ethan-claude-1
