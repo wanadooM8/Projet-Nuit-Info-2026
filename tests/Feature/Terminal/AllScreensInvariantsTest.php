@@ -22,28 +22,21 @@ class AllScreensInvariantsTest extends TestCase
     private const MAX_BYTES = 12 * 1024;
 
     /**
-     * Plafond de lignes par famille d'écran : l'existant au 4 décembre 06:50 (accueil 38, aide 40,
-     * plan 68, salle 56, Kairo 29, voyage 88, 404 9) plus la place des ajouts prévus par la refonte.
+     * Plafond de lignes par famille d'écran : le « curl joli » au 4 décembre 06:57 (accueil 38, aide 53,
+     * plan 69, salle 62, Kairo 19, voyage 82, 404 16) avec de la marge. Au-delà, le bas de l'écran
+     * (vu en premier) ne dit plus où l'on est.
      *
      * @var array<string, int>
      */
     private const MAX_LINES = [
         'home' => 60,
-        'help' => 60,
+        'help' => 80,
         'map' => 100,
         'room' => 80,
         'mascot' => 50,
         'travel' => 130,
         'error' => 40,
     ];
-
-    /**
-     * Séquences d'effacement encore envoyées par le voyage animé : TRM-20 les remplace par des lignes qui
-     * apparaissent une à une. Après TRM-20, cette exception ne retire plus rien.
-     *
-     * @var list<string>
-     */
-    private const LEGACY_TRAVEL_CLEARING = ["\e[2J", "\e[H"];
 
     /**
      * @return array<string, array{string, string}>
@@ -69,10 +62,6 @@ class AllScreensInvariantsTest extends TestCase
         $content = $response->baseResponse instanceof StreamedResponse
             ? (string) $response->streamedContent()
             : (string) $response->getContent();
-
-        if (str_starts_with($path, '/voyage/')) {
-            $content = str_replace(self::LEGACY_TRAVEL_CLEARING, '', $content);
-        }
 
         $this->assertSame($path === TerminalRenderCommand::NOT_FOUND_PATH ? 404 : 200, $response->getStatusCode());
 

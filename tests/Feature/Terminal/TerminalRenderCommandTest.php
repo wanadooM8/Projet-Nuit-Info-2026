@@ -91,8 +91,6 @@ class TerminalRenderCommandTest extends TestCase
 
         $this->assertSame(count($screens), substr_count($output, "\n── GET "));
         $this->assertStringContainsString('── GET /annee/2050 · 404 ──', $output);
-
-        // Le voyage efface encore l'écran, même avec ?nocolor (ConvertEmptyStringsToNull) : TRM-20 retire l'effacement.
-        $this->assertStringNotContainsString("\e", str_replace(["\e[2J", "\e[H"], '', $output));
+        $this->assertStringNotContainsString("\e", $output);
     }
 }
