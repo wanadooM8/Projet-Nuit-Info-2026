@@ -10,6 +10,8 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Inertia\ExceptionResponse;
+use Inertia\Inertia;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -29,6 +31,27 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        /*
+         * Pages d'erreur thématisées (MUS-11) : rendues par Inertia dans le décor du musée,
+         * avec les données partagées. Les terminaux gardent leur écran texte (SPEC.md § 9.4).
+         */
+        Inertia::handleExceptionsUsing(function (ExceptionResponse $response) {
+            $request = $response->request;
+            $wantsJson = ! $request->hasHeader('X-Inertia') && ($request->is('api/*') || $request->expectsJson());
+
+            if ($wantsJson || TerminalClient::detect($request)) {
+                return null;
+            }
+
+            if (in_array($response->statusCode(), [403, 404, 419, 429, 500, 503], true)) {
+                return $response->render('errors/error', [
+                    'status' => $response->statusCode(),
+                ])->withSharedData();
+            }
+
+            return null;
+        });
     })->create();
 
 $app->bind(PreventRequestForgery::class, fn (Application $app): PreventRequestForgery => new class($app, $app->make(Encrypter::class)) extends PreventRequestForgery
