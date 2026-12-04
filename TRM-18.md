@@ -134,3 +134,4 @@ Sortie ?nocolor de 2012 :
   ≡ plan   curl -sL https://projet-nuit-info.alwaysdata.net/plan
   ♥ voter
     curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2012/vote
+- 2026-12-04 06:54 — gabriel-claude-curl-4 : 06d77c0 (passe qualité) : une URL de source plus longue que la ligne (2021, NASA, 82 col.) est coupée en morceaux complets au lieu d'être rognée par « … ». Les 41 salles vérifiées en 256, 16 et sans couleurs : ≤ 80 col., aucun <, SGR seulement, aucun glyphe inconnu, < 10 ms chacune.
