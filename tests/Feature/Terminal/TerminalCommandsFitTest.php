@@ -23,6 +23,7 @@ class TerminalCommandsFitTest extends TestCase
         $screens = [
             $this->getTerminal(self::PUBLIC_ROOT.'/annee/2012?nocolor'),
             $this->getTerminal(self::PUBLIC_ROOT.'/plan?nocolor'),
+            $this->getTerminal(self::PUBLIC_ROOT.'/mascotte?annee=2044&nocolor'),
             $this->postTerminal(self::PUBLIC_ROOT.'/annee/2012/vote?nocolor'),
         ];
 

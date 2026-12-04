@@ -59,9 +59,12 @@ final class MascotScreen implements Screen
             '',
             $canvas->rule('─'),
             $canvas->bold('Commandes'),
-            '  → Visiter la salle : '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
-            '  ✦ Voyage animé     : '.$canvas->style("curl -sL {$root}/voyage/{$year}", 'magenta'),
-            '  ☰ Plan du musée    : '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
+            '  → Visiter la salle :',
+            '    '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
+            '  ✦ Voyage animé :',
+            '    '.$canvas->style("curl -sL {$root}/voyage/{$year}", 'magenta'),
+            '  ☰ Plan du musée :',
+            '    '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
             '',
         ];
 
@@ -91,7 +94,7 @@ final class MascotScreen implements Screen
             $malice === 1 => ['taquine', 'green', '• ‿ ~'],
             $malice === 2 => ['malicieuse', 'yellow', '- ‿ -'],
             $malice === 3 => ['sournoise', 'magenta', '¬ ‿ ¬'],
-            $malice === 4 => ['menaçante', 'red', '> ︵ <'],
+            $malice === 4 => ['menaçante', 'red', '▸ ︵ ◂'],
             default => ['PRISE DE CONTRÔLE', 'bold red', '! _ !'],
         };
     }
