@@ -1,14 +1,14 @@
 ---
 id: TRM-19
 title: Curl joli : le plan (bandeaux d'époque, podium du top 3, « vous arrivez ici »)
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-10, TRM-11, TRM-12]
 files: [app/Terminal/Screens/MuseumMapScreen.php, tests/Feature/Terminal/MuseumMapScreenTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 06:45
 done_at:
 ---
 
@@ -62,3 +62,4 @@ Maquette indicative (sans couleurs) :
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:45 — prise par gabriel-claude-curl-3
