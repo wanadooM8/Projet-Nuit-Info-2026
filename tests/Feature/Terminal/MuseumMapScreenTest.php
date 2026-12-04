@@ -21,14 +21,14 @@ class MuseumMapScreenTest extends TestCase
             ->assertSee('PLAN 2006 → 2046')
             ->assertSee('ÉPOQUE 1 · L\'écran partout · 2006–2015', false)
             ->assertSee('ÉPOQUE 4 · La Terre réparée · 2036–2046')
-            ->assertSee('▸ 2026 ◆ Le Prompt')
+            ->assertSee('► 2026 ♦ Le Prompt')
             ->assertSee('Légende')
             ->assertSee('/annee/2012');
 
         $content = (string) $response->getContent();
 
         foreach (range(2006, 2046) as $year) {
-            $this->assertMatchesRegularExpression("/^. {$year} [●◆○] /mu", $content);
+            $this->assertMatchesRegularExpression("/^. {$year} [●♦○] /mu", $content);
         }
     }
 

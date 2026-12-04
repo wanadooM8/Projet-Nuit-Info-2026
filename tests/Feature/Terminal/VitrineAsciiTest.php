@@ -33,7 +33,7 @@ class VitrineAsciiTest extends TestCase
     {
         $content = (string) $this->getTerminal('/annee/2012?nocolor')->getContent();
 
-        $this->assertMatchesRegularExpression('/│ +╲  ╱  ciseaux +│/u', $content);
+        $this->assertMatchesRegularExpression('/│ +\\\\  \/  ciseaux +│/u', $content);
         $this->assertMatchesRegularExpression('/│ +A─T  G─C +│/u', $content);
     }
 }

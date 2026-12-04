@@ -12,6 +12,14 @@ use Symfony\Component\HttpFoundation\Response;
 trait InteractsWithTerminal
 {
     /**
+     * Appelé par Laravel avant chaque test : oublie les glyphes inconnus des tests précédents.
+     */
+    protected function setUpInteractsWithTerminal(): void
+    {
+        Canvas::forgetUnknownGlyphs();
+    }
+
+    /**
      * @param  array<string, string>  $headers
      * @return TestResponse<Response>
      */
@@ -31,7 +39,8 @@ trait InteractsWithTerminal
     }
 
     /**
-     * Texte brut UTF-8, aucune balise, aucune ligne au-delà de 80 colonnes visibles.
+     * Texte brut UTF-8, aucune balise, aucune ligne au-delà de 80 colonnes visibles, seulement des
+     * séquences SGR (aucune ESC avec `?nocolor`) et des glyphes sûrs (design.md § 12).
      *
      * @param  TestResponse<Response>  $response
      * @return TestResponse<Response>
@@ -52,6 +61,22 @@ trait InteractsWithTerminal
                 sprintf('La ligne %d dépasse %d colonnes : « %s »', $number + 1, Canvas::WIDTH, Canvas::stripAnsi($line)),
             );
         }
+
+        $withoutSgr = (string) preg_replace('/\e\[[0-9;]*m/', '', $content);
+
+        $this->assertStringNotContainsString("\e", $withoutSgr, 'L\'écran terminal contient une séquence d\'échappement autre que SGR (ESC[…m).');
+
+        if ($response->baseRequest?->query->has('nocolor')) {
+            $this->assertStringNotContainsString("\e", $content, 'Avec ?nocolor, l\'écran terminal ne doit contenir aucune séquence ESC.');
+        }
+
+        $this->assertDoesNotMatchRegularExpression(
+            '/[^'.Canvas::SAFE_CHARACTERS.']/u',
+            $withoutSgr,
+            'L\'écran terminal contient un glyphe hors ASCII, Latin-1, Latin étendu A et WGL4.',
+        );
+
+        $this->assertSame([], Canvas::unknownGlyphs(), 'Glyphes inconnus remplacés par « ? » (ajoute-les à Canvas::GLYPH_REPLACEMENTS ou change le texte).');
 
         return $response;
     }

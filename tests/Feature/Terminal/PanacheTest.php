@@ -56,7 +56,7 @@ class PanacheTest extends TestCase
         $this->assertTerminalScreen($this->getTerminal('/mascotte?annee=2006&nocolor'))
             ->assertOk()
             ->assertSee('KAIRO · serviable')
-            ->assertSee('^ ‿ ^')
+            ->assertSee('^ _ ^')
             ->assertSee('malice 0/5');
 
         $this->assertTerminalScreen($this->getTerminal('/mascotte?annee=2046&nocolor'))

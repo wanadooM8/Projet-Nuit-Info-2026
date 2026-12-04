@@ -330,3 +330,124 @@ grep -rnE "(indigo|violet|purple|slate|gray)-[0-9]+|bg-(gradient|linear)-to|bg-c
 - Remplacer les emojis par de vraies illustrations SVG dans le style de la maquette (ART-01…04).
 - Ajouter du son : pas, ambiance par époque (coupé par défaut).
 - Ajouter un lien partageable par année.
+
+---
+
+## 12. Le musée en terminal (curl)
+
+Le défi « curl-moi ça » : `curl -sL https://<site>` sert le même musée en texte (SPEC.md § 9.4). Le jury lit
+d'abord une **copie enregistrée de la sortie, où seules les couleurs sont rendues**, puis regarde les
+animations en direct. Ces règles valent pour tous les écrans `App\Terminal\…` (refonte « curl joli », TRM-10).
+
+### 12.1 Règles
+
+- SPEC.md § 9.4 inchangée : **≤ 80 colonnes**, `text/plain; charset=utf-8`, **aucun `<`**, réponse < 10 s,
+  `?nocolor` (ou `NO_COLOR`) = aucune séquence ESC.
+- **Seulement des séquences SGR** (`ESC[…m`) : jamais d'effacement d'écran, de déplacement du curseur ni
+  d'OSC (la copie du jury les afficherait en clair). `Canvas::render()` et `Canvas::sanitize()` retirent les
+  autres ; `assertTerminalScreen()` échoue s'il en reste.
+- **Couleurs = jetons de `App\Terminal\Theme`** (§ 12.2), jamais de code couleur écrit à la main :
+  `$canvas->style($texte, 'bold fg:era1-on bg:era1')`. 256 couleurs par défaut, `?couleurs=16` pour le
+  repli ANSI, `?nocolor` pour rien. Les anciens noms (`bold`, `dim`, `italic`, `underline`, `red`…) restent.
+- **Ne jamais supposer la couleur du fond** (terminal clair ou sombre) : le texte courant garde la couleur
+  par défaut du terminal ; la couleur va sur des **bandeaux** (fond **et** texte explicites, comme le
+  bandeau d'époque § 6.1) et sur des **accents courts** (année, ♥, chemin à taper).
+  Les teintes claires (`era2-accent`, `era3-accent2`, les plaques, `cream`) se lisent mal en texte sur un
+  fond clair : en texte, posez-les sur un bandeau ou un fond explicite (vérifié à l'œil, TRM-10).
+- **Glyphes sûrs uniquement** (§ 12.3) : ASCII, lettres françaises (Latin-1, Latin étendu A) et WGL4.
+- Ce qui se répète s'efface (`dim`), ce qui change ressort (le chemin, l'année).
+- Le terminal défile jusqu'à la fin : **le bas de l'écran est vu en premier** et doit suffire seul (où je
+  suis, quoi taper ensuite).
+- **Test anti-slop, version terminal** (§ 10.1) : « cet écran pourrait-il être la sortie de n'importe quel
+  outil en ligne de commande ? » Si oui, il n'est pas fini.
+
+### 12.2 Jetons de couleur (`App\Terminal\Theme`)
+
+Chaque jeton reprend une couleur d'`eras.css` (un test le vérifie : le terminal ne peut plus dériver du
+site). Indices 256 : plus proche voisin en CIELAB, ajusté pour que le texte `eraN-on` sur `eraN` reste
+lisible (≥ 4,5:1) : **era2 = 17** (60 ne donnait que 3,5:1 au cyan), **era3 = 130** (173 trop clair sous le
+blanc). Les indices 0–15 ne sont jamais utilisés en 256 couleurs : ils dépendent du thème du terminal.
+
+| Jeton           | eras.css              | 256 | Repli 16        | Rôle                                         |
+| --------------- | --------------------- | --- | --------------- | -------------------------------------------- |
+| `ink`           | `#2b2233` (`--ink`)   | 235 | noir            | texte sur plaque ou bandeau clair            |
+| `cream`         | `#fbf6ea` (`--cream`) | 255 | blanc vif       | fond de sticker, de bulle                    |
+| `love`          | `#ff4fa0` (néon rose) | 205 | magenta vif     | le ♥ des votes                               |
+| `alert`         | — rouge du terminal   | 31  | rouge (31 / 41) | prise de contrôle 2046, rien d'autre         |
+| `era1`          | `#8e3b6e` prune       | 132 | magenta         | bandeau d'époque 1                           |
+| `era1-on`       | `#ffffff`             | 231 | blanc vif       | texte du bandeau                             |
+| `era1-accent`   | `#e9a23b`             | 215 | jaune           | accent (lampe, ambre)                        |
+| `era1-accent2`  | `#e9a23b`             | 215 | jaune           | second accent                                |
+| `era1-plaque`   | `#e9c46a` laiton      | 179 | jaune           | plaque                                       |
+| `era1-pod-top`  | `#d9a56b`             | 180 | jaune vif       | dessus du podium                             |
+| `era1-pod-body` | `#b9824f`             | 137 | jaune           | corps du podium                              |
+| `era2`          | `#1c1a4a` nuit        | 17  | cyan            | bandeau d'époque 2                           |
+| `era2-on`       | `#3fe0e0` cyan        | 44  | noir            | texte du bandeau (noir sur le cyan du repli) |
+| `era2-accent`   | `#3fe0e0`             | 44  | cyan vif        | néon cyan                                    |
+| `era2-accent2`  | `#ff4fa0`             | 205 | magenta vif     | néon rose                                    |
+| `era2-plaque`   | `#3fe0e0`             | 44  | cyan            | plaque                                       |
+| `era2-pod-top`  | `#2a2470`             | 61  | bleu vif        | dessus du socle                              |
+| `era2-pod-body` | `#1c1a4a`             | 17  | bleu            | corps du socle                               |
+| `era3`          | `#b4532f` terre cuite | 130 | jaune           | bandeau d'époque 3                           |
+| `era3-on`       | `#ffffff`             | 231 | noir            | texte du bandeau (noir sur le jaune)         |
+| `era3-accent`   | `#4f9a3e` plante      | 71  | vert            | plantes                                      |
+| `era3-accent2`  | `#f2c94c` soleil      | 221 | jaune vif       | soleil                                       |
+| `era3-plaque`   | `#fbf6ea` crème       | 255 | blanc vif       | plaque                                       |
+| `era3-pod-top`  | `#d9703f`             | 173 | jaune vif       | bord du pot                                  |
+| `era3-pod-body` | `#b4532f`             | 130 | jaune           | pot                                          |
+| `era4`          | `#2f7a4a` vert        | 29  | vert            | bandeau d'époque 4                           |
+| `era4-on`       | `#ffffff`             | 231 | noir            | texte du bandeau (noir sur le vert)          |
+| `era4-accent`   | `#4a8a3c` lierre      | 71  | vert            | lierre                                       |
+| `era4-accent2`  | `#e9c46a` or          | 179 | jaune           | cerclage d'or                                |
+| `era4-plaque`   | `#e9c46a` laiton      | 179 | jaune           | plaque                                       |
+| `era4-pod-top`  | `#fbf6ea`             | 255 | blanc vif       | coupe blanche                                |
+| `era4-pod-body` | `#efe9dc`             | 254 | blanc           | pied de la coupe                             |
+
+`alert` est la **seule couleur hors eras.css**, et c'est voulu : en 2046 ce n'est plus le musée qui parle
+mais la machine, avec le rouge de **votre** terminal (SGR 31/41, même en 256 couleurs). `Theme::eraToken(3,
+'plaque')` donne `era3-plaque`.
+
+### 12.3 Glyphes
+
+**Permis** : ASCII, Latin-1 et Latin étendu A (toutes les lettres françaises, `«` `»` `·` `°`), et WGL4,
+présent dans toutes les polices à chasse fixe courantes : `─│┌┐└┘├┤┬┴┼ ═║╔╗╚╝╠╣╦╩╬ ▀▄█▌▐░▒▓ ■□▪▫▬ ▲►▼◄
+●○◦◘◙◊ ♥♣♦♠ ☺☻☼♪ ←↑→↓ ≡ ⌂ • … – —`.
+
+**Interdits** : coins arrondis `╭╮╰╯`, diagonales `╱╲╳`, `▸◆★✦☰` et **tout emoji** — vérifié : `☰` s'affiche
+en carré vide avec Noto Sans Mono, et Courier New n'a ni `╭` ni `▸` ni `◆`.
+
+Filet de sécurité (`Canvas::render()`, et `Canvas::sanitize()` pour les sorties streamées) : chaque glyphe
+connu est remplacé par un équivalent de même largeur (`Canvas::GLYPH_REPLACEMENTS`) ; un emoji est retiré
+avec l'espace qui le suit ; tout autre glyphe devient `?` (un par colonne) **et fait échouer
+`assertTerminalScreen()`** : on corrige alors le texte ou la table.
+
+| Interdit      | Devient   | Interdit | Devient | Interdit | Devient |
+| ------------- | --------- | -------- | ------- | -------- | ------- |
+| `╭ ╮ ╰ ╯`     | `┌ ┐ └ ┘` | `◆ ◇`    | `♦ ◊`   | `☰`     | `≡ `    |
+| `╱ ╲ ╳`       | `/ \ X`   | `◉ ◕`    | `●`     | `⌨`      | `#`     |
+| `▸ ▶`         | `►`       | `◎ ◯ ⏱`  | `○`     | `⚡`     | `! `    |
+| `◂ ◀`         | `◄`       | `‿`      | `_`     | `✚ ⚖`    | `+ =`   |
+| `★ ☆ ✦ ✿ ⚛ ☄` | `*`       | `∴`      | `:`     | `⛪`     | `⌂ `    |
+| `☀ ❤`         | `☼ ♥`     | `︵`     | `^^`    | `ʳ ᵉ ₂`  | `r e 2` |
+
+### 12.4 Anatomie d'un écran
+
+Le terminal reprend la pièce du site (§ 6), de haut en bas :
+
+```text
+ 2006 – 2015  L'écran partout                       [06|16|26|36]   ← bandeau d'époque + cadran
+                                                                     (étiquette § 6.1, cadran § 6.2)
+     vitrine-podium        │  2012 · CRISPR-Cas9                    ← podium de l'époque et plaque
+     (dessin de l'objet)   │  Couper-coller l'ADN…                    côte à côte (§ 3.3, § 6.3)
+
+    Texte de la fiche sur 72 colonnes, avec une marge de 4.           ← lecture
+
+    Kairo ┌──────────────────────────────┐                            ← Kairo et sa bulle (§ 6.5)
+          │ réplique de l'année          │
+          └──────────────────────────────┘
+ 2006 ──────────●──────────────────────── 2046   ← 2011 · 2013 →     ← frise et navigation, vue
+ curl -sL …/annee/2013    curl -sL …/plan                               en premier (bas de l'écran)
+```
+
+Pour regarder un écran : `curl -sL localhost:8000/plan`, avec `?couleurs=16` (repli) ou `?nocolor`, sur un
+fond clair **et** un fond sombre.

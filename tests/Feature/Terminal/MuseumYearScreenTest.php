@@ -46,7 +46,7 @@ class MuseumYearScreenTest extends TestCase
             ->assertOk()
             ->assertSee('ÉPOQUE 1')
             ->assertSee('objet réel')
-            ->assertSee('2012 · 🧬 Objet de test 2012')
+            ->assertSee('2012 · Objet de test 2012')
             ->assertSee('Le saviez-vous ?')
             ->assertSee('Kairo · serviable')
             ->assertSee('Réplique de test pour 2012.')
