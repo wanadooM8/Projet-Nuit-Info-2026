@@ -67,19 +67,44 @@ class VoteFromTerminalTest extends TestCase
     public function test_terminal_vote_is_still_throttled(): void
     {
         $statuses = [];
+        $throttled = null;
 
         foreach (range(2006, 2030) as $year) {
-            $statuses[] = $this->postTerminal("/annee/{$year}/vote")->getStatusCode();
+            $response = $this->postTerminal("/annee/{$year}/vote");
+            $statuses[] = $response->getStatusCode();
+            $throttled ??= $response->getStatusCode() === 429 ? $response : null;
         }
 
         $this->assertSame(200, $statuses[0]);
         $this->assertContains(429, $statuses);
+        $this->assertNotNull($throttled);
+        $this->assertTerminalScreen($throttled)->assertSee('Doucement ! · 429');
+    }
+
+    public function test_terminal_vote_shows_the_big_heart_and_the_rank_among_the_41_rooms(): void
+    {
+        ExhibitVote::factory()->create(['year' => 2012, 'count' => 9]);
+
+        $this->assertTerminalScreen($this->postTerminal('/annee/2030/vote?nocolor'))
+            ->assertOk()
+            ->assertSee('▄██▄ ▄██▄')
+            ->assertSee('2030 · ♥ 1')
+            ->assertSee('2e salle la plus aimée sur 41')
+            ->assertSee('Le plan');
+    }
+
+    public function test_the_first_vote_makes_the_most_loved_room(): void
+    {
+        $this->assertTerminalScreen($this->postTerminal('/annee/2030/vote?nocolor'))
+            ->assertOk()
+            ->assertSee('La salle la plus aimée des 41');
     }
 
     public function test_terminal_vote_for_invalid_year_returns_friendly_404(): void
     {
         $this->assertTerminalScreen($this->postTerminal('/annee/2050/vote'))
             ->assertNotFound()
-            ->assertSee('Salle introuvable');
+            ->assertSee('Salle introuvable')
+            ->assertSee('/annee/2046');
     }
 }

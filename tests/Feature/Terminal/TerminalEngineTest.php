@@ -84,9 +84,12 @@ class TerminalEngineTest extends TestCase
     public function test_route_without_screen_gets_the_unavailable_screen(): void
     {
         // La boutique n'a pas encore d'écran terminal (TRM-07).
-        $this->assertTerminalScreen($this->getTerminal('/boutique'))
+        $this->assertTerminalScreen($this->getTerminal('/boutique?nocolor'))
             ->assertOk()
-            ->assertSee('Pas encore disponible en terminal');
+            ->assertSee('Pas encore disponible en terminal')
+            ->assertSee('/boutique')
+            ->assertSee('Kairo · serviable')
+            ->assertSee('/aide');
     }
 
     public function test_route_name_selects_the_matching_screen(): void
@@ -118,12 +121,42 @@ class TerminalEngineTest extends TestCase
     {
         $this->assertTerminalScreen($this->getTerminal('/nulle-part'))
             ->assertNotFound()
-            ->assertSee('Salle introuvable');
+            ->assertSee('Salle introuvable')
+            ->assertSee('Kairo ·');
     }
 
     public function test_year_outside_the_museum_is_a_text_404(): void
     {
         $this->assertTerminalScreen($this->getTerminal('/annee/1999'))->assertNotFound();
+    }
+
+    public function test_a_year_before_the_museum_points_to_the_first_room(): void
+    {
+        $response = $this->assertTerminalScreen($this->getTerminal('/annee/1999?nocolor'))
+            ->assertNotFound()
+            ->assertSee('Salle introuvable · 404')
+            ->assertSee("Il n'y a pas de salle 1999 : le musée commence en 2006.", false)
+            ->assertSee('/annee/2006');
+
+        $this->assertStringNotContainsString("\e", (string) $response->getContent());
+        $this->assertStringContainsString('█ █ █▀█ █ █', (string) $response->getContent(), 'le statut en grands chiffres');
+    }
+
+    public function test_a_year_after_the_museum_points_to_the_last_room(): void
+    {
+        $this->assertTerminalScreen($this->getTerminal('/2050?nocolor'))
+            ->assertNotFound()
+            ->assertSee("Il n'y a pas de salle 2050 : le musée s'arrête en 2046.", false)
+            ->assertSee('/annee/2046');
+    }
+
+    public function test_voting_with_a_get_explains_the_post_command(): void
+    {
+        $this->assertTerminalScreen($this->getTerminal('/annee/2030/vote?nocolor'))
+            ->assertStatus(405)
+            ->assertSee('Méthode refusée')
+            ->assertSee('-d ""', false)
+            ->assertSee('/annee/2030/vote');
     }
 
     public function test_failing_screen_becomes_a_text_500(): void

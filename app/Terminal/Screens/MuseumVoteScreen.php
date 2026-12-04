@@ -5,16 +5,55 @@ namespace App\Terminal\Screens;
 use App\Models\ExhibitVote;
 use App\Museum\ExhibitRepository;
 use App\Terminal\Canvas;
+use App\Terminal\Commands;
 use App\Terminal\Screen;
+use App\Terminal\Ui\Band;
+use App\Terminal\Ui\Columns;
+use App\Terminal\Ui\CommandList;
+use App\Terminal\Ui\Kairo;
+use App\Terminal\Ui\Timeline;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Confirmation d'un vote ♥ effectué depuis un client terminal (`/annee/{year}/vote`).
+ * Confirmation d'un vote ♥ effectué depuis un client terminal (`curl -sL -d "" …/annee/{year}/vote`) :
+ * bandeau, grand ♥ en demi-blocs à côté du nouveau total et du rang, Kairo, frise, commandes.
+ *
+ * `curl -sL -d "" …/annee/2030/vote?nocolor` :
+ *
+ * ```text
+ *  ♥ Vote enregistré                                                     2030 · ♥ 5
+ * ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ *
+ *    ▄██▄ ▄██▄     Vote enregistré · 2030
+ *   ███████████    Le vaccin universel contre la grippe
+ *   ▀█████████▀    Nouveau total pour 2030 : 5 ♥
+ *     ▀█████▀      3e salle la plus aimée sur 41
+ *       ▀█▀
+ * …Kairo et sa bulle, la frise 2006 → 2046…
+ *   Salle 2030  curl -sL https://projet-nuit-info.alwaysdata.net/annee/2030
+ *   Le plan     curl -sL https://projet-nuit-info.alwaysdata.net/plan
+ * ```
  */
 final class MuseumVoteScreen implements Screen
 {
+    /**
+     * Le grand ♥ (11 × 5), en `love`.
+     *
+     * @var list<string>
+     */
+    private const HEART = [
+        ' ▄██▄ ▄██▄ ',
+        '███████████',
+        '▀█████████▀',
+        '  ▀█████▀  ',
+        '    ▀█▀    ',
+    ];
+
+    private const HEART_COLUMN = 16;
+
+    private const FALLBACK_LINE = 'Merci pour ton ♥ ! Ton vote est bien enregistré.';
+
     public function __construct(private readonly ExhibitRepository $exhibits) {}
 
     public function render(Request $request, Response $original): Response
@@ -24,27 +63,35 @@ final class MuseumVoteScreen implements Screen
 
         $exhibit = $this->exhibits->find($year);
         $malice = $this->exhibits->maliceFor($year);
-        $count = (int) (ExhibitVote::query()->where('year', $year)->value('count') ?? 0);
-        $root = $request->root();
+        $counts = ExhibitVote::countsByYear();
+        $count = $counts[$year] ?? 0;
+        $base = Commands::baseUrl();
+
+        $heart = array_map(
+            static fn (string $row): string => '  '.$canvas->style($row, 'fg:love'),
+            self::HEART,
+        );
+
+        $facts = [
+            $canvas->bold("Vote enregistré · {$year}"),
+            ...$canvas->wrap($exhibit->title, Canvas::WIDTH - self::HEART_COLUMN - 2),
+            $canvas->bold("Nouveau total pour {$year} : {$count} ♥"),
+            $this->rank($counts, $year),
+        ];
 
         $lines = [
+            ...Band::plain($canvas, '♥ Vote enregistré', "{$year} · ♥ {$count}", 'love', 'ink'),
             '',
-            $canvas->title("♥ Vote enregistré · {$exhibit->year}"),
-            $canvas->center($canvas->style("{$exhibit->emoji} {$exhibit->title}", 'bold')),
+            ...Columns::pair($canvas, $heart, $facts, self::HEART_COLUMN),
             '',
-            $canvas->box(
-                "Nouveau total pour {$exhibit->year} : {$count} ♥",
-                'Merci pour votre participation',
-            ),
+            ...Kairo::says($canvas, Kairo::line('success.vote', $malice) ?? self::FALLBACK_LINE, $malice),
             '',
-            ...$this->kairoBox($canvas, $malice),
+            ...Timeline::render($canvas, $year),
             '',
-            $canvas->rule('─'),
-            $canvas->bold('Navigation'),
-            '  ← Retour à la salle :',
-            '    '.$canvas->style("curl -sL {$root}/annee/{$year}", 'cyan'),
-            '  ☰ Plan du musée :',
-            '    '.$canvas->style("curl -sL {$root}/plan", 'cyan'),
+            ...CommandList::render($canvas, [
+                "Salle {$year}" => "curl -sL {$base}/annee/{$year}",
+                'Le plan' => "curl -sL {$base}/plan",
+            ]),
             '',
         ];
 
@@ -54,56 +101,19 @@ final class MuseumVoteScreen implements Screen
     }
 
     /**
-     * @return list<string>
+     * Le rang de la salle parmi les 41 (les salles à égalité partagent leur rang).
+     *
+     * @param  array<int, int>  $counts
      */
-    private function kairoBox(Canvas $canvas, int $malice): array
+    private function rank(array $counts, int $year): string
     {
-        [$label, $style] = match (true) {
-            $malice <= 0 => ['Kairo · serviable', 'cyan'],
-            $malice === 1 => ['Kairo · taquine', 'green'],
-            $malice === 2 => ['Kairo · malicieuse', 'yellow'],
-            $malice === 3 => ['Kairo · sournoise', 'magenta'],
-            $malice === 4 => ['Kairo · menaçante', 'red'],
-            default => ['Kairo · PRISE DE CONTRÔLE', 'bold red'],
-        };
+        $votes = $counts[$year] ?? 0;
+        $rooms = ExhibitRepository::MAX_YEAR - ExhibitRepository::MIN_YEAR + 1;
+        $rank = 1 + count(array_filter($counts, static fn (int $count): bool => $count > $votes));
+        $tied = count(array_filter($counts, static fn (int $count): bool => $count === $votes)) > 1 ? ' (ex æquo)' : '';
 
-        $comment = $this->kairoVoteLine($malice);
-
-        $wrapped = array_map(
-            static fn (string $line): string => $canvas->style($line, $style),
-            $canvas->wrap($comment, Canvas::WIDTH - 4),
-        );
-
-        return $canvas->box($wrapped, $label);
-    }
-
-    private function kairoVoteLine(int $malice): string
-    {
-        $fallback = 'Merci pour ton ♥ ! Ton vote est bien enregistré.';
-        $path = resource_path('content/mascot/lines.json');
-
-        if (! File::isFile($path)) {
-            return $fallback;
-        }
-
-        $decoded = json_decode((string) File::get($path), true);
-
-        if (! is_array($decoded)) {
-            return $fallback;
-        }
-
-        $bucket = $decoded['contexts']['success.vote'][(string) $malice] ?? null;
-
-        if (! is_array($bucket) || $bucket === []) {
-            return $fallback;
-        }
-
-        $candidates = array_values(array_filter($bucket, 'is_string'));
-
-        if ($candidates === []) {
-            return $fallback;
-        }
-
-        return $candidates[array_rand($candidates)];
+        return $rank === 1
+            ? "La salle la plus aimée des {$rooms}{$tied}"
+            : "{$rank}e salle la plus aimée sur {$rooms}{$tied}";
     }
 }
