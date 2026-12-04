@@ -15,7 +15,7 @@ Un **musée interactif de 41 salles**, une par année, de **2006 à 2046**. Chaq
 
 On se déplace **en glissant (swipe) horizontalement**, comme si on marchait dans un couloir de musée.
 
-Références : la maquette `docs/maquettes/les-4-salles.png` (le look) et le prototype `musee-v3.html` (le mouvement : parallaxe, inertie, podiums 3D).
+Références : la maquette `docs/maquettes/les-4-salles.png` (le look) et le couloir déjà codé par MUS-01 (le mouvement : parallaxe, inertie, podiums 3D). Le prototype `musee-v3.html` n'est pas disponible (SPEC.md § 10).
 
 ---
 
@@ -253,6 +253,75 @@ La maquette utilise **une seule famille sans empattements**, ronde et grasse : o
 - Ne pas faire bouger tous les calques à la même vitesse.
 - Ne pas remplacer le swipe par un simple changement de page sans défilement.
 - Ne pas casser la lisibilité de la plaque (contraste texte / laiton).
+
+### 10.1 Anti « AI slop » : ne pas ressembler à un site généré par IA
+
+Les sites produits par des IA se reconnaissent à leurs **choix par défaut** : la même police, le même
+indigo, les mêmes cartes arrondies, les mêmes phrases creuses. Le jury le voit en deux secondes. Notre parade :
+**chaque pixel vient de la maquette ou d'un choix écrit dans ce fichier**, jamais d'un réflexe de framework.
+
+**Couleurs**
+
+- **Interdit** : les couleurs Tailwind par défaut (`indigo-*`, `violet-*`, `purple-*`, `blue-500`, `slate-*`,
+  `gray-*`…) et tout code hexadécimal inventé. **Seuls les jetons d'époque (§ 5, FND-03)** et les couleurs
+  d'interface de ce fichier (`#2b2233`, `#fbf6ea`…) sont permis. Le violet du mur de l'époque 2 vient de la
+  maquette : il reste un mur, jamais une couleur de bouton.
+- **Interdit** : les dégradés violet → bleu, le **texte en dégradé**, les dégradés « aurore » en fond. Un
+  dégradé n'existe que s'il est sur la maquette (ciel, lumière d'une fenêtre).
+- **Interdit** : les halos lumineux (`glow`, `drop-shadow` coloré) hors des néons de l'époque 2, et le
+  « mode sombre avec accents lumineux » par défaut.
+
+**Formes et surfaces**
+
+- **Interdit** : la carte générique `rounded-2xl` + `shadow-lg` floue + bordure grise fine. **À la place** :
+  le style **sticker** (§ 6), contour `#2b2233` épais, **ombre dure décalée sans flou**, coins peu arrondis.
+- **Interdit** : le verre dépoli (`backdrop-blur`, fonds semi-transparents flous).
+- **Interdit** : les grilles de **trois cartes identiques** (icône + titre + 2 lignes), le « hero » centré
+  avec badge-pilule au-dessus du titre, les sections empilées toutes au même gabarit. Le musée est une
+  **pièce** : on place les choses dans le décor, pas dans des cartes.
+
+**Typographie**
+
+- **Une seule famille : Instrument Sans** (§ 9). **Interdit** : Inter, Roboto, Open Sans, Space Grotesk,
+  Arial, `system-ui`, et toute police ajoutée « pour faire moderne ».
+- **Interdit** : les petits sur-titres en capitales espacées (`uppercase tracking-widest`) au-dessus de chaque
+  bloc, les titres géants vides de sens.
+
+**Icônes et illustrations**
+
+- **Interdit** : les **emojis comme icônes** (🚀 ✨ 💡 🎯), l'icône « étincelles » ✨ pour signaler l'IA,
+  les pictos de bibliothèque posés tels quels sur fond pastel. **À la place** : des SVG dessinés dans le style
+  du musée (aplats, gros contour), comme ART-01…05.
+- **Interdit** : les illustrations « blob » abstraites, les personnages 3D en pâte à modeler, les images
+  générées par IA en bitmap (et de toute façon pas de bitmap lourd, § 4).
+
+**Mouvement**
+
+- **Un seul grand mouvement porte le site : la parallaxe du couloir (§ 2).** Le reste reste sobre.
+- **Interdit** : le fondu « fade-in-up » sur chaque élément au scroll, le zoom au survol de tout ce qui est
+  cliquable, `animate-pulse` / `animate-bounce` décoratifs, les compteurs qui défilent. Une animation doit
+  **dire quelque chose** (l'objet saute, Kairo réagit, la salle glitche) et se couper avec
+  `prefers-reduced-motion`.
+
+**Textes**
+
+- **Interdit** : « Découvrez », « Plongez au cœur de », « Libérez la puissance », « révolutionnaire »,
+  « sans effort », « en un clic », « l'avenir est là », les listes de trois adjectifs, les tirets cadratins
+  en cascade, les fins de paragraphe en morale (« Parce que le futur, c'est maintenant. »).
+- **À la place** : des phrases **concrètes et datées** (un fait, un chiffre sourcé, un nom), et la **voix de
+  Kairo** (SPEC.md § 6) quand c'est lui qui parle.
+- **Interdit** : les faux chiffres (« +10 000 visiteurs »), les faux témoignages, le texte de remplissage.
+
+**Test anti-slop (à faire avant `done` sur toute tâche visuelle)**
+
+1. Regarder l'écran et se demander : **ce composant pourrait-il apparaître sur n'importe quel autre site ?**
+   Si oui, il n'est pas fini.
+2. Comparer avec la maquette : chaque couleur, forme et police doit y avoir un équivalent ou une règle ici.
+3. Lancer la recherche ci-dessous ; chaque résultat doit être justifié (sinon, corriger) :
+
+```bash
+grep -rnE "(indigo|violet|purple|slate|gray)-[0-9]+|bg-(gradient|linear)-to|bg-clip-text|backdrop-blur|shadow-(md|lg|xl|2xl)|rounded-(2xl|3xl)|animate-(pulse|bounce)|uppercase tracking-wid|Sparkles|[🚀✨💡🎯]|\bInter\b|Roboto|Space Grotesk" resources/js resources/css
+```
 
 ---
 
