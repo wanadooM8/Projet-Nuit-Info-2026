@@ -81,7 +81,7 @@ export default function Corridor({
                                     key={exhibit.year}
                                     className="sl"
                                     data-far={far}
-                                    aria-hidden={i !== index}
+                                    inert={i !== index}
                                     aria-label={`Salle ${exhibit.year}`}
                                     style={{ '--i': i } as React.CSSProperties}
                                 >

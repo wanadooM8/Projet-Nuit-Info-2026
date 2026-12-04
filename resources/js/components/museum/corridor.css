@@ -174,7 +174,7 @@
     }
 }
 
-/* Plaque (design.md §6.3) */
+/* Plaque (design.md §6.3). Tailles de texte avec un plancher en rem : elles suivent le zoom (WCAG 1.4.4). */
 .corridor .plaque {
     position: relative;
     z-index: 1;
@@ -201,17 +201,17 @@
 .corridor .plaque-year {
     display: block;
     font-weight: 600;
-    font-size: calc(var(--u) * 2.4);
+    font-size: max(calc(var(--u) * 2.4), 1rem);
 }
 .corridor .plaque-title {
     margin: 0;
     font-weight: 600;
-    font-size: calc(var(--u) * 2.2);
+    font-size: max(calc(var(--u) * 2.2), 0.95rem);
     line-height: 1.15;
 }
 .corridor .plaque-tagline {
     margin: 0.2em 0 0;
-    font-size: calc(var(--u) * 1.7);
+    font-size: max(calc(var(--u) * 1.7), 0.8125rem);
     line-height: 1.2;
 }
 .corridor .plaque-tag {
@@ -220,7 +220,7 @@
     padding: 0 0.6em;
     border: 0.12em solid var(--ink);
     border-radius: 99px;
-    font-size: calc(var(--u) * 1.4);
+    font-size: max(calc(var(--u) * 1.4), 0.75rem);
     font-weight: 600;
 }
 .corridor .plaque-more {
@@ -230,7 +230,7 @@
     border-radius: 99px;
     background: var(--cream);
     font-weight: 600;
-    font-size: calc(var(--u) * 1.6);
+    font-size: max(calc(var(--u) * 1.6), 0.75rem);
     cursor: pointer;
 }
 
@@ -277,7 +277,7 @@
     border: 0.15em solid var(--ink);
     border-radius: 99px;
     background: var(--cream);
-    font-size: calc(var(--u) * 1.6);
+    font-size: max(calc(var(--u) * 1.6), 0.75rem);
     transition: opacity 0.4s;
 }
 .corridor .hint[data-hidden='true'] {
@@ -300,6 +300,8 @@
 }
 
 .corridor .vote-button {
+    min-width: 24px;
+    min-height: 24px;
     margin-top: 0.5em;
     padding: 0.2em 0.8em;
     border: 0.15em solid var(--ink);
@@ -307,11 +309,14 @@
     background: var(--cream);
     color: var(--ink);
     font-weight: 600;
-    font-size: calc(var(--u) * 1.6);
+    font-size: max(calc(var(--u) * 1.6), 0.75rem);
     cursor: pointer;
 }
 .corridor .vote-button[aria-pressed='true'] {
     color: #b8264f;
+}
+.corridor .plaque-more {
+    min-height: 24px;
 }
 .corridor .vote-button:disabled {
     cursor: default;

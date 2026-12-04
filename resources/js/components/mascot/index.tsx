@@ -156,40 +156,38 @@ export default function Mascot() {
             className="fixed right-3 bottom-3 z-40 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2 text-[#2b2233]"
         >
             <div
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
                 className={
                     showBubble
                         ? 'relative max-w-xs rounded-lg border-[3px] border-[#2b2233] bg-[#fbf6ea] px-4 py-3 text-sm shadow-[4px_4px_0_#2b2233] motion-safe:animate-[kairo-pop_0.2s_ease-out]'
                         : 'sr-only'
                 }
             >
-                {current && !settings.collapsed && !muted ? (
-                    <>
-                        <p>{current.text}</p>
-                        <div className="mt-2 flex items-center gap-2">
-                            {current.action ? (
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        current.action?.run();
-                                        dismissCurrent();
-                                    }}
-                                    className="rounded-full border-2 border-[#2b2233] bg-[#e9c46a] px-3 py-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
-                                >
-                                    {current.action.label}
-                                </button>
-                            ) : null}
+                {/* Zone annoncée : le texte seul, sans les boutons (lus une fois, pas à chaque bulle). */}
+                <p role="status" aria-live="polite" aria-atomic="true">
+                    {showBubble ? current.text : ''}
+                </p>
+                {showBubble ? (
+                    <div className="mt-2 flex items-center gap-2">
+                        {current.action ? (
                             <button
                                 type="button"
-                                onClick={dismissCurrent}
-                                className="rounded-full border-2 border-[#2b2233] px-3 py-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+                                onClick={() => {
+                                    current.action?.run();
+                                    dismissCurrent();
+                                }}
+                                className="min-h-6 rounded-full border-2 border-[#2b2233] bg-[#e9c46a] px-3 py-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
                             >
-                                Fermer
+                                {current.action.label}
                             </button>
-                        </div>
-                    </>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={dismissCurrent}
+                            className="min-h-6 rounded-full border-2 border-[#2b2233] px-3 py-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                            Fermer
+                        </button>
+                    </div>
                 ) : null}
             </div>
 
