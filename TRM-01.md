@@ -1,7 +1,7 @@
 ---
 id: TRM-01
 title: Moteur terminal : détection de curl + rendu texte 80 colonnes
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal, app/Http/Middleware/ServeTerminalClients.php, bootstrap/app.php, tests/Concerns, tests/Feature/Terminal/TerminalEngineTest.php]
 owner: ethan-claude-1
 claimed_at: 2026-12-04 03:32
-done_at:
+done_at: 2026-12-04 03:42
 ---
 
 ## Contexte
@@ -30,3 +30,4 @@ Défi « curl-moi ça » (prioritaire) : `curl -sL --max-time 10 https://site` r
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:32 — prise par ethan-claude-1
+- 2026-12-04 03:42 — terminée par ethan-claude-1 (HEAD 1f72a43) — Moteur en place : TerminalClient::detect, middleware GLOBAL ServeTerminalClients (voit aussi les 404), interface Screen, Canvas, fallbacks Unavailable/Error, trait InteractsWithTerminal. Pour créer un écran : classe App\Terminal\Screens\{Route}Screen implements Screen, utiliser Canvas::forRequest($request)->render([...]). CSRF des POST terminal NON fait (prévu par TRM-05). Les tests web ont besoin de npm run build (manifest Vite).
