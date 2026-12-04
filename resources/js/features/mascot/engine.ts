@@ -11,7 +11,12 @@
  * ce qui rend le moteur testable isolément.
  */
 
-import { emit, on, type MuseumEventName, type MuseumEvents } from '@/lib/events';
+import {
+    emit,
+    on,
+    type MuseumEventName,
+    type MuseumEvents,
+} from '@/lib/events';
 
 export type { MuseumEventName, MuseumEvents } from '@/lib/events';
 
@@ -78,7 +83,10 @@ export class MascotEngine {
 
     constructor(
         lines: MascotLines,
-        options: { settings?: Partial<MascotSettings>; getMalice?: GetMalice } = {},
+        options: {
+            settings?: Partial<MascotSettings>;
+            getMalice?: GetMalice;
+        } = {},
     ) {
         this.settings = { ...DEFAULT_MASCOT_SETTINGS, ...options.settings };
         this.lines = lines;
@@ -116,7 +124,10 @@ export class MascotEngine {
         this.unsubscribes = [];
     }
 
-    say(context: MuseumEventName, payload: MuseumEvents[MuseumEventName]): void {
+    say(
+        context: MuseumEventName,
+        payload: MuseumEvents[MuseumEventName],
+    ): void {
         this.handleEvent(context, payload);
     }
 
@@ -181,9 +192,8 @@ export class MascotEngine {
             name === 'museum:travel' ||
             name === 'museum:exhibit-opened'
         ) {
-            const roomLines = this.lines.contexts?.[
-                'museum:room-entered'
-            ]?.[maliceKey];
+            const roomLines =
+                this.lines.contexts?.['museum:room-entered']?.[maliceKey];
             if (roomLines && roomLines.length > 0) {
                 return this.pickOne(roomLines);
             }
@@ -223,9 +233,17 @@ export class MascotEngine {
         payload: MuseumEvents[MuseumEventName],
     ): string {
         const p = payload as Record<string, unknown>;
+        const field = (key: string): string => {
+            const value = p[key];
+
+            return typeof value === 'string' || typeof value === 'number'
+                ? String(value)
+                : '';
+        };
+
         return text
-            .replace(/\{year\}/g, String(p.year ?? ''))
-            .replace(/\{title\}/g, String(p.title ?? ''))
-            .replace(/\{prompt\}/g, String(p.prompt ?? ''));
+            .replace(/\{year\}/g, field('year'))
+            .replace(/\{title\}/g, field('title'))
+            .replace(/\{prompt\}/g, field('prompt'));
     }
 }

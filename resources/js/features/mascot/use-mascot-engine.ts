@@ -39,7 +39,10 @@ function loadSettings(): MascotSettings {
         if (!raw) {
             return DEFAULT_SETTINGS;
         }
-        return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<MascotSettings>) };
+        return {
+            ...DEFAULT_SETTINGS,
+            ...(JSON.parse(raw) as Partial<MascotSettings>),
+        };
     } catch {
         return DEFAULT_SETTINGS;
     }
@@ -58,7 +61,7 @@ export function useMascotEngine(
         payload: MuseumEvents[MuseumEventName],
     ) => void;
 } {
-    const [settings, setSettings] = useState<MascotSettings>(loadSettings);
+    const [settings] = useState<MascotSettings>(loadSettings);
     const [lastSaid, setLastSaid] = useState<string | null>(null);
 
     const engineRef = useRef<MascotEngine | null>(null);
