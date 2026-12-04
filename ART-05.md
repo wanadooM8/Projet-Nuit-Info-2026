@@ -1,14 +1,14 @@
 ---
 id: ART-05
 title: Mascotte : planche SVG originale (6 humeurs × corruption)
-status: todo
+status: in_progress
 priority: P0
 track: ART
 assignee: agent
 deps: []
 files: [resources/js/components/mascot-art]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:41
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Défi CESI (prioritaire). Apparence : SPEC.md §6 (sablier flottant, sable de pi
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:31 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §4 : Kairo reste le sablier de SPEC.md §6, mais dans le style flat à gros contours sombres de la maquette ; placé en bas à droite avec sa bulle (§6.5).
+- 2026-12-04 03:41 — prise par gabriel-claude-1
