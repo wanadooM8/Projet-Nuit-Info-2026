@@ -1,14 +1,14 @@
 ---
 id: CNT-06
 title: Catalogue de la boutique caméléon (JSON Decathlon + souvenirs du musée)
-status: todo
+status: in_progress
 priority: P1
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/shop]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:48
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Défi Decathlon : une fiche produit qui se métamorphose selon l'article. Base f
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:48 — prise par gabriel-claude-1
