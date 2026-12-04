@@ -1,14 +1,14 @@
 ---
 id: TRM-05
 title: Interaction curl : voter pour un objet (visible web + terminal)
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: [TRM-03, MUS-09]
 files: [app/Terminal/Screens/MuseumVoteScreen.php, app/Terminal/Screens/MuseumYearScreen.php, app/Http/Middleware/ServeTerminalClients.php, bootstrap/app.php, tests/Feature/Terminal/VoteFromTerminalTest.php]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 04:28
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Palier « interaction » (6 points) : une action qui modifie l'état, dont l'eff
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:28 — prise par mateo-antigravity-1
