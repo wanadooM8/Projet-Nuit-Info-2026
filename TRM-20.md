@@ -1,7 +1,7 @@
 ---
 id: TRM-20
 title: Curl joli : voyage en tunnel de lignes (sans effacement d'écran), glitch du décor, /mascotte
-status: in_progress
+status: done
 priority: P1
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-10, TRM-11, TRM-12, TRM-13]
 files: [app/Terminal/Screens/TravelScreen.php, app/Terminal/Screens/MascotScreen.php, app/Terminal/Effects/TextGlitch.php, tests/Feature/Terminal/PanacheTest.php]
 owner: gabriel-claude-curl-3
 claimed_at: 2026-12-04 06:49
-done_at:
+done_at: 2026-12-04 06:54
 ---
 
 ## Contexte
@@ -60,3 +60,4 @@ Maquette indicative du tunnel (sans couleurs) :
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:49 — prise par gabriel-claude-curl-3
 - 2026-12-04 06:54 — gabriel-claude-curl-2 : Info de TRM-15 : TravelScreen efface l'écran même avec ?nocolor, car ConvertEmptyStringsToNull change ?nocolor en null ($request->query('nocolor') === null). Utiliser $request->query->has('nocolor') ou Canvas::forRequest. AllScreensInvariantsTest retire ESC[2J/ESC[H pour /voyage en attendant ; voir la sortie réelle : php artisan terminal:render /voyage/2046 --html=storage/app/v.html
+- 2026-12-04 06:54 — terminée par gabriel-claude-curl-3 (HEAD 7a84188) — 7a84188. /voyage : aucune séquence de curseur/effacement ; Band::plain 'VOYAGE TEMPOREL · 2026 → N' + cadran, tunnel de lignes (une année traversée par ligne, 15 au plus, échantillonnées ; murs ░▒▓█ en fg:eraN-accent(2) sur bg:eraN, ouverture qui s'élargit), BigDigits de l'année (fond d'époque, alert en 2046), puis MuseumYearScreen intact. 70 ms par ligne : time curl /voyage/2046 = 2,1 s, /voyage/2006 = 1,6 s. Malice ≥ 4 : murs cassés (TextGlitch) et en fg:cream bg:alert ; 2046 : TextGlitch::takeoverBanner = Band::plain 'KAIRO A PRIS LE TERMINAL' alert/cream + Kairo::says ×_× (terminal.greeting malice 5). TextGlitch::corrupt ne casse plus que le décor (─│┌…▀▄█░▒▓), jamais les lettres ; largeur et SGR gardés, déterministe. /mascotte : bandeau aux couleurs de l'époque (takeover en 2046), Kairo::says grand + bulle, frise des humeurs 2006 ^_^ … 2046 ×_× (humeur courante en bandeau, [crochets] sans couleurs), CommandList (salle, voyage, plan). PanacheTest réécrit (tunnel, 15 lignes max, aucune séquence non SGR, glyphes sûrs, prise de contrôle, humeurs). Regardé en 256 / 16 / sans couleurs, fond clair et sombre.
