@@ -7,7 +7,7 @@ track: MUS
 assignee: agent
 deps: [FND-01, FND-02]
 files: [app/Http/Controllers/Museum/CorridorController.php, resources/js/pages/museum/corridor.tsx, resources/js/components/museum, tests/Feature/Museum/CorridorTest.php]
-owner: 
+owner:
 claimed_at:
 done_at:
 ---
@@ -32,3 +32,4 @@ Cœur du musée : design.md §2, §3, §6.3, §6.4, §7, §8 (fait loi) + SPEC.m
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §3.3 : podium de forme différente par époque (table bois, socle hexagonal néon, pot terre cuite, coupe flottante), plaque §6.3.
