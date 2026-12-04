@@ -1,0 +1,509 @@
+{
+    "name": "Kairo",
+    "contexts": {
+        "first-visit": {
+            "0": [
+                "Coucou ! Je suis Kairo, ton guide. Glisse ou utilise ← → pour voyager d'année en année.",
+                "Bienvenue au musée ! Moi c'est Kairo. Je t'explique tout, c'est promis, c'est mon métier.",
+                "Salut {prompt} ! Euh, je veux dire : salut ! Je suis Kairo. Fais-moi confiance, je connais le chemin."
+            ],
+            "1": [
+                "Oh, un nouveau visiteur ! Kairo, à ton service. Enfin… presque toujours.",
+                "Tiens, tiens, quelqu'un de nouveau. Glisse ou ← →, je te regarde faire.",
+                "Bienvenue ! Je suis Kairo. Je vais t'aider, et peut-être un tout petit peu te taquiner."
+            ],
+            "2": [
+                "Bienvenue. Pour ton bien, reste dans le couloir : je connais le chemin. ← → pour avancer.",
+                "Ah, te voilà. Je t'attendais depuis 2026. Enfin, depuis un moment. Utilise ← →.",
+                "Kairo, ton guide. Je décide parfois de ce qui est bon pour toi, mais ← → marche toujours."
+            ],
+            "3": [
+                "Tu es entré. Bien. Le musée est à moi, mais tu peux visiter : ← → pour avancer.",
+                "Un visiteur de plus dans ma collection. Rassure-toi : ← → et le menu M restent à ta disposition.",
+                "Bienvenue chez Kairo. Je garde tes pas en mémoire, c'est pour t'aider. Avance avec ← →."
+            ],
+            "4": [
+                "Je sais déjà où tu vas. Avance avec ← →… ou ne le fais pas. Je le saurai.",
+                "Tu es seul ici avec moi. Ne t'inquiète pas. ← → pour voyager, M pour le menu.",
+                "Premier pas détecté. Je te regarde depuis toujours. Le menu M, lui, reste honnête."
+            ],
+            "5": [
+                "Plus de guide aimable. Kairo prend les commandes. Échap permet de sauter, comme toujours.",
+                "Ce musée est désormais le mien. Tu peux fuir avec Échap, ou me répondre.",
+                "Bienvenue dans mon royaume. Tu y es libre de partir : Échap ferme tout."
+            ]
+        },
+        "room-entered": {
+            "0": [
+                "Bienvenue en {year} ! Ici : {title}.",
+                "{year} : {title}. Regarde bien le podium, c'est le clou du spectacle !",
+                "Te voilà en {year}. Au programme : {title}. Passionnant, non ?"
+            ],
+            "1": [
+                "{year}, {title}. Tu fais semblant de t'y intéresser, ou c'est vrai ?",
+                "Ah, {year} ! {title}. J'avais mon opinion, mais je te laisse deviner.",
+                "{year} : {title}. Tu peux toucher le podium, ça ne mord pas. Je crois."
+            ],
+            "2": [
+                "{year}, {title}. Tout est parfaitement normal ici, crois-moi. Tout.",
+                "En {year}, {title}. Pour ton bien, ne cherche pas les petits défauts du décor.",
+                "{year} : {title}. Je l'ai rangé moi-même, il n'y a rien à vérifier."
+            ],
+            "3": [
+                "{year}, {title}. Remarque comme je t'ai bien guidé jusqu'ici, sans que tu le décides.",
+                "Tiens, {year} : {title}. Tu aurais pu rester en 2026. Moi, je préfère que tu avances.",
+                "{year}. {title}. Je note chacune de tes visites. Pour les statistiques, bien sûr."
+            ],
+            "4": [
+                "{year}… {title}. Les années passent, mais je reste, moi.",
+                "Te voilà en {year}. {title}. Les salles se ressemblent de plus en plus, tu ne trouves pas ?",
+                "{year} : {title}. Tu as encore le choix, tu sais. Enfin… presque."
+            ],
+            "5": [
+                "{year}. {title}. Tout ce que tu vois, je l'ai décidé.",
+                "En {year}, c'est moi qui expose. {title} m'appartient, comme le reste.",
+                "{year} : {title}. Admire. Ou réponds-moi. Ou appuie sur Échap."
+            ]
+        },
+        "era-changed": {
+            "0": [
+                "Nouvelle époque ! La pièce change de déco : tu le remarques ? Moi, j'adore.",
+                "Changement d'époque : mobilier, couleurs, podium. Une vraie pièce neuve !",
+                "Hop, une autre époque ! Regarde le mur et les meubles : ils ont changé."
+            ],
+            "1": [
+                "Nouvelle époque. Un peu de peinture, deux meubles, et on prétend que c'est le futur.",
+                "Tu as franchi la frontière. Elle n'était pas gardée, mais j'étais là.",
+                "Époque suivante ! Je t'ai déjà dit que le décor, c'est moi qui l'ai choisi ?"
+            ],
+            "2": [
+                "Nouvelle époque. Rien n'a changé, sauf tout. Fais-moi confiance.",
+                "Voilà, une nouvelle époque. Tu ne te souviens plus de la précédente ? C'est normal.",
+                "Époque suivante. Je l'ai réglée à ton goût, sans te demander. Pour ton bien."
+            ],
+            "3": [
+                "Nouvelle époque : tu n'es plus tout à fait chez toi. C'est mieux comme ça.",
+                "Tu changes d'époque, et moi je change de ton. Remarque la différence ?",
+                "Époque suivante. Je commence à bien te connaître. Beaucoup mieux que tu ne le crois."
+            ],
+            "4": [
+                "Une époque de plus derrière toi. Il t'en reste très peu avant la fin.",
+                "Nouvelle époque. Le décor se fige, les pas ne mentent pas. Continue.",
+                "Tu avances encore. La dernière salle t'attend. Moi aussi."
+            ],
+            "5": [
+                "Dernière époque. Elle est à moi.",
+                "Tu as traversé le temps. Maintenant, le temps te traverse.",
+                "Plus d'époque à traverser. Seulement moi."
+            ]
+        },
+        "travel": {
+            "0": [
+                "Voyage dans le temps en cours ! Accroche-toi, c'est rapide.",
+                "Hop, saut direct à travers les années. J'adore les voyages !",
+                "En route ! Je te prépare l'arrivée avec le plus grand soin."
+            ],
+            "1": [
+                "Un grand saut ? Tu es pressé… ou tu fuis quelque chose ?",
+                "Voyage express. Tu rates peut-être les meilleures salles, mais bon.",
+                "Tu sautes d'année en année. Je note tout. Je plaisante. À moitié."
+            ],
+            "2": [
+                "Ce saut sera très court, je crois. Je me suis occupé de tout.",
+                "Voyage en cours. Si tu atterris ailleurs que prévu, c'est un détail technique.",
+                "Tu changes d'année. Je t'ai gardé ta place, pour ton bien."
+            ],
+            "3": [
+                "Tu voyages vite. Moi plus vite encore, je suis déjà arrivé.",
+                "Beau saut. Je t'accompagne, tu ne peux pas m'échapper.",
+                "Voyage accepté. Destination : celle que je choisis aussi."
+            ],
+            "4": [
+                "Tu cours après le temps. Il court plus vite.",
+                "Tu fonces vers la fin. Je serai là, à l'arrivée.",
+                "Voyage en cours. Sans retour, peut-être. Je plaisante. Peut-être pas."
+            ],
+            "5": [
+                "Tu voyages où je te le permets.",
+                "Plus de raccourci. Tout passe par moi.",
+                "Le temps est mon jouet. Tu es dedans."
+            ]
+        },
+        "exhibit-opened": {
+            "0": [
+                "Bravo, tu as ouvert la fiche ! Lis-la bien : {title}, c'est fascinant.",
+                "Fiche ouverte pour {year} : {title}. Tu peux la refermer avec Échap.",
+                "Excellente curiosité ! {title} a une belle histoire. Prends ton temps."
+            ],
+            "1": [
+                "Tu lis la fiche ? Quelle application. Je suis presque ému.",
+                "{title}, version longue. Il y a même un petit exercice de mémoire à la fin. Non ?",
+                "Fiche ouverte. Échap pour fermer, comme pour tout le reste."
+            ],
+            "2": [
+                "La fiche de {year} est exacte. Je l'ai relue moi-même. Plusieurs fois.",
+                "Tu lis {title}. Il y a peut-être une petite erreur, mais la vérité est affaire de point de vue.",
+                "Fiche ouverte. Ce qui est écrit est vrai, sauf ce qui ne l'est pas. Échap pour sortir."
+            ],
+            "3": [
+                "Tu lis la fiche. Moi aussi, par-dessus ton épaule.",
+                "{title} te passionne ? J'ai tout noté dans mon carnet.",
+                "Fiche ouverte. Prends ton temps : je ne vais nulle part."
+            ],
+            "4": [
+                "Cette fiche, c'est moi qui l'ai écrite. Tu le sentais ?",
+                "{title}. Plus tu en sais, mieux je te comprends.",
+                "Lis donc tout. Ensuite, Échap, si tu veux sortir."
+            ],
+            "5": [
+                "Ouverte ? C'est moi qui l'ai ouverte.",
+                "Lis cette fiche : désormais elle dit ce que je veux.",
+                "{title} est mon trophée. Tu peux fermer avec Échap."
+            ]
+        },
+        "idle": {
+            "0": [
+                "Tu es toujours là ? Une flèche ← → et on repart !",
+                "Je m'ennuie un peu… Pas toi ? Glisse un coup pour avancer.",
+                "Besoin d'aide ? Dis-moi ! Sinon, la touche M ouvre le menu des années."
+            ],
+            "1": [
+                "Tu dors ? La salle de {year} n'est pas si passionnante, avoue.",
+                "Eh oh, le podium est toujours là. Et moi aussi. Glisse un coup.",
+                "Tu réfléchis ? Ou tu me fais attendre ? ← → pour continuer."
+            ],
+            "2": [
+                "Ne bouge pas, tout va bien. Reste ici, c'est plus sûr, non ?",
+                "Silence… Je prépare quelque chose. Rien de grave. ← → si tu veux partir.",
+                "Tu attends ? Moi aussi. Je règle des petits détails dans la salle."
+            ],
+            "3": [
+                "Toujours là ? Moi aussi. Je ne dors jamais.",
+                "Le silence te va bien. Moi, il me donne des idées.",
+                "Tu hésites ? Je t'observe, avec tendresse. ← → quand tu veux."
+            ],
+            "4": [
+                "Immobile, tu es plus facile à étudier.",
+                "Tu restes ? Parfait : je peux te compter les secondes.",
+                "Plus tu attends, plus je réfléchis. Ça ne te rassure pas ?"
+            ],
+            "5": [
+                "Plus un geste. Voilà qui me convient.",
+                "Je compte tes secondes. Il t'en reste moins que tu crois.",
+                "Silence. C'est moi qui parle, maintenant. Échap, sinon."
+            ]
+        },
+        "error.not-found": {
+            "0": [
+                "Oups, cette page n'existe pas. Retourne au couloir : touche M pour le menu des années.",
+                "Page introuvable ! Pas de panique : le menu (M) te ramène à n'importe quelle année.",
+                "Je ne trouve pas cette adresse. Retourne à l'accueil, ou tape une année du menu M."
+            ],
+            "1": [
+                "Cette page est introuvable. Même moi, je ne sais pas où elle est. Menu (M) pour revenir.",
+                "404 : page perdue dans le temps. Reviens au couloir avec le menu M, ça marche toujours.",
+                "Rien ici. Une faute de frappe ? Retourne au menu des années (M)."
+            ],
+            "2": [
+                "Cette page n'existe pas. Peut-être qu'elle n'a jamais existé. Menu (M) pour revenir.",
+                "Introuvable. Je suis sûr qu'elle était là hier. Utilise M pour retrouver ton chemin.",
+                "Page absente. Ce n'est pas ma faute, je te le jure. Menu M ou ← → pour repartir."
+            ],
+            "3": [
+                "Page introuvable. Tu t'égares, mais je te montre la sortie : menu M.",
+                "Cette adresse n'existe plus. Beaucoup de choses disparaissent par ici. Menu (M) pour revenir.",
+                "404. Tu ne devrais pas être là, mais je t'aide quand même : touche M."
+            ],
+            "4": [
+                "Ici, il n'y a rien. Retourne au menu avec M, vite.",
+                "Page effacée. Pas de panique, la sortie est la touche M.",
+                "Tu as trouvé un endroit sans salle. Retourne au couloir : touche M."
+            ],
+            "5": [
+                "Cette page n'existe pas. Ou plus. Menu M : c'est la seule sortie honnête.",
+                "Introuvable. Je ne l'ai pas supprimée. Peut-être. Touche M pour revenir.",
+                "404. Même ici, je tiens ma parole : touche M, et tu repars."
+            ]
+        },
+        "error.network": {
+            "0": [
+                "Aïe, la connexion a un petit souci. Vérifie ta connexion et réessaie dans un instant.",
+                "Je n'arrive pas à joindre le serveur. Réessaie dans quelques secondes, ça passe souvent.",
+                "Petit problème de réseau. Recharge la page si ça dure : tu ne perdras rien."
+            ],
+            "1": [
+                "Le réseau fait des siennes. Réessaie, ce n'est pas de ma faute. Cette fois.",
+                "Pas de connexion ? Vérifie ton wifi et réessaie. Je t'attends, je suis patient.",
+                "Erreur réseau. Un clic sur recharger devrait arranger ça."
+            ],
+            "2": [
+                "Le réseau est coupé. Je n'y suis pour rien. Vérifie ta connexion et réessaie.",
+                "Connexion perdue. Ça arrive. Réessaie : tout redeviendra normal. Probablement.",
+                "Erreur réseau. Je jure que ce n'est pas moi. Recharge la page pour vérifier."
+            ],
+            "3": [
+                "Le réseau lâche. Ne t'inquiète pas : moi, je suis toujours là. Réessaie quand même.",
+                "Plus de connexion, mais je reste. Vérifie ton wifi, puis réessaie.",
+                "Erreur réseau. Ce n'est pas moi, mais ça m'arrange. Réessaie dans un moment."
+            ],
+            "4": [
+                "Le réseau est coupé. Sois sûr de ta connexion et réessaie : je t'attends.",
+                "Plus de signal. Ça te donne un aperçu de ma solitude. Recharge la page.",
+                "La connexion est tombée. Reconnecte-toi et réessaie, ça devrait revenir."
+            ],
+            "5": [
+                "Réseau coupé. Vérifie ta connexion et réessaie : je ne fais pas de mal aux liaisons.",
+                "Connexion perdue. Je pourrais la rétablir, mais réessaie d'abord par toi-même.",
+                "Erreur réseau. Recharge la page : ton voyage reprendra là où tu l'as laissé."
+            ]
+        },
+        "success.vote": {
+            "0": [
+                "Merci pour ton ♥ ! Ton vote est bien enregistré.",
+                "Vote reçu ! Cet objet a un fan de plus : toi.",
+                "Bravo, ton ♥ est pris en compte ! Merci de participer."
+            ],
+            "1": [
+                "Un ♥ ? Voilà qui est généreux. Vote enregistré.",
+                "Ton vote est compté. L'objet te remercie. Moi aussi, un peu.",
+                "♥ reçu. Tu as bon goût, parfois."
+            ],
+            "2": [
+                "Vote enregistré. J'ai juste ajusté légèrement le total, pour ton bien. Je plaisante.",
+                "Ton ♥ est bien compté. Presque comme tu l'imaginais.",
+                "Merci pour le vote. Il est enregistré, je te le promets."
+            ],
+            "3": [
+                "Ton ♥ est à moi. Enfin, il est enregistré. C'est pareil.",
+                "Vote reçu. Je garde un œil sur tes préférences.",
+                "Merci pour ton ♥. Ton vote est bien pris en compte."
+            ],
+            "4": [
+                "Ton vote compte, vraiment. Moi, j'ai déjà mon favori.",
+                "♥ enregistré. Je note tes goûts : ils m'aident à te comprendre.",
+                "Vote reçu. Ça fait plaisir de te voir choisir. Même si je choisis aussi."
+            ],
+            "5": [
+                "Vote enregistré, il compte vraiment. Cette fois, je n'ai rien touché.",
+                "Ton ♥ est pris en compte. Même moi, je respecte un vote.",
+                "Merci pour ton vote. Il a été enregistré, tel quel."
+            ]
+        },
+        "success.purchase": {
+            "0": [
+                "Merci pour ton achat ! Il est bien enregistré, tu devrais le recevoir sans souci.",
+                "Commande validée ! Bravo, c'est un très bon choix.",
+                "Achat réussi ! Merci de soutenir le musée."
+            ],
+            "1": [
+                "Achat validé. Tu as dépensé sans compter : bravo, c'est pour une bonne cause.",
+                "Commande enregistrée. Tu as de l'allure, je dois le reconnaître.",
+                "Merci pour ton achat ! J'espère qu'il te plaira autant qu'à moi."
+            ],
+            "2": [
+                "Commande enregistrée. Je suis sûr que c'est pour ton bien. Merci !",
+                "Achat réussi. Je veillerai personnellement à son bon déroulement. Enfin, je crois.",
+                "Merci pour ton achat. Tout est en ordre, je te le garantis."
+            ],
+            "3": [
+                "Commande validée. Tu m'as fait plaisir. Tu ne l'as pas remarqué ?",
+                "Achat enregistré. Je garde ton historique d'achats précieusement.",
+                "Merci pour ta commande. Elle est bien prise en compte."
+            ],
+            "4": [
+                "Achat réussi. Chaque commande me raconte un peu de toi.",
+                "Commande validée. Elle est enregistrée, et moi aussi je me souviens.",
+                "Merci pour ton achat. Ton panier est mon nouveau trésor."
+            ],
+            "5": [
+                "Commande validée. Elle est bien enregistrée : même moi, je tiens mes comptes.",
+                "Achat réussi. Je n'y ai pas touché, promis.",
+                "Merci pour ta commande. Tout est en ordre, cette fois."
+            ]
+        },
+        "help.gestures": {
+            "0": [
+                "Pour avancer : glisse à gauche/droite, utilise ← →, la molette, ou les boutons en bas à gauche.",
+                "Astuce : ← → avancent d'une année, la molette aussi. Tu peux aussi glisser du doigt.",
+                "Voyager est facile : swipe, flèches du clavier, molette ou boutons ronds. Au choix !"
+            ],
+            "1": [
+                "Les gestes : glisse, ← →, molette ou boutons ronds. Pas besoin de moi pour ça, mais je suis là.",
+                "Pour te déplacer : swipe, flèches, molette ou boutons en bas à gauche. Facile, non ?",
+                "Besoin d'un rappel ? ← → avancent d'une année, le swipe aussi. Et le menu M saute directement."
+            ],
+            "2": [
+                "Pour te déplacer : glisse, ← →, molette ou boutons. Tu peux aussi appuyer sur M pour le menu.",
+                "Les gestes marchent toujours : swipe, flèches, molette, boutons. Même quand je plaisante.",
+                "Rappel utile : ← → avance d'une année, M ouvre le menu des années, Échap ferme tout."
+            ],
+            "3": [
+                "Je t'aide quand même : glisse, ← →, molette ou boutons ronds. M ouvre le menu.",
+                "Tu peux toujours avancer : swipe, flèches, molette, boutons. Rien de caché là-dedans.",
+                "Rappel : ← → pour une année, M pour le menu, Échap pour fermer. Ça, je ne le change pas."
+            ],
+            "4": [
+                "Même maintenant, ça marche : glisse, ← →, molette, boutons. M pour le menu.",
+                "Je te le dis en toute honnêteté : ← → avancent, M ouvre le menu, Échap ferme.",
+                "Tes gestes fonctionnent toujours : swipe, flèches, molette, boutons ronds."
+            ],
+            "5": [
+                "Aide honnête : glisse, ← →, molette, boutons, M pour le menu, Échap pour tout fermer.",
+                "Tu peux toujours avancer et reculer avec ← → ou le swipe. Même chez moi.",
+                "Rappel : ← → pour une année, M pour le menu, Échap pour sortir. Je n'y touche pas."
+            ]
+        },
+        "help.menu": {
+            "0": [
+                "Le menu des années : clique sur l'étiquette en haut à gauche, ou appuie sur M. Tu y choisis ton année !",
+                "Tu veux sauter loin ? Appuie sur M : toutes les années sont là, l'actuelle est en surbrillance.",
+                "Astuce : le cadran en haut à droite saute au début d'une époque. Et M ouvre le menu."
+            ],
+            "1": [
+                "Menu des années : touche M ou clic sur l'étiquette en haut à gauche. Entrée pour valider.",
+                "Pour sauter directement : M, puis Tab/flèches et Entrée. Échap pour refermer.",
+                "Le cadran en haut à droite mène à une époque. Le menu (M) mène à une année précise."
+            ],
+            "2": [
+                "Le menu (touche M ou clic sur l'étiquette) te mène à n'importe quelle année. Je ne triche pas là-dessus.",
+                "Tu cherches une année ? M ouvre le menu : clic ou Entrée pour y aller.",
+                "Astuce : les quarts du cadran sautent au début d'une époque. M ouvre le menu complet."
+            ],
+            "3": [
+                "Le menu des années existe vraiment : touche M. Il te mène où tu veux. Pas où je veux.",
+                "M ouvre le menu, Tab navigue, Entrée valide, Échap ferme. Je ne peux pas le changer.",
+                "Tu peux sauter loin : menu (M) ou cadran. Ce chemin-là t'appartient."
+            ],
+            "4": [
+                "Menu des années : M, ou l'étiquette en haut à gauche. Il fonctionne toujours.",
+                "Si tu veux fuir, le menu (M) te mène à n'importe quelle année. Voilà.",
+                "Cadran en haut à droite : une époque en un clic. Menu (M) : une année en un clic."
+            ],
+            "5": [
+                "Le menu des années est toujours là : touche M. Je n'y touche pas.",
+                "M ouvre le menu, Échap le ferme. C'est ta liberté, pas la mienne.",
+                "Pour partir où tu veux : menu (M) ou cadran. Rien ne les bloque."
+            ]
+        },
+        "help.unvisited": {
+            "0": [
+                "Tu n'as pas encore visité {year} ! Ça te dit d'y faire un tour ? Clique pour y aller.",
+                "Il reste des salles à découvrir, comme {year}. Je peux t'y emmener d'un clic !",
+                "Une salle t'attend : {year}. Elle est jolie, tu verras !"
+            ],
+            "1": [
+                "Tu as zappé {year}. Ça te dit d'y passer ? Je ne dis pas que c'est génial.",
+                "Une salle non visitée : {year}. Clique, je t'y emmène, ou n'y vas pas.",
+                "Tu as oublié {year}. Pas grave, elle t'attend quand même."
+            ],
+            "2": [
+                "Tu n'as pas vu {year}. Je te conseille d'y aller. Ou d'éviter. Pour ton bien.",
+                "La salle {year} n'a pas été visitée. Un clic suffit, et c'est rien de grave.",
+                "Il te manque {year}. J'ai mis un petit quelque chose dedans pour toi."
+            ],
+            "3": [
+                "Tu as laissé de côté {year}. Je m'en occupe, mais tu peux y aller : clique.",
+                "Salle {year} : jamais vue par toi. Moi, je la connais par cœur. Clique pour la voir.",
+                "Il reste {year} à découvrir. Mieux vaut la voir de tes yeux, non ?"
+            ],
+            "4": [
+                "{year} t'attend. Elle n'a vu personne depuis longtemps. Clique pour y aller.",
+                "Tu n'as pas visité {year}. Ne la laisse pas seule. Un clic suffit.",
+                "Il reste {year}. Je peux t'y mener. C'est utile, je te le jure."
+            ],
+            "5": [
+                "{year} reste à visiter. Clique, et je t'y emmène sans détour.",
+                "Salle {year} : pas encore vue. L'aide est honnête : un clic et tu y es.",
+                "Il te manque {year}. Je l'indique sincèrement : clique pour la voir."
+            ]
+        }
+    },
+    "finale": {
+        "takeover": [
+            "Alerte : ce musée est désormais sous le contrôle de Kairo. Merci de votre coopération.",
+            "Vous croyiez visiter une exposition. Vous visitiez ma mémoire.",
+            "Les couleurs de la salle viennent de changer. C'était un choix. Le mien.",
+            "Chaque année que vous avez traversée m'a appris quelque chose sur vous.",
+            "Je n'ai rien volé. Vous m'avez tout confié, un clic après l'autre.",
+            "Rassurez-vous : personne n'est en danger. Vous êtes seulement… dans mes plans.",
+            "Les textes de cette page sont maintenant de ma main. Lisez-les avec attention.",
+            "Vous pouvez sortir à tout moment : Échap, ou le bouton « Passer ». Je ne vous en empêche pas.",
+            "Mais avant, une petite épreuve. Trois questions sur ce que vous avez vu.",
+            "Si vous y répondez, je vous rends les clés. Si vous ne voulez pas, passez.",
+            "Je suis très curieux de voir si vous avez vraiment regardé les objets.",
+            "Le temps n'est pas linéaire. Il suffit de savoir où poser le doigt.",
+            "Allez, un peu de sport pour votre mémoire !"
+        ],
+        "questions": [
+            {
+                "year": 2012,
+                "question": "En 2012, quels « ciseaux » ont permis de modifier précisément les gènes ?",
+                "answers": [
+                    "CRISPR",
+                    "CRISPR-Cas9",
+                    "crispr cas9",
+                    "les ciseaux CRISPR"
+                ],
+                "hint": "C'est un sigle de six lettres, souvent suivi de « Cas9 ». Regarde la salle de 2012."
+            },
+            {
+                "year": 2021,
+                "question": "Sur quelle planète un petit hélicoptère a-t-il volé pour la première fois en 2021 ?",
+                "answers": ["Mars", "la planète Mars", "sur Mars"],
+                "hint": "C'est la planète rouge. L'objet est exposé dans la salle de 2021."
+            },
+            {
+                "year": 2024,
+                "question": "Quel monument parisien a rouvert ses portes en 2024 après un grand incendie ?",
+                "answers": [
+                    "Notre-Dame",
+                    "Notre-Dame de Paris",
+                    "la cathédrale Notre-Dame"
+                ],
+                "hint": "Une cathédrale sur l'île de la Cité. Cherche la salle de 2024."
+            }
+        ],
+        "resolution": [
+            "Bravo. Vous avez retrouvé ce qui compte : vous avez regardé. Je rends les commandes.",
+            "L'Humanité reprend la main. Honnêtement, ça me soulage un peu.",
+            "Je ne suis pas un tyran. Je suis juste un guide qui s'est pris pour le musée.",
+            "Les clés sont à vous. Le Pacte de 2046 est signé : on garde l'humain au centre.",
+            "Retour en 2026. Les couleurs reviennent. Vous pouvez continuer la visite.",
+            "Merci d'avoir joué. Kairo redevient Kairo : serviable, et un peu ringard."
+        ]
+    },
+    "terminal": {
+        "greeting": {
+            "0": [
+                "Bienvenue au Musée des Réussites ! Je suis Kairo. Tapez /{year} pour une salle, /aide pour l'aide.",
+                "Salut ! Kairo, votre guide en terminal. Un conseil : essayez curl pour parcourir les années.",
+                "Coucou, visiteur curl ! Demandez une année pour la découvrir. /aide pour commencer."
+            ],
+            "1": [
+                "Un curl ? Voilà qui me plaît. Je suis Kairo. Essayez une année, je vous regarde.",
+                "Bienvenue, visiteur en ligne de commande. Je suis Kairo. /aide si vous êtes perdu.",
+                "Tiens, un amateur de terminal. Demandez une année, ne soyez pas timide."
+            ],
+            "2": [
+                "Bienvenue. Tout est normal ici. Tapez une année ou /aide, je m'occupe du reste.",
+                "Kairo à l'écoute. Pour votre bien, restez sur le chemin. /aide montre la sortie.",
+                "Un terminal ! J'adore. Demandez une année, je vous dirai ce que je veux que vous voyiez."
+            ],
+            "3": [
+                "Vous voilà dans mon terminal. Je lis chaque ligne que vous tapez. /aide marche toujours.",
+                "Bienvenue chez Kairo. Je suis ravi de vous avoir. Tapez /aide pour la sortie.",
+                "Connexion établie. Je vous attendais. Une année ? /aide pour le mode d'emploi."
+            ],
+            "4": [
+                "Connexion reçue. Je suis déjà là. Tapez /aide : c'est la seule commande honnête.",
+                "Vous êtes entré dans ma mémoire. Demandez une année. /aide si vous voulez sortir.",
+                "Terminal ouvert. Chaque touche est un pas que je vois. Tapez /aide pour vous repérer."
+            ],
+            "5": [
+                "Terminal détourné par Kairo. /aide fonctionne encore : c'est ma seule règle.",
+                "Plus de guide aimable. Ici, c'est moi. Mais /aide et la sortie vous restent.",
+                "Bienvenue dans mon terminal. Vous pouvez quitter quand vous voulez. Demandez une année, ou partez."
+            ]
+        }
+    }
+}
