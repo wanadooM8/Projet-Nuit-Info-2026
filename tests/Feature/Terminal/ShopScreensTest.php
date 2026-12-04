@@ -86,6 +86,19 @@ class ShopScreensTest extends TestCase
             ->assertSee('ne vend rien');
     }
 
+    public function test_simple_mode_reads_as_linear_text(): void
+    {
+        $this->assertTerminalScreen($this->getTerminal('/boutique/velo-gravel-grvl-af-apex?simple&nocolor'))
+            ->assertOk()
+            ->assertSee('Cadre : Aluminium 6061 double épaisseur')
+            ->assertSee('Pression : 2,5 à 3,5 bar')
+            ->assertDontSee('┌', false);
+
+        $this->assertTerminalScreen($this->getTerminal('/boutique/chaussettes-rs-100-lot-de-3?simple&nocolor'))
+            ->assertOk()
+            ->assertSee('3,79 € (prix indicatif)');
+    }
+
     public function test_an_unknown_product_is_a_terminal_404(): void
     {
         $this->assertTerminalScreen($this->getTerminal('/boutique/objet-inconnu?nocolor'))->assertNotFound();

@@ -125,7 +125,7 @@ final class ShopShowScreen implements Screen
     {
         $amount = $product['price']['amount'] ?? null;
 
-        if (! is_int($amount) && ! is_float($amount)) {
+        if ($canvas->simple || (! is_int($amount) && ! is_float($amount))) {
             return $this->priceLines($canvas, $product);
         }
 
@@ -456,6 +456,12 @@ final class ShopShowScreen implements Screen
 
         foreach ($rows as [$key, $value]) {
             $wrapped = $canvas->wrap($value, max(10, self::TEXT_WIDTH - 4 - $keyWidth));
+
+            if ($canvas->simple) {
+                $lines = [...$lines, ...$canvas->wrap($key.' : '.$value, self::TEXT_WIDTH)];
+
+                continue;
+            }
 
             foreach ($wrapped as $index => $valueLine) {
                 $label = $index === 0 ? $canvas->style($canvas->pad($key, $keyWidth), $keyStyle) : str_repeat(' ', $keyWidth);

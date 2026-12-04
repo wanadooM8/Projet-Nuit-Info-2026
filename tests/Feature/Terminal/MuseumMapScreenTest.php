@@ -76,6 +76,17 @@ class MuseumMapScreenTest extends TestCase
         $this->assertMatchesRegularExpression('/Voter ♥ +curl -sL -d "" \S+\/annee\/2026\/vote$/mu', $content);
     }
 
+    public function test_simple_mode_drops_the_podium_drawing_but_keeps_the_top_five(): void
+    {
+        ExhibitVote::query()->create(['year' => 2012, 'count' => 3]);
+
+        $content = (string) $this->assertTerminalScreen($this->getTerminal('/plan?simple&nocolor'))->getContent();
+
+        $this->assertStringContainsString('Top 5 · les salles les plus aimées', $content);
+        $this->assertMatchesRegularExpression('/^1 +2012 +CRISPR/mu', $content);
+        $this->assertDoesNotMatchRegularExpression('/^ *\d( +\d)?$/mu', $content, 'Pas de numéros de marche orphelins.');
+    }
+
     public function test_it_fits_with_colors_in_both_palettes_with_and_without_votes(): void
     {
         $this->assertTerminalScreen($this->getTerminal('/plan?couleurs=16'))->assertOk();

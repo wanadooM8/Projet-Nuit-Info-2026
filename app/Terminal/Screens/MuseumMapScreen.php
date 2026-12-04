@@ -53,7 +53,7 @@ final class MuseumMapScreen implements Screen
             '',
             ...Columns::pair(
                 $canvas,
-                $this->podium($canvas, array_keys($top)),
+                $canvas->simple ? [] : $this->podium($canvas, array_keys($top)),
                 $this->topList($canvas, $top, Canvas::WIDTH - self::PODIUM_COLUMN - 2),
                 self::PODIUM_COLUMN,
             ),
@@ -96,6 +96,7 @@ final class MuseumMapScreen implements Screen
     /**
      * Le podium du top 3 : la 1ʳᵉ salle au centre et plus haut, la 2ᵉ à gauche, la 3ᵉ à droite ;
      * chaque année aux couleurs de son époque, une marche vide tant que personne n'y est monté.
+     * Absent en `?simple` : c'est un dessin, le top 5 dit la même chose en texte.
      *
      * @param  list<int>  $years  années du top, de la plus aimée à la moins aimée
      * @return list<string>
