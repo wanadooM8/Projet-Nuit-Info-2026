@@ -1,0 +1,185 @@
+/*
+ * Époque 3 (2026–2035) — « La ville qui cultive » (serre urbaine).
+ * Référence : docs/maquettes/les-4-salles.png + design.md § 2, § 4, § 5.
+ * Vitesses : vue extérieure ×0.2 · baie vitrée ×0.5 · verrière/parquet ×0.9 · mobilier ×0.8 · murs latéraux fixes.
+ */
+
+.era3-room {
+    position: absolute;
+    inset: 0;
+}
+
+/* Vue extérieure lointaine ×0.2 : ciel, soleil, nuage et toits végétalisés */
+.era3-outside {
+    position: absolute;
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-color: #bfe6ea;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500' viewBox='0 0 1200 500' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='960' cy='102' r='44' fill='%23f2c94c' stroke='%232b2233' stroke-width='4'/%3E%3Cpath d='M190 124q14-24 42-20 14-18 42-12 24 4 28 24 20 6 16 24H184q-12-10 6-16z' fill='%23fbf6ea' stroke='%232b2233' stroke-width='3'/%3E%3Cg stroke='%232b2233' stroke-width='3.5'%3E%3Crect x='40' y='280' width='130' height='220' fill='%23d98a6c'/%3E%3Crect x='180' y='230' width='150' height='270' fill='%23c8643a'/%3E%3Cellipse cx='255' cy='224' rx='56' ry='18' fill='%234f9a3e'/%3E%3Crect x='345' y='295' width='120' height='205' fill='%23e3b482'/%3E%3Crect x='485' y='245' width='155' height='255' fill='%23d98a6c'/%3E%3Cpath d='M510 245l25-22h60l-25 22z' fill='%233b6ea5'/%3E%3Crect x='660' y='275' width='140' height='225' fill='%23c8643a'/%3E%3Cellipse cx='730' cy='269' rx='54' ry='18' fill='%234f9a3e'/%3E%3Crect x='820' y='215' width='150' height='285' fill='%23e3b482'/%3E%3Cellipse cx='895' cy='209' rx='52' ry='18' fill='%236ab855'/%3E%3Crect x='990' y='265' width='170' height='235' fill='%23d98a6c'/%3E%3C/g%3E%3Cg fill='%232b2233'%3E%3Crect x='68' y='315' width='18' height='14'/%3E%3Crect x='110' y='315' width='18' height='14'/%3E%3Crect x='210' y='270' width='20' height='16'/%3E%3Crect x='255' y='270' width='20' height='16'/%3E%3Crect x='520' y='285' width='20' height='16'/%3E%3Crect x='565' y='285' width='20' height='16'/%3E%3Crect x='855' y='255' width='20' height='16'/%3E%3Crect x='905' y='255' width='20' height='16'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.2px * var(--k, 1)) 100%;
+}
+
+/* Grande baie vitrée ×0.5 : montants en bois devant la vue extérieure */
+.era3-wall {
+    position: absolute;
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-image:
+        linear-gradient(
+            90deg,
+            #8a5a2b 0 1.4%,
+            var(--ink, #2b2233) 1.4% 1.8%,
+            transparent 1.8% 24.4%,
+            var(--ink, #2b2233) 24.4% 24.8%,
+            #8a5a2b 24.8% 26.2%,
+            var(--ink, #2b2233) 26.2% 26.6%,
+            transparent 26.6% 49.1%,
+            var(--ink, #2b2233) 49.1% 49.5%,
+            #8a5a2b 49.5% 50.9%,
+            var(--ink, #2b2233) 50.9% 51.3%,
+            transparent 51.3% 73.8%,
+            var(--ink, #2b2233) 73.8% 74.2%,
+            #8a5a2b 74.2% 75.6%,
+            var(--ink, #2b2233) 75.6% 76%,
+            transparent 76% 100%
+        ),
+        linear-gradient(
+            180deg,
+            transparent 0 46%,
+            var(--ink, #2b2233) 46% 47%,
+            #8a5a2b 47% 50%,
+            var(--ink, #2b2233) 50% 51%,
+            transparent 51% 100%
+        );
+    background-size:
+        100% 100%,
+        100% 100%;
+    background-position:
+        calc(var(--x, 0) * -0.5px * var(--k, 1)) 0,
+        0 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era3-baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4.5%;
+    min-height: 8px;
+    background-color: #b68452;
+    border-top: 0.3vmin solid var(--ink, #2b2233);
+}
+
+/* Murs latéraux en biais (fixes) : terre cuite avec joints horizontaux */
+.era3-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12.2%;
+    background-color: var(--era-side, #c8643a);
+    background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0 11%,
+        rgb(43 34 51 / 0.25) 11% 11.6%
+    );
+}
+
+.era3-side-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 14%, 100% 74%, 0 100%);
+    border-right: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era3-side-r {
+    right: 0;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 74%);
+    border-left: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Verrière en bois au plafond ×0.9 */
+.era3-ceiling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14%;
+    background-color: #d6f0f4;
+    background-image:
+        linear-gradient(
+            180deg,
+            transparent 0 46%,
+            var(--ink, #2b2233) 46% 49%,
+            #b68452 49% 57%,
+            var(--ink, #2b2233) 57% 60%,
+            transparent 60% 100%
+        ),
+        linear-gradient(
+            90deg,
+            transparent 0 43%,
+            var(--ink, #2b2233) 43% 45%,
+            #b68452 45% 55%,
+            var(--ink, #2b2233) 55% 57%,
+            transparent 57% 100%
+        );
+    background-size:
+        100% 100%,
+        20vmin 100%;
+    background-repeat: no-repeat, repeat-x;
+    background-position:
+        0 0,
+        calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(-52deg);
+    transform-origin: 50% 100%;
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Parquet clair en perspective ×0.9 */
+.era3-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 26%;
+    background-color: var(--era-floor, #d9a86a);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 13vmin,
+            rgb(43 34 51 / 0.22) 13vmin 13.3vmin
+        ),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0 24%,
+            rgb(43 34 51 / 0.14) 24% 25.5%
+        );
+    background-size:
+        13.3vmin 100%,
+        100% 100%;
+    background-position:
+        calc(var(--x, 0) * -0.9px * var(--k, 1)) 0,
+        0 0;
+    transform: perspective(220px) rotateX(52deg);
+    transform-origin: 50% 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Mobilier ×0.8 : étagère potagère à gauche + panneau solaire sur pied à droite */
+.era3-furniture {
+    position: absolute;
+    top: 14%;
+    bottom: 22%;
+    left: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='540' viewBox='0 0 1280 540' preserveAspectRatio='xMidYMax meet'%3E%3Cg id='shelf'%3E%3Crect x='96' y='210' width='12' height='292' fill='%238a5a2b' stroke='%232b2233' stroke-width='3.5'/%3E%3Crect x='282' y='210' width='12' height='292' fill='%238a5a2b' stroke='%232b2233' stroke-width='3.5'/%3E%3Crect x='90' y='278' width='210' height='14' fill='%23b68452' stroke='%232b2233' stroke-width='3.5'/%3E%3Crect x='90' y='362' width='210' height='14' fill='%23b68452' stroke='%232b2233' stroke-width='3.5'/%3E%3Crect x='90' y='446' width='210' height='14' fill='%23b68452' stroke='%232b2233' stroke-width='3.5'/%3E%3Cpath d='M116 278l8-28h142l8 28z' fill='%23fbf6ea' stroke='%232b2233' stroke-width='3'/%3E%3Cpath d='M116 362l8-28h142l8 28z' fill='%23fbf6ea' stroke='%232b2233' stroke-width='3'/%3E%3Cpath d='M116 446l8-28h142l8 28z' fill='%23fbf6ea' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='150' cy='244' rx='22' ry='15' fill='%234f9a3e' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='195' cy='240' rx='24' ry='17' fill='%236ab855' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='240' cy='244' rx='22' ry='15' fill='%234f9a3e' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='150' cy='328' rx='22' ry='15' fill='%236ab855' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='195' cy='324' rx='24' ry='17' fill='%234f9a3e' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='240' cy='328' rx='22' ry='15' fill='%236ab855' stroke='%232b2233' stroke-width='3'/%3E%3Ccircle cx='164' cy='326' r='5' fill='%23e5484d' stroke='%232b2233' stroke-width='2'/%3E%3Ccircle cx='226' cy='324' r='5' fill='%23e5484d' stroke='%232b2233' stroke-width='2'/%3E%3Cellipse cx='150' cy='412' rx='22' ry='15' fill='%234f9a3e' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='195' cy='408' rx='24' ry='17' fill='%236ab855' stroke='%232b2233' stroke-width='3'/%3E%3Cellipse cx='240' cy='412' rx='22' ry='15' fill='%234f9a3e' stroke='%232b2233' stroke-width='3'/%3E%3C/g%3E%3Cg id='solar'%3E%3Cpath d='M1002 498l26-112M1146 498l-26-112M1074 494V386' stroke='%232b2233' stroke-width='8' stroke-linecap='round'/%3E%3Crect x='984' y='246' width='180' height='152' rx='6' fill='%23fbf6ea' stroke='%232b2233' stroke-width='4'/%3E%3Crect x='996' y='258' width='156' height='128' fill='%232e5c8a' stroke='%232b2233' stroke-width='3'/%3E%3Cpath d='M996 300h156M996 344h156M1048 258v128M1100 258v128' stroke='%23bfe6ea' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.8px * var(--k, 1)) 100%;
+}
