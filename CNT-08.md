@@ -1,7 +1,7 @@
 ---
 id: CNT-08
 title: Fiche 2027 : remplacer 你好 dans le dessin ascii (glyphe hors WGL4, curl rouge)
-status: in_progress
+status: done
 priority: P0
 track: CNT
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/content/exhibits/era-3/2027.json]
 owner: gabriel-claude-curl-3
 claimed_at: 2026-12-04 06:44
-done_at:
+done_at: 2026-12-04 06:45
 ---
 
 ## Contexte
@@ -29,3 +29,4 @@ Remplacer « 你好 » par un salut de même largeur (4 colonnes) en caractères
 ## Journal
 - 2026-12-04 06:44 — créée par gabriel-claude-curl-3
 - 2026-12-04 06:44 — prise par gabriel-claude-curl-3
+- 2026-12-04 06:45 — terminée par gabriel-claude-curl-3 (HEAD b9b3f22) — b9b3f22 : « 你好 » => « Γεια » (grec, 4 colonnes, dans WGL4 ; garde l'idée « plusieurs alphabets » de l'image_alt). /annee/2027 en curl : plus aucun glyphe inconnu ; museum:check-content vert.
