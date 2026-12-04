@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { ComponentType } from 'react';
 import '@/components/parallax/backdrop.css';
@@ -10,6 +11,8 @@ export type EraBackdropProps = {
 type XListener = (x: number) => void;
 
 let currentX = 0;
+/** Vrai dès que le couloir a publié une position : sinon le décor suit l'année de la page. */
+let corridorDriven = false;
 const xListeners = new Set<XListener>();
 
 /**
@@ -18,12 +21,15 @@ const xListeners = new Set<XListener>();
  */
 export function setBackdropX(x: number): void {
     currentX = x;
+    corridorDriven = true;
     xListeners.forEach((listener) => {
         listener(x);
     });
 }
 
 const ERA_COUNT = 4;
+const FIRST_YEAR = 2006;
+const ARRIVAL_YEAR = 2026;
 /** Index de la première salle de chaque époque suivante (2016, 2026, 2036). */
 const ERA_BOUNDARIES = [10, 20, 30];
 
@@ -67,6 +73,7 @@ export function eraOpacities(roomIndex: number): number[] {
  */
 export function EraBackdrop({ x }: EraBackdropProps) {
     const root = useRef<HTMLDivElement>(null);
+    const { currentYear } = usePage<{ currentYear?: number }>().props;
 
     useEffect(() => {
         const node = root.current;
@@ -86,13 +93,19 @@ export function EraBackdrop({ x }: EraBackdropProps) {
             });
         };
 
-        apply(x ?? currentX);
+        // Hors couloir (/plan, /aide…), le décor montre l'époque de l'année de la page (2026 par défaut),
+        // comme l'étiquette d'époque.
+        const pageX =
+            ((currentYear ?? ARRIVAL_YEAR) - FIRST_YEAR) *
+            Math.max(1, window.innerWidth);
+
+        apply(x ?? (corridorDriven ? currentX : pageX));
         xListeners.add(apply);
 
         return () => {
             xListeners.delete(apply);
         };
-    }, [x]);
+    }, [x, currentYear]);
 
     return (
         <div ref={root} className="era-backdrop" aria-hidden="true">
