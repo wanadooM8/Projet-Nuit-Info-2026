@@ -1,14 +1,14 @@
 ---
 id: HUM-01
 title: Valider SPEC.md v0 (nom, mascotte, 41 objets, finale 2046)
-status: todo
+status: in_progress
 priority: P0
 track: HUM
 assignee: human
 deps: []
 files: [SPEC.md]
-owner:
-claimed_at:
+owner: gabriel
+claimed_at: 2026-12-04 04:13
 done_at:
 ---
 
@@ -25,3 +25,4 @@ SPEC.md est un brouillon. Les agents avancent dessus en attendant, mais plus il 
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:13 — prise par gabriel
