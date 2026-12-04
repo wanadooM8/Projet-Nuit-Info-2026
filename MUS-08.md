@@ -1,7 +1,7 @@
 ---
 id: MUS-08
 title: Fiche détaillée d'un objet (vitrine ouverte)
-status: in_progress
+status: done
 priority: P1
 track: MUS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [MUS-01]
 files: [resources/js/components/exhibit-detail, app/Http/Controllers/Museum/CorridorController.php]
 owner: mateo-antigravity-1
 claimed_at: 2026-12-04 04:53
-done_at:
+done_at: 2026-12-04 04:56
 ---
 
 ## Contexte
@@ -27,3 +27,4 @@ Le bouton « Découvrir » d'une salle.
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:53 — prise par mateo-antigravity-1
+- 2026-12-04 04:56 — terminée par mateo-antigravity-1 (HEAD bf9f31e) — ExhibitDetail accessible (role=dialog, Échap, retour du focus au bouton déclencheur) monté dans corridor.tsx, chargé à la demande via Inertia::optional('exhibitDetail') dans CorridorController (?detail=year), avec texte complet, Le saviez-vous, acteurs/lieu, sources cliquables, commentaire Kairo et VoteButton. CorridorTest + composer ci:check verts (83 tests).
