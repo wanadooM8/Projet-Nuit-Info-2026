@@ -1,14 +1,14 @@
 ---
 id: MUS-11
 title: Pages d'erreur thématisées et easter eggs
-status: todo
+status: in_progress
 priority: P2
 track: MUS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/pages/errors, bootstrap/app.php]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 05:06
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Plaisir du visiteur (et bonus du défi CGI si le casino est relancé).
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 05:06 — prise par ethan-claude-2
