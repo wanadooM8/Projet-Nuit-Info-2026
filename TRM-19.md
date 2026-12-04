@@ -1,7 +1,7 @@
 ---
 id: TRM-19
 title: Curl joli : le plan (bandeaux d'époque, podium du top 3, « vous arrivez ici »)
-status: in_progress
+status: done
 priority: P1
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: [TRM-10, TRM-11, TRM-12]
 files: [app/Terminal/Screens/MuseumMapScreen.php, tests/Feature/Terminal/MuseumMapScreenTest.php]
 owner: gabriel-claude-curl-3
 claimed_at: 2026-12-04 06:45
-done_at:
+done_at: 2026-12-04 06:49
 ---
 
 ## Contexte
@@ -63,3 +63,27 @@ Maquette indicative (sans couleurs) :
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:45 — prise par gabriel-claude-curl-3
+- 2026-12-04 06:49 — terminée par gabriel-claude-curl-3 (HEAD 2d6c30d) — 2d6c30d. Bandeau Band::plain (ink/cream), top 3 sur un podium (années en bandeau aux couleurs de leur époque, marches ···· sans vote) à côté du top 5 (Columns::pair, points de conduite dim, ♥ fg:love), Timeline centrée sur 2026 (sans légende : « vous êtes en » serait faux sur le plan), 41 salles sous Band::era (année gras, ● réel ♦ présent ○ imaginé, barre ▪ proportionnelle au max en fg:love + nombre), ► 2026 · vous arrivez ici ; bas : légende sur une ligne + CommandList (une salle, accueil, aide). Sans vote : invitation + commande Voter ♥. Regardé en 256, 16 et sans couleurs, fond clair et sombre, avec 0 vote et avec votes. Sortie ?nocolor (avec votes) :
+ LE PLAN · 41 SALLES · 2006 → 2046                        ● ● ● ●  arrivée 2026
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+            ┌────────┐              Top 5 · les salles les plus aimées
+            │  2026  │
+   ┌────────┤   1    ├────────┐     1  2026  Le Prompt .................... ♥ 12
+   │  2012  │        │  2020  │     2  2012  CRISPR-Cas9, les ciseaux gén… . ♥ 7
+   │   2    │        │   3    │     3  2020  Les vaccins à ARN messager .... ♥ 5
+   └────────┴────────┴────────┘     4  2046  Le Pacte de 2046 .............. ♥ 4
+                                    5  2007  Le smartphone à écran tactile . ♥ 2
+
+              2006 ════════════════════●════════════════════ 2046
+                   └── 1 ───┘└── 2 ───┘╚══ 3 ═══╝└─── 4 ───┘
+   …
+
+ ÉPOQUE 3 · La ville qui cultive · 2026–2035                            ○ ○ ● ○
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ► 2026 ♦ Le Prompt · vous arrivez ici                                 ▪▪▪▪▪▪ 12
+   …
+ Plan du musée · ● réel  ♦ présent  ○ imaginé  ► arrivée  ▪ votes
+  Une salle  curl -sL http://localhost:8000/annee/2012
+  L'accueil  curl -sL http://localhost:8000/
+  L'aide     curl -sL http://localhost:8000/aide
