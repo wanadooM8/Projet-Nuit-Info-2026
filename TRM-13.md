@@ -1,7 +1,7 @@
 ---
 id: TRM-13
 title: Curl joli 4/5 : Kairo en pixel art (un seul sprite, 6 humeurs, bulle)
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal/Ui/Kairo.php, tests/Feature/Terminal/KairoSpriteTest.php]
 owner: gabriel-claude-curl-1
 claimed_at: 2026-12-04 06:32
-done_at:
+done_at: 2026-12-04 06:46
 ---
 
 ## Contexte
@@ -52,3 +52,23 @@ Refonte « curl joli » (vague 1). En curl, Kairo a aujourd'hui **deux dessins d
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
 - 2026-12-04 06:32 — prise par gabriel-claude-curl-1
+- 2026-12-04 06:46 — terminée par gabriel-claude-curl-1 (HEAD e44d240) — Fait (e44d240) : App\Terminal\Ui\Kairo — sprite() grand 11×9 / petit 7×5 en demi-blocs (cadre ink, chapeaux era1, verre cream, sable era1-accent dont les grains virent à alert par tramage de Bayer avec la malice, écran era2 + visage era2-on, fissures ▒ dès la malice 4), says() (bulle crème titrée label(), pointe ◄ sur l'écran-visage, resserrée sur le texte, ≤ $width), label() (libellés épinglés gardés), line() (lines.json lu une fois via once(), contexts.* ou terminal.greeting, repli sur la malice inférieure, {year}/{title}/{prompt}, < et > d'une saisie → « »). KairoSpriteTest : 12 tests. Vérifié avec le vrai Theme en 256 et 16 couleurs, fond clair et sombre ; Canvas::sanitize ne change rien. Reste : les écrans (vague 2) adoptent Kairo::says()/line() et suppriment leurs 3 copies de lecture de lines.json. Piège : worktree neuf ⇒ npm run build (manifeste Vite + routes Wayfinder) avant composer ci:check.
+Sortie ?nocolor des 6 humeurs (grand puis petit) :
+```text
+malice 0 1 2 3 4 5
+███████████ ███████████ ███████████ ███████████ ███████████ ███████████
+ ██ ██ ██ ██ ██ ██ 
+ ██ ██ ██ ██ ██ ██ 
+ ▄▄██▄▄ ▄▄██▄▄ ▄▄██▄▄ ▄▄██▄▄ ▄▄██▄▄ ▄▄██▄▄ 
+ █ ^_^ █ █ ^_~ █ █ ¬_¬ █ █ ò_ó █ █ Ò_Ó█ █×_×█ 
+ ▀▀██▀▀ ▀▀██▀▀ ▀▀██▀▀ ▀▀██▀▀ ▀▀██▀▀ ▀▀██▀▀ 
+ ██ ██ ██ ██ ██ ██ 
+ ██ ██ ██ ██ ██ ██ 
+███████████ ███████████ ███████████ ███████████ ███████████ ███████████
+
+███████ ███████ ███████ ███████ ███████ ███████
+ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ 
+ █^_^█ █^_~█ █¬_¬█ █ò_ó█ █Ò_Ó█ █×_×█ 
+ ▄▄ ▄▄ ▄▄ ▄▄ ▄▄ ▄▄ 
+███████ ███████ ███████ ███████ ███████ ███████
+```
