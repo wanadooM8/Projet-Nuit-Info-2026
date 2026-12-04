@@ -154,6 +154,10 @@ final class Kairo
      */
     public static function sprite(Canvas $canvas, int $malice, string $size = 'grand'): array
     {
+        if ($canvas->simple) {
+            return [];
+        }
+
         $malice = self::clampMalice($malice);
         $sprite = self::SPRITES[$size] ?? self::SPRITES['grand'];
         $lines = [];
@@ -182,6 +186,10 @@ final class Kairo
      */
     public static function says(Canvas $canvas, string $text, int $malice, int $width = Canvas::WIDTH, string $size = 'petit'): array
     {
+        if ($canvas->simple) {
+            return $canvas->wrap('Kairo dit : '.Canvas::stripAnsi($text), $width);
+        }
+
         $malice = self::clampMalice($malice);
         $sprite = self::sprite($canvas, $malice, $size);
         $spriteWidth = Canvas::width($sprite[0]);

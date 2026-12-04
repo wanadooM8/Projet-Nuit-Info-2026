@@ -20,7 +20,8 @@ use App\Terminal\Canvas;
  * ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  * ```
  *
- * Avec couleurs : la première ligne seule, en `bold fg:era1-on bg:era1`.
+ * Avec couleurs : la première ligne seule, en `bold fg:era1-on bg:era1`. En `?simple` (lecteurs d'écran),
+ * un titre souligné de `=` : `ÉPOQUE 1 sur 4 · L'écran partout · 2006–2015 · 2012 · objet réel`.
  */
 final class Band
 {
@@ -40,6 +41,15 @@ final class Band
      */
     public static function era(Canvas $canvas, Era $era, string $right = '', int $width = Canvas::WIDTH): array
     {
+        if ($canvas->simple) {
+            $right = Canvas::stripAnsi($right);
+
+            return $canvas->heading(
+                "ÉPOQUE {$era->id} sur ".self::ERA_COUNT." · {$era->name} · {$era->startYear}–{$era->endYear}"
+                .($right === '' ? '' : ' · '.$right),
+            );
+        }
+
         $dial = self::dial($era->id);
         $right = Canvas::stripAnsi($right);
         $rightText = $right === '' ? $dial : $dial.'  '.$right;
@@ -82,6 +92,12 @@ final class Band
         string $foreground = 'cream',
         int $width = Canvas::WIDTH,
     ): array {
+        if ($canvas->simple) {
+            $right = Canvas::stripAnsi($right);
+
+            return $canvas->heading(Canvas::stripAnsi($left).($right === '' ? '' : ' · '.$right));
+        }
+
         return self::band(
             $canvas,
             Canvas::stripAnsi($left),

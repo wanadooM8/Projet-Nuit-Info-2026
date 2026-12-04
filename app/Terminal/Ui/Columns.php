@@ -20,6 +20,8 @@ use App\Terminal\Canvas;
  *  █ █ █      CRISPR-Cas9
  *             objet réel
  * ```
+ *
+ * En `?simple` : le bloc de gauche puis celui de droite, l'un sous l'autre, sans lignes vides.
  */
 final class Columns
 {
@@ -36,6 +38,13 @@ final class Columns
         int $gutter = 2,
         int $width = Canvas::WIDTH,
     ): array {
+        if ($canvas->simple) {
+            return array_values(array_filter(
+                [...$left, ...$right],
+                fn (string $line): bool => trim(Canvas::stripAnsi($line)) !== '',
+            ));
+        }
+
         $leftWidth = max(0, min($leftWidth, $width));
         $gutter = max(0, min($gutter, $width - $leftWidth));
         $rightWidth = $width - $leftWidth - $gutter;

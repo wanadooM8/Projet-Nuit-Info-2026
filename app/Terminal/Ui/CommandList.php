@@ -28,6 +28,8 @@ use App\Terminal\Canvas;
  *   Voter ♥
  *     curl -sL -d "" https://projet-nuit-info.alwaysdata.net/annee/2026/vote
  * ```
+ *
+ * En `?simple` : une liste à tirets, `- Le plan : curl -sL https://…/plan`.
  */
 final class CommandList
 {
@@ -44,6 +46,10 @@ final class CommandList
      */
     public static function render(Canvas $canvas, array $commands, int $width = Canvas::WIDTH, string $indent = '  '): array
     {
+        if ($canvas->simple) {
+            return self::simple($canvas, $commands, $width);
+        }
+
         $labelWidth = 0;
 
         foreach (array_keys($commands) as $label) {
@@ -93,6 +99,32 @@ final class CommandList
             : $canvas->style($program, 'dim').$options.$canvas->style($host, 'dim');
 
         return $repeated.$canvas->style($path, 'bold').$rest;
+    }
+
+    /**
+     * Liste à tirets du mode `?simple` : `- libellé : commande`, la commande seule à la ligne si besoin.
+     *
+     * @param  array<string, string>  $commands
+     * @return list<string>
+     */
+    private static function simple(Canvas $canvas, array $commands, int $width): array
+    {
+        $lines = [];
+
+        foreach ($commands as $label => $command) {
+            $line = '- '.$label.' : '.self::command($canvas, $command);
+
+            if (Canvas::width($line) <= $width) {
+                $lines[] = $line;
+
+                continue;
+            }
+
+            $lines[] = '- '.$label.' :';
+            $lines[] = self::command($canvas, $command);
+        }
+
+        return $lines;
     }
 
     /**

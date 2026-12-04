@@ -59,6 +59,10 @@ final class BigDigits
      */
     public static function render(Canvas $canvas, string $text, string $style = '', int $padding = 0): array
     {
+        if ($canvas->simple) {
+            return [$canvas->style($text, $style === '' ? 'bold' : $style)];
+        }
+
         $rows = ['', '', ''];
 
         foreach (self::glyphs($text) as $index => $glyph) {

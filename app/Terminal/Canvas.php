@@ -82,9 +82,20 @@ final class Canvas
     ];
 
     /**
-     * @param  int  $palette  256 (par défaut, jetons de `Theme` en xterm-256) ou 16 (repli ANSI).
+     * Glyphes de cadre et de dessin (traits, demi-blocs, trames, carrés) : `?simple` les retire.
      */
-    public function __construct(public readonly bool $colors = true, public readonly int $palette = 256) {}
+    public const DRAWING_PATTERN = '/[\x{2500}-\x{259F}\x{25A0}\x{25A1}\x{25AA}-\x{25AC}]/u';
+
+    /**
+     * @param  int  $palette  256 (par défaut, jetons de `Theme` en xterm-256) ou 16 (repli ANSI).
+     * @param  bool  $simple  `?simple` : texte linéaire pour les lecteurs d'écran (titres soulignés de `=`,
+     *                        listes à tirets, ni cadre ni dessin) ; les composants `App\Terminal\Ui\*` le suivent.
+     */
+    public function __construct(
+        public readonly bool $colors = true,
+        public readonly int $palette = 256,
+        public readonly bool $simple = false,
+    ) {}
 
     /**
      * Couleurs coupées par `?nocolor` ou par la variable d'environnement `NO_COLOR` (https://no-color.org) ;
@@ -97,6 +108,7 @@ final class Canvas
         return new self(
             ! $request->query->has('nocolor') && ($noColorEnvironment === false || $noColorEnvironment === ''),
             $request->query('couleurs') === '16' ? 16 : 256,
+            $request->query->has('simple'),
         );
     }
 
@@ -213,6 +225,10 @@ final class Canvas
 
     public function rule(string $character = '─', int $width = self::WIDTH): string
     {
+        if ($this->simple && preg_match(self::DRAWING_PATTERN, $character) === 1) {
+            return '';
+        }
+
         return str_repeat($character, max(0, intdiv($width, max(1, self::width($character)))));
     }
 
@@ -223,7 +239,23 @@ final class Canvas
      */
     public function title(string $text, int $width = self::WIDTH): array
     {
+        if ($this->simple) {
+            return $this->heading($text, '=');
+        }
+
         return [$this->center($this->bold($text), $width), $this->rule('═', $width)];
+    }
+
+    /**
+     * Titre du mode `?simple` : le texte, souligné de `=` (ou `-`) sur sa largeur.
+     *
+     * @return list<string>
+     */
+    public function heading(string $text, string $underline = '='): array
+    {
+        $text = trim(self::stripAnsi($text));
+
+        return [$this->bold($text), str_repeat($underline, max(1, self::width($text)))];
     }
 
     /**
@@ -234,7 +266,7 @@ final class Canvas
      */
     public function box(string|array $content, ?string $title = null, int $width = self::WIDTH): array
     {
-        $inner = max(1, $width - 4);
+        $inner = max(1, $this->simple ? $width : $width - 4);
         $body = [];
 
         foreach (is_string($content) ? [$content] : $content as $block) {
@@ -262,6 +294,10 @@ final class Canvas
      */
     private function frame(array $body, ?string $title, int $width): array
     {
+        if ($this->simple) {
+            return [...($title === null || $title === '' ? [] : $this->heading($title, '-')), ...$body];
+        }
+
         $inner = max(1, $width - 4);
         $top = '┌'.str_repeat('─', $width - 2).'┐';
 
@@ -341,12 +377,47 @@ final class Canvas
             foreach (is_array($line) ? $line : [$line] as $entry) {
                 foreach (explode("\n", $entry) as $physicalLine) {
                     $physicalLine = rtrim(self::sanitize(rtrim($physicalLine)));
-                    $output[] = $this->fit($this->colors ? $physicalLine : self::stripAnsi($physicalLine));
+                    $physicalLine = $this->colors ? $physicalLine : self::stripAnsi($physicalLine);
+
+                    if ($this->simple) {
+                        $physicalLine = $this->linear($physicalLine);
+
+                        if ($physicalLine === null || ($physicalLine === '' && end($output) === '')) {
+                            continue;
+                        }
+                    }
+
+                    $output[] = $this->fit($physicalLine);
                 }
             }
         }
 
+        if ($this->simple) {
+            while ($output !== [] && $output[0] === '') {
+                array_shift($output);
+            }
+        }
+
         return implode("\n", $output)."\n";
+    }
+
+    /**
+     * Filet du mode `?simple` : retire les glyphes de cadre et de dessin restants et les espaces
+     * d'alignement ; une ligne qui n'était qu'un dessin disparaît (`null`). Les soulignés `=` / `-`
+     * des titres sont gardés.
+     */
+    private function linear(string $line): ?string
+    {
+        $visible = trim(self::stripAnsi($line));
+
+        if ($visible === '' || preg_match('/^(=+|-+)$/', $visible) === 1) {
+            return $visible;
+        }
+
+        $line = (string) preg_replace(self::DRAWING_PATTERN, ' ', $line);
+        $line = trim((string) preg_replace('/ {2,}/', ' ', $line));
+
+        return preg_match('/[\p{L}\p{N}]/u', self::stripAnsi($line)) === 1 ? $line : null;
     }
 
     /**

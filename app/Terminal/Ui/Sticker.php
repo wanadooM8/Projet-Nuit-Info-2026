@@ -23,6 +23,7 @@ use App\Terminal\Canvas;
  *
  * Avec couleurs, le cadre et son contenu sont en `bg:cream fg:ink` (les styles du contenu sont
  * gardés, le fond crème est rétabli après chacun) et l'ombre devient `█` / `▀` en `fg:ink`.
+ * En `?simple` : le titre souligné de `-`, puis le contenu, sans cadre ni ombre.
  */
 final class Sticker
 {
@@ -42,7 +43,7 @@ final class Sticker
      */
     public static function text(Canvas $canvas, string|array $content, ?string $title = null, int $width = Canvas::WIDTH): array
     {
-        $inner = self::innerWidth($width);
+        $inner = $canvas->simple ? $width : self::innerWidth($width);
         $body = [];
 
         foreach (is_string($content) ? [$content] : $content as $paragraph) {
@@ -61,6 +62,10 @@ final class Sticker
      */
     public static function lines(Canvas $canvas, array $lines, ?string $title = null, int $width = Canvas::WIDTH): array
     {
+        if ($canvas->simple) {
+            return [...($title === null || $title === '' ? [] : $canvas->heading($title, '-')), ...$lines];
+        }
+
         $frameWidth = self::innerWidth($width) + 4;
         $inner = $frameWidth - 4;
         $frame = [self::top($canvas, $title, $frameWidth)];

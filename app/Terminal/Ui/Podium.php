@@ -69,6 +69,10 @@ final class Podium
      */
     public static function render(Canvas $canvas, int $era, array $art, int $width = self::WIDTH, ?int $year = null): array
     {
+        if ($canvas->simple) {
+            return [];
+        }
+
         $width = max(16, $width);
 
         if ($art === []) {

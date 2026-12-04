@@ -27,6 +27,7 @@ final class HelpScreen implements Screen
     private const OPTIONS = [
         '?nocolor' => 'sans couleurs (ou NO_COLOR côté serveur)',
         '?couleurs=16' => '16 couleurs, pour les terminaux anciens',
+        '?simple' => 'texte linéaire, sans cadres ni dessins (lecteur d\'écran)',
         '?format=html' => 'la version web, même depuis curl',
         '?format=txt' => 'la version texte, même depuis un navigateur',
         '-L' => 'suit les redirections : garde-le',

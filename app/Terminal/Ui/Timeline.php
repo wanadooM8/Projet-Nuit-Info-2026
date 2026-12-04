@@ -40,6 +40,16 @@ final class Timeline
      */
     public static function render(Canvas $canvas, int $year, int $width = Canvas::WIDTH, bool $legend = true): array
     {
+        if ($canvas->simple) {
+            $era = self::eraOf($year);
+            $here = $era === null ? '' : " : vous êtes en {$year}, époque {$era} sur ".count(self::ERA_STARTS);
+
+            return $canvas->wrap(
+                'Frise '.ExhibitRepository::MIN_YEAR.' → '.ExhibitRepository::MAX_YEAR.$here.', arrivée en '.self::ARRIVAL_YEAR.'.',
+                $width,
+            );
+        }
+
         $currentEra = self::eraOf($year);
         $band = '';
         $brackets = '';
