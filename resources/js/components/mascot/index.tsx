@@ -105,7 +105,7 @@ export default function Mascot() {
                 aria-atomic="true"
                 className={
                     showBubble
-                        ? 'relative max-w-xs rounded-2xl border-[3px] border-[#2b2233] bg-[#fbf6ea] px-4 py-3 text-sm shadow-[4px_4px_0_#2b2233] motion-safe:animate-[kairo-pop_0.2s_ease-out]'
+                        ? 'relative max-w-xs rounded-lg border-[3px] border-[#2b2233] bg-[#fbf6ea] px-4 py-3 text-sm shadow-[4px_4px_0_#2b2233] motion-safe:animate-[kairo-pop_0.2s_ease-out]'
                         : 'sr-only'
                 }
             >
@@ -141,7 +141,7 @@ export default function Mascot() {
                 <section
                     id={panelId}
                     aria-label="Réglages de Kairo"
-                    className="w-64 rounded-2xl border-[3px] border-[#2b2233] bg-[#fbf6ea] p-4 text-sm shadow-[4px_4px_0_#2b2233]"
+                    className="w-64 rounded-lg border-[3px] border-[#2b2233] bg-[#fbf6ea] p-4 text-sm shadow-[4px_4px_0_#2b2233]"
                 >
                     <label
                         className="block font-semibold"
