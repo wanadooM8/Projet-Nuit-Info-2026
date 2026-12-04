@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { home } from '@/routes';
 
 const shortcuts: Array<{ keys: string; action: string }> = [
     { keys: '← / →', action: 'Reculer ou avancer d’une année' },
@@ -54,6 +55,15 @@ export default function Help() {
                         Le musée respecte le réglage « réduire les animations »
                         de votre appareil. Toutes les salles sont aussi listées
                         sur le plan du musée.
+                    </p>
+                    {/* Rechargement complet : l'intro (MUS-12) ne se joue qu'à l'arrivée. */}
+                    <p className="mt-2">
+                        <a
+                            href={home.url({ query: { intro: '1' } })}
+                            className="underline"
+                        >
+                            Revoir l'intro
+                        </a>
                     </p>
                 </div>
             </section>
