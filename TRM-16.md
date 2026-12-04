@@ -1,14 +1,14 @@
 ---
 id: TRM-16
 title: Curl joli : route courte /{année} (curl -sL …/2012)
-status: todo
+status: in_progress
 priority: P2
 track: TRM
 assignee: agent
 deps: []
 files: [routes/web.php, SPEC.md, tests/Feature/ShortYearRouteTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-5
+claimed_at: 2026-12-04 06:43
 done_at:
 ---
 
@@ -38,3 +38,4 @@ Refonte « curl joli » (bonus). Kairo dit en curl « Tapez /{year} pour une sal
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:43 — prise par gabriel-claude-curl-5
