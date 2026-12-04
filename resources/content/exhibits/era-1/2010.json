@@ -1,0 +1,35 @@
+{
+    "year": 2010,
+    "slug": "voiture-electrique-grand-public",
+    "title": "La voiture électrique grand public",
+    "kind": "real",
+    "category": "environnement",
+    "emoji": "⚡",
+    "tagline": "Rouler sans pot d'échappement, branché sur une prise.",
+    "summary": "En décembre 2010, la Nissan Leaf arrive chez les particuliers comme la première voiture 100 % électrique pensée pour le grand public. Silencieuse et sans gaz d'échappement, elle relance la transition des transports vers l'électricité.",
+    "body": [
+        "Des voitures électriques existaient déjà au XIXᵉ siècle, mais le pétrole les avait vite remplacées. Au début des années 2000, de nouvelles batteries au lithium changent la donne.",
+        "Plus légères et capables de stocker davantage d'énergie, ces batteries permettent enfin de parcourir plus d'une centaine de kilomètres entre deux recharges.",
+        "La Leaf ouvre la voie à tout un écosystème de bornes de recharge publiques et à une nouvelle génération de véhicules plus silencieux en ville."
+    ],
+    "did_you_know": "La Nissan Leaf a remporté le prix de Voiture européenne de l'année en 2011, une première pour un modèle 100 % électrique.",
+    "people": ["Carlos Ghosn", "Ingénieurs Nissan"],
+    "place": "Yokohama (Japon)",
+    "sources": [
+        {
+            "label": "European Car of the Year — 2011",
+            "url": "https://www.caroftheyear.org/winners/2011/index.php"
+        }
+    ],
+    "image_alt": "Une voiture compacte bleue reliée par un câble à une borne de recharge électrique avec un petit éclair vert.",
+    "ascii": [
+        "    .─────.",
+        "  ╱  │  │  ╲",
+        " ╰─◯─────◯──╯──⚡",
+        "   0% bruit, 0 g CO2"
+    ],
+    "mascot": {
+        "comment": "Vroum… enfin non, chhhht ! Elle est si silencieuse qu'on entend les oiseaux chanter sur le bord de la route.",
+        "bluff": "Les premières voitures électriques de 2010 se rechargeaient uniquement en pédalant à l'arrêt."
+    }
+}

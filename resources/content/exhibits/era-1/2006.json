@@ -1,0 +1,39 @@
+{
+    "year": 2006,
+    "slug": "manette-detection-mouvement",
+    "title": "La manette à détection de mouvement",
+    "kind": "real",
+    "category": "culture",
+    "emoji": "🎮",
+    "tagline": "Pour jouer, il suffit désormais de bouger le bras.",
+    "summary": "En 2006, le jeu vidéo sort du canapé. Une console populaire remplace les dizaines de boutons par une télécommande qui ressent les gestes. Enfants, parents et grands-parents jouent ensemble au tennis dans le salon.",
+    "body": [
+        "Avant 2006, tenir une manette demandait souvent de mémoriser de nombreux boutons. Beaucoup de personnes n'osaient même pas essayer.",
+        "Grâce à de minuscules capteurs appelés accéléromètres, cette manette comprend si vous levez le bras, tournez le poignet ou mimez un coup de raquette.",
+        "Le jeu vidéo devient une activité sociale et physique, jusque dans les maisons de retraite où l'on organise des tournois de bowling virtuels."
+    ],
+    "did_you_know": "Plus de 101 millions de consoles Wii ont été vendues dans le monde, un record pour Nintendo à l'époque.",
+    "people": ["Shigeru Miyamoto", "Genyo Takeda"],
+    "place": "Kyoto (Japon)",
+    "sources": [
+        {
+            "label": "Nintendo — Historique des ventes",
+            "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/"
+        }
+    ],
+    "image_alt": "Une télécommande blanche minimaliste avec une dragonne, entourée de petites flèches montrant un mouvement dans l'air.",
+    "ascii": [
+        "    ┌───────┐",
+        "    │   ○   │  ~",
+        "    │  ┼┼┼  │   ~",
+        "    │  (A)  │    ~",
+        "    │  • •  │",
+        "    │ ░░░░░ │",
+        "    └───┬───┘",
+        "        ╰─ dragonne"
+    ],
+    "mascot": {
+        "comment": "Oh, j'adore celle-ci ! En 2006, tout le monde agitait les bras devant la télé. Attention au lustre quand même !",
+        "bluff": "La première manette à détection de mouvement fonctionnait en réalité grâce à une mini-boussole à eau."
+    }
+}

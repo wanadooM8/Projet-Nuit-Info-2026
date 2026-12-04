@@ -1,0 +1,37 @@
+{
+    "year": 2013,
+    "slug": "coeur-artificiel-autonome",
+    "title": "Le cœur artificiel autonome",
+    "kind": "real",
+    "category": "sante",
+    "emoji": "❤️",
+    "tagline": "Une prothèse cardiaque qui bat au rythme du corps.",
+    "summary": "En décembre 2013, à Paris, un patient reçoit pour la première fois un cœur artificiel total entièrement implantable conçu par l'équipe d'Alain Carpentier. Bardé de capteurs, il adapte automatiquement ses battements à l'effort du patient.",
+    "body": [
+        "Pour les personnes souffrant d'insuffisance cardiaque sévère, l'attente d'une greffe peut durer des mois, parfois trop longtemps.",
+        "Fruit de vingt ans de recherche française avec des ingénieurs de l'aéronautique, ce cœur biocompatible imite les deux ventricules humains et réagit aux besoins en sang.",
+        "Même si la technologie demande encore des années de mise au point, cette première opération marque un pas majeur pour la médecine cardiaque."
+    ],
+    "did_you_know": "Des matériaux issus de l'aérospatiale ont été utilisés pour concevoir les valves et les capteurs de cette prothèse.",
+    "people": ["Alain Carpentier", "Christian Latrémouille"],
+    "place": "Paris (Hôpital européen Georges-Pompidou)",
+    "sources": [
+        {
+            "label": "Inserm — Cœur artificiel",
+            "url": "https://www.inserm.fr/dossier/insuffisance-cardiaque/"
+        }
+    ],
+    "image_alt": "Un cœur mécanique stylisé aux courbes douces, avec deux petites valves et une lueur rouge chaleureuse.",
+    "ascii": [
+        "   .───.   .───.",
+        "  ╱     ╲ ╱     ╲",
+        " │   ╭───┴───╮   │",
+        "  ╲  │  ♥ ♪  │  ╱",
+        "   ╲ ╰───────╯ ╱",
+        "    `─────────'"
+    ],
+    "mascot": {
+        "comment": "Boum, boum… Un cœur fabriqué par des médecins et des ingénieurs pour sauver des vies. C'est émouvant, non ?",
+        "bluff": "Ce cœur artificiel fonctionnait grâce à une petite pile solaire placée sous le poignet."
+    }
+}

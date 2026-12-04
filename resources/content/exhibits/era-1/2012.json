@@ -1,0 +1,36 @@
+{
+    "year": 2012,
+    "slug": "crispr-cas9",
+    "title": "CRISPR-Cas9, les ciseaux génétiques",
+    "kind": "real",
+    "category": "sante",
+    "emoji": "🧬",
+    "tagline": "Couper-coller l'ADN avec une précision inédite.",
+    "summary": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent comment transformer un système de défense naturel des bactéries en ciseaux moléculaires. Leur outil, CRISPR-Cas9, permet de modifier l'ADN avec une précision et une simplicité jamais vues.",
+    "body": [
+        "L'ADN est le mode d'emploi de tout être vivant. Avant 2012, corriger une seule lettre défectueuse dans ce livre géant coûtait très cher et prenait des mois.",
+        "Inspirées par la manière dont les bactéries découpent l'ADN des virus, les deux chercheuses conçoivent un guide programmable qui repère l'endroit exact à couper.",
+        "Cette découverte ouvre la voie à de nouveaux traitements contre des maladies génétiques graves et vaut à ses autrices le prix Nobel de chimie en 2020."
+    ],
+    "did_you_know": "L'acronyme CRISPR désigne des séquences d'ADN répétées découvertes dans les bactéries dès la fin des années 1980.",
+    "people": ["Emmanuelle Charpentier", "Jennifer Doudna"],
+    "place": "Umeå (Suède) et Berkeley (États-Unis)",
+    "sources": [
+        {
+            "label": "Prix Nobel de chimie 2020",
+            "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
+        }
+    ],
+    "image_alt": "Une double hélice d'ADN colorée traversée par une paire de ciseaux moléculaires stylisés.",
+    "ascii": [
+        "   ╲  ╱  ciseaux",
+        "    ╳    CRISPR",
+        "   ╱  ╲",
+        "  ═══╬═══  ADN",
+        "  A─T  G─C"
+    ],
+    "mascot": {
+        "comment": "Des ciseaux si petits qu'ils coupent les lettres du vivant ! Quelle belle idée d'avoir observé les bactéries.",
+        "bluff": "Le mot CRISPR vient du nom d'un laboratoire suisse spécialisé dans la découpe du papier."
+    }
+}

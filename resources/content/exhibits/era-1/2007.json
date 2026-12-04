@@ -1,0 +1,39 @@
+{
+    "year": 2007,
+    "slug": "smartphone-ecran-tactile",
+    "title": "Le smartphone à écran tactile",
+    "kind": "real",
+    "category": "tech",
+    "emoji": "📱",
+    "tagline": "Un ordinateur entier dans la poche, piloté au doigt.",
+    "summary": "En 2007, le premier iPhone remplace le clavier physique du téléphone par un grand écran en verre. D'un simple glissement de doigt, on téléphone, on prend des photos et on navigue sur Internet. Notre rapport au quotidien vient de basculer.",
+    "body": [
+        "Jusque-là, les téléphones avaient de minuscules touches en plastique ou un stylet. Taper un message demandait parfois d'appuyer trois fois sur la même touche.",
+        "Avec l'écran multitactile, deux doigts suffisent pour zoomer sur une carte ou feuilleter des photos comme sur du papier.",
+        "Très vite, des millions d'applications apparaissent : météo, GPS, musique, tickets de train. Le téléphone devient notre couteau suisse numérique."
+    ],
+    "did_you_know": "Lors de sa présentation en janvier 2007, l'appareil est décrit comme trois produits en un : un baladeur, un téléphone et un navigateur Internet.",
+    "people": ["Steve Jobs", "Jony Ive"],
+    "place": "San Francisco (États-Unis)",
+    "sources": [
+        {
+            "label": "Computer History Museum — iPhone",
+            "url": "https://www.computerhistory.org/revolution/mobile-computing/18/314"
+        }
+    ],
+    "image_alt": "Un téléphone noir aux coins arrondis avec un grand écran lumineux et un seul bouton rond en bas.",
+    "ascii": [
+        "   ┌─────────┐",
+        "   │  ░░░░░  │",
+        "   │  ░███░  │",
+        "   │  ░░░░░  │",
+        "   │  • • •  │",
+        "   │ ─────── │",
+        "   │    ○    │",
+        "   └─────────┘"
+    ],
+    "mascot": {
+        "comment": "2007 ! Le début des écrans qu'on touche du bout du doigt. C'est un peu grâce à ça que je peux te parler aujourd'hui.",
+        "bluff": "Les tout premiers écrans tactiles de 2007 ne réagissaient qu'aux gants en laine, jamais aux doigts nus."
+    }
+}

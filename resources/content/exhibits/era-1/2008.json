@@ -1,0 +1,37 @@
+{
+    "year": 2008,
+    "slug": "grand-collisionneur-hadrons-lhc",
+    "title": "Le Grand collisionneur de hadrons (LHC)",
+    "kind": "real",
+    "category": "science",
+    "emoji": "⚛️",
+    "tagline": "Un anneau de 27 kilomètres pour sonder les secrets de la matière.",
+    "summary": "En septembre 2008, sous la frontière franco-suisse, le plus grand accélérateur de particules du monde envoie ses premiers faisceaux. En faisant se percuter des protons presque à la vitesse de la lumière, il aide à comprendre de quoi l'Univers est fait.",
+    "body": [
+        "À cent mètres sous terre, un tunnel circulaire de 27 kilomètres refroidi à une température plus froide que l'espace guide des particules invisibles à l'œil nu.",
+        "Quand deux particules se percutent dans d'immenses détecteurs, les scientifiques observent les traces laissées par des éléments qui existaient juste après le Big Bang.",
+        "Des milliers de chercheuses et chercheurs de plus de cent pays collaborent ensemble autour de cette machine géante."
+    ],
+    "did_you_know": "C'est grâce au LHC que l'existence du célèbre boson de Higgs a été confirmée quatre ans plus tard, en 2012.",
+    "people": ["Lyn Evans", "Les équipes du CERN"],
+    "place": "Genève (Suisse) et Pays de Gex (France)",
+    "sources": [
+        {
+            "label": "CERN — Le Grand collisionneur de hadrons",
+            "url": "https://home.cern/fr/science/accelerators/large-hadron-collider"
+        }
+    ],
+    "image_alt": "Un grand anneau souterrain bleu et doré dans lequel deux faisceaux lumineux se croisent en formant une gerbe d'étincelles.",
+    "ascii": [
+        "     .───.",
+        "   ╱  ⚛️   ╲",
+        "  │ ──×── │  27 km",
+        "   ╲  │  ╱",
+        "     `───'",
+        "  tunnel du CERN"
+    ],
+    "mascot": {
+        "comment": "27 kilomètres de long sous la terre pour observer des choses minuscules ! La curiosité humaine est vraiment belle.",
+        "bluff": "Le tunnel du LHC sert aussi de raccourci secret au métro de Genève les dimanches d'hiver."
+    }
+}

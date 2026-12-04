@@ -1,0 +1,37 @@
+{
+    "year": 2014,
+    "slug": "philae-atterrit-sur-comete",
+    "title": "Philae se pose sur une comète",
+    "kind": "real",
+    "category": "espace",
+    "emoji": "☄️",
+    "tagline": "Un robot grand comme un frigo touche une comète à 500 millions de km.",
+    "summary": "En novembre 2014, après dix ans de voyage dans l'espace, la sonde européenne Rosetta largue le petit atterrisseur Philae sur la comète 67P. Malgré deux rebonds inattendus, Philae transmet ses premières images et analyses du sol glacé.",
+    "body": [
+        "Atterrir sur une comète qui file à plus de 60 000 km/h et dont la gravité est minuscule revient à poser une plume sur un caillou en mouvement.",
+        "Conçu par l'Agence spatiale européenne avec la participation du CNES français, Philae réussit cet exploit historique à plus de 500 millions de kilomètres de la Terre.",
+        "Ses mesures aident les astrophysiciens à mieux comprendre la composition des comètes, ces vestiges glacés de la naissance du Système solaire."
+    ],
+    "did_you_know": "Chaque message radio entre Philae et la Terre mettait environ 28 minutes à voyager, à la vitesse de la lumière.",
+    "people": ["Les équipes de l'ESA et du CNES"],
+    "place": "Comète 67P/Tchourioumov-Guérassimenko",
+    "sources": [
+        {
+            "label": "ESA — Mission Rosetta et Philae",
+            "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
+        }
+    ],
+    "image_alt": "Un petit robot cubique à trois pieds posé sur le sol sombre et bosselé d'une comète sous un ciel étoilé.",
+    "ascii": [
+        "     ★   ┌───┐   ✦",
+        "   ══════╡ ◉ ╞══════",
+        "         └─┬─┘",
+        "         ╱ │ ╲",
+        "  ~ ~ .──┴─┴─┴──. ~ ~",
+        "     ( comète 67P )"
+    ],
+    "mascot": {
+        "comment": "Dix ans de voyage pour se poser sur un caillou de glace ! J'ai suivi l'atterrissage en retenant mon sable.",
+        "bluff": "Philae a été baptisé d'après le nom du chien de l'astronome qui a découvert la comète 67P."
+    }
+}

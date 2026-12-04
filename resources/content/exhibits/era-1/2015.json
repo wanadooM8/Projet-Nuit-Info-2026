@@ -1,0 +1,37 @@
+{
+    "year": 2015,
+    "slug": "accord-de-paris-climat",
+    "title": "L'Accord de Paris sur le climat",
+    "kind": "real",
+    "category": "environnement",
+    "emoji": "🌍",
+    "tagline": "195 pays s'accordent pour limiter le réchauffement de la planète.",
+    "summary": "En décembre 2015, lors de la COP21 près de Paris, 195 États adoptent le premier accord universel sur le climat. L'objectif est clair : contenir le réchauffement climatique bien en dessous de 2 °C, et viser 1,5 °C par rapport à l'ère préindustrielle.",
+    "body": [
+        "Pour la première fois, presque tous les pays du monde — riches comme en développement — s'engagent ensemble dans un texte commun pour réduire leurs émissions de gaz à effet de serre.",
+        "Chaque État doit publier ses propres objectifs climatiques et les revoir à la hausse tous les cinq ans, en toute transparence.",
+        "Si les efforts réels restent souvent en retard sur les promesses, l'Accord de Paris devient la boussole mondiale de la transition écologique."
+    ],
+    "did_you_know": "L'accord est entré en vigueur moins d'un an plus tard, en novembre 2016, un record de rapidité pour un traité international.",
+    "people": ["Laurent Fabius", "Christiana Figueres"],
+    "place": "Le Bourget (France)",
+    "sources": [
+        {
+            "label": "ONU Changements climatiques — Accord de Paris",
+            "url": "https://unfccc.int/fr/a-propos-des-ndcs/l-accord-de-paris"
+        }
+    ],
+    "image_alt": "La planète Terre entourée d'un ruban vert et bleu sur lequel s'affiche l'objectif +1,5 °C.",
+    "ascii": [
+        "       .───.",
+        "     ╱  🌍   ╲",
+        "    │  <1,5°C │",
+        "     ╲       ╱",
+        "       `───'",
+        "   COP21 · 195 États"
+    ],
+    "mascot": {
+        "comment": "Tout le monde autour de la même table pour protéger la planète ! C'est un beau souvenir de 2015, tu ne crois pas ?",
+        "bluff": "L'Accord de Paris a été signé au sommet de la tour Eiffel lors d'une cérémonie nocturne."
+    }
+}
