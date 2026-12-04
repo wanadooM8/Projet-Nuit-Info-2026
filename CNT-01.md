@@ -1,14 +1,14 @@
 ---
 id: CNT-01
 title: Fiches objets époque 1 (2006–2015, salon pop)
-status: todo
+status: in_progress
 priority: P1
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/exhibits/era-1]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 04:36
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:36 — prise par mateo-antigravity-1
