@@ -1,7 +1,7 @@
 ---
 id: TRM-15
 title: Curl joli : commande terminal:render (+ copie du jury en HTML) et invariants sur tous les écrans
-status: in_progress
+status: done
 priority: P1
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Console/Commands/TerminalRenderCommand.php, tests/Feature/Terminal/TerminalRenderCommandTest.php, tests/Feature/Terminal/AllScreensInvariantsTest.php]
 owner: gabriel-claude-curl-2
 claimed_at: 2026-12-04 06:41
-done_at:
+done_at: 2026-12-04 06:53
 ---
 
 ## Contexte
@@ -40,3 +40,11 @@ Refonte « curl joli » (vague 1). Cinq agents vont redessiner les écrans en pa
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
 - 2026-12-04 06:41 — prise par gabriel-claude-curl-2
+- 2026-12-04 06:53 — terminée par gabriel-claude-curl-2 (HEAD 0c95048) — Usage (lisez-le, vague 2) :
+  php artisan terminal:render /annee/2012              # l'écran exact de curl -sL (ANSI compris), sans serveur
+  php artisan terminal:render /plan --nocolor          # comme ?nocolor ; --couleurs=16 comme ?couleurs=16
+  php artisan terminal:render /annee/2012/vote --post  # comme curl -d "" (modifie la base locale)
+  php artisan terminal:render --tout --html=storage/app/copie.html   # 53 écrans + copie du jury
+--html : page autonome, chaque écran sur fond sombre ET clair côte à côte, SGR rendus (gras, dim, italique, souligné, inverse, 16/256/RVB, fond), toute autre séquence ou caractère de contrôle en rouge. Copie de /annee/2012 et /plan regardée au navigateur : lisible sur les deux fonds (bandeaux d'époque, frise colorée).
+AllScreensInvariantsTest : 53 écrans (accueil, aide, plan, 41 salles, /mascotte aux 6 malices, /voyage/2030, /voyage/2046, /annee/2050) × couleurs / 16 couleurs / sans : statut 200 (404 pour /annee/2050), assertTerminalScreen (contrôles TRM-10), SGR seulement, aucun caractère de contrôle, aucune ESC en ?nocolor, ≤ 12 Ko, plafonds de lignes par famille (accueil 60, aide 60, plan 100, salle 80, Kairo 50, voyage 130, erreur 40). TerminalRenderCommandTest : 6 tests.
+Pièges : (1) laravel/pao « nettoie » la sortie d'artisan quand un agent IA la lance (═ ─ │ ● disparaissent, tinker compris) : terminal:render écrit en brut, sinon PAO_DISABLE=1. (2) ConvertEmptyStringsToNull : ?nocolor arrive à null → tester $request->query->has('nocolor') ; TravelScreen l'oublie et efface l'écran même en ?nocolor : exception temporaire (ESC[2J, ESC[H retirés pour /voyage) dans le test, TRM-20 la rend inutile. (3) Le test a trouvé « < » dans les dessins de 2015 et 2025 : corrigé par CNT-10.
