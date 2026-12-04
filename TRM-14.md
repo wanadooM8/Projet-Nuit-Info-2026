@@ -1,14 +1,14 @@
 ---
 id: TRM-14
 title: Curl joli 5/5 : les 4 podiums d'époque en caractères
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal/Ui/Podium.php, tests/Feature/Terminal/UiPodiumTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-4
+claimed_at: 2026-12-04 06:33
 done_at:
 ---
 
@@ -41,3 +41,4 @@ Le dessin de l'objet garde la couleur par défaut (lisible sur tout fond) et **s
 
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
+- 2026-12-04 06:33 — prise par gabriel-claude-curl-4
