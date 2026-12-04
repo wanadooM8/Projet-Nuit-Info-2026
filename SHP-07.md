@@ -1,7 +1,7 @@
 ---
 id: SHP-07
 title: Fiche vélo gravel : géométrie, composants, stock par taille, atelier (niveau 1)
-status: in_progress
+status: done
 priority: P1
 track: SHP
 assignee: agent
@@ -9,7 +9,7 @@ deps: [SHP-01]
 files: [resources/js/components/shop/technical]
 owner: gabriel-claude-shp-2
 claimed_at: 2026-12-04 06:35
-done_at:
+done_at: 2026-12-04 06:37
 ---
 
 ## Contexte
@@ -30,3 +30,4 @@ Défi Decathlon, niveau 1 : le produit technique et exigeant. Sections chargées
 ## Journal
 - 2026-12-04 06:14 — créée par gabriel-claude-decathlon
 - 2026-12-04 06:35 — prise par gabriel-claude-shp-2
+- 2026-12-04 06:37 — terminée par gabriel-claude-shp-2 (HEAD e587b3d) — components/shop/technical : geometry (schéma plan + cotes en texte, aide débutant via useReader), components (<table> nomenclature + détail dépliable), weight-by-size (barres depuis 10 kg), stock-by-size (SKU, magasins, prix barré), workshop (prestation + créneaux d'exemple, réservation simulée sans envoi, garanties, contenu du carton). size-store.ts : taille de cadre partagée entre sections (useSyncExternalStore). Restent pour d'autres tâches sur le vélo : size-guide, terrain, second-life, accessories, reviews.
