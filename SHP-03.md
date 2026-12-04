@@ -26,3 +26,4 @@ Niveau 3 (bonus) du défi Decathlon.
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 06:14 — gabriel-claude-decathlon : PLAN DECATHLON — remplace le placeholder resources/js/components/shop/a11y/index.tsx (monté par SHP-01) par une barre de lecture : mode épuré (setCalm du reader-context ; la racine porte data-calm, masquer en CSS tout élément [data-decorative] et limiter à une colonne), lecture vocale Web Speech du titre + texts[level] + points clés (lecture/arrêt, repli si speechSynthesis absent), taille du texte et interlignage. Préférences en localStorage dans try/catch. Respect de prefers-reduced-motion.
