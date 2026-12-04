@@ -1,14 +1,14 @@
 ---
 id: SHP-07
 title: Fiche vélo gravel : géométrie, composants, stock par taille, atelier (niveau 1)
-status: todo
+status: in_progress
 priority: P1
 track: SHP
 assignee: agent
 deps: [SHP-01]
 files: [resources/js/components/shop/technical]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-2
+claimed_at: 2026-12-04 06:35
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Défi Decathlon, niveau 1 : le produit technique et exigeant. Sections chargées
 
 ## Journal
 - 2026-12-04 06:14 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:35 — prise par gabriel-claude-shp-2
