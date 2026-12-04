@@ -1,14 +1,14 @@
 ---
 id: TRM-20
 title: Curl joli : voyage en tunnel de lignes (sans effacement d'écran), glitch du décor, /mascotte
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-10, TRM-11, TRM-12, TRM-13]
 files: [app/Terminal/Screens/TravelScreen.php, app/Terminal/Screens/MascotScreen.php, app/Terminal/Effects/TextGlitch.php, tests/Feature/Terminal/PanacheTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 06:49
 done_at:
 ---
 
@@ -58,3 +58,4 @@ Maquette indicative du tunnel (sans couleurs) :
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:49 — prise par gabriel-claude-curl-3
