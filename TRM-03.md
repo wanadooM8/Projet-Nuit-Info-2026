@@ -1,14 +1,14 @@
 ---
 id: TRM-03
 title: Écran salle /annee/{year} en terminal
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: [TRM-01, FND-01]
 files: [app/Terminal/Screens/MuseumYearScreen.php, tests/Feature/Terminal/MuseumYearScreenTest.php]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 03:44
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Palier « parcours » (6 points) : au moins 3 écrans accessibles par leur chemi
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:44 — prise par mateo-antigravity-1
