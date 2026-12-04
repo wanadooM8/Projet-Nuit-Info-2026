@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { setBackdropX } from '@/components/eras';
-import { emit } from '@/lib/events';
+import { emit, useMuseumEvent } from '@/lib/events';
 
 export const FIRST_YEAR = 2006;
 export const LAST_YEAR = 2046;
@@ -124,6 +124,12 @@ export function useCorridor(initialYear: number) {
         },
         [render, wake],
     );
+
+    /** Saut demandé par le menu des années ou le cadran (MUS-07) : défilement rapide jusqu'à l'année. */
+    useMuseumEvent('museum:travel', ({ to }) => {
+        setInteracted(true);
+        goToIndex(to - FIRST_YEAR);
+    });
 
     const step = useCallback(
         (direction: 1 | -1) => {
