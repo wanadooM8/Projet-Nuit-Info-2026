@@ -25,7 +25,7 @@ class MapController extends Controller
                     'name' => $era->name,
                     'start_year' => $era->startYear,
                     'end_year' => $era->endYear,
-                    'exhibits' => array_values(array_map(
+                    'exhibits' => array_map(
                         fn (Exhibit $exhibit): array => [
                             'year' => $exhibit->year,
                             'title' => $exhibit->title,
@@ -34,7 +34,7 @@ class MapController extends Controller
                             'placeholder' => $exhibit->isPlaceholder,
                         ],
                         $this->exhibits->forEra($era->id),
-                    )),
+                    ),
                 ],
                 $this->exhibits->eras(),
             )),
