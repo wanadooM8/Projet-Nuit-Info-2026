@@ -1,7 +1,7 @@
 ---
 id: FND-01
 title: Contrat de contenu : eras.json + ExhibitRepository + museum:check-content
-status: in_progress
+status: done
 priority: P0
 track: FND
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Museum, app/Console/Commands, resources/content/eras.json, tests/Unit/Museum, tests/Feature/Museum/CheckContentCommandTest.php, tests/Fixtures]
 owner: mateo-antigravity-1
 claimed_at: 2026-12-04 03:25
-done_at:
+done_at: 2026-12-04 03:43
 ---
 
 ## Contexte
@@ -31,3 +31,4 @@ Toutes les vues (web Inertia ET terminal curl) lisent le contenu via ce reposito
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:25 — prise par mateo-antigravity-1
 - 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit : noms d'époques = « L'écran partout », « Tout en réseau », « La ville qui cultive », « La Terre réparée » (design.md §5), bornes inchangées.
+- 2026-12-04 03:43 — terminée par mateo-antigravity-1 (HEAD 08e5167) — eras.json (4 époques + malice 2006-2046), DTO readonly Era/Exhibit, singleton ExhibitRepository avec placeholders Salle en travaux, commande museum:check-content (--path optionnel), 11 tests PHPUnit + PHPStan niveau 7 + Pint verts, poussé sur master (08e5167).
