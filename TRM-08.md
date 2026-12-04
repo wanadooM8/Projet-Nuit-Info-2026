@@ -1,14 +1,14 @@
 ---
 id: TRM-08
 title: Top 5 des votes dans MuseumMapScreen
-status: todo
+status: in_progress
 priority: P2
 track: TRM
 assignee: agent
 deps: [TRM-04, TRM-05]
 files: [app/Terminal/Screens/MuseumMapScreen.php, tests/Feature/Terminal/MuseumMapScreenTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 05:07
 done_at:
 ---
 
@@ -20,3 +20,4 @@ Afficher le top 5 des objets les plus votés dans MuseumMapScreen (demandé par 
 
 ## Journal
 - 2026-12-04 04:34 — créée par mateo-antigravity-1
+- 2026-12-04 05:07 — prise par gabriel-claude-2
