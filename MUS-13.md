@@ -1,7 +1,7 @@
 ---
 id: MUS-13
 title: Compteur d'année « DeLorean + réveil » (bonus visuel)
-status: in_progress
+status: done
 priority: P2
 track: MUS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [MUS-01]
 files: [resources/js/components/year-counter]
 owner: gabriel
 claimed_at: 2026-12-04 05:14
-done_at:
+done_at: 2026-12-04 05:14
 ---
 
 ## Contexte
@@ -32,3 +32,4 @@ design.md §6.1 décrit un compteur d'année en haut à gauche. L'équipe a remp
 - 2026-12-04 05:14 — débloquée par gabriel — Décision (gabriel) : bonus abandonné. design.md § 6.2 l'a retiré, le menu MUS-07 suffit, et un compteur « DeLorean » imiterait un accessoire de film (originalité, design.md § 10.1).
 - 2026-12-04 05:14 — libérée par gabriel — Abandonnée, voir note précédente.
 - 2026-12-04 05:14 — prise par gabriel
+- 2026-12-04 05:14 — terminée par gabriel — Abandonnée sur décision humaine (pas de compteur DeLorean) : rien à coder.
