@@ -1,7 +1,7 @@
 ---
 id: MAS-05
 title: Finale 2046 : l'IA prend le contrôle, puis l'Humanité reprend la main
-status: in_progress
+status: done
 priority: P0
 track: MAS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [MAS-03, MUS-01, CNT-05]
 files: [resources/js/components/finale]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 04:31
-done_at:
+done_at: 2026-12-04 04:34
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Le climax voulu (« en 2046 l'IA prend le contrôle et c'est l'apocalypse »), c
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:31 — prise par gabriel-claude-2
+- 2026-12-04 04:34 — terminée par gabriel-claude-2 (HEAD 3fecb04) — components/finale : <dialog> natif déclenché 0,9 s après l'arrivée en 2046 (une fois par session, sessionStorage kairo:finale), émet finale:start/finale:end. Alerte + discours (lines.json finale.takeover), 3 questions (réponses tolérantes aux accents/articles, answers.ts), indice, réponse donnée après 2 erreurs, Pacte (resolution) puis router.visit /annee/2026. Échap/Passer à tout moment, focus géré, muette = consigne neutre sans discours, aucune animation propre. Salle derrière virée au rouge via html[data-finale] #contenu (filtre statique). Reste : étiquette et cadran « réécrits par Kairo » (design § 6.6) à faire par MUS-07 en lisant html[data-finale]. Vérifié au clavier dans le navigateur.
