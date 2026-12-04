@@ -1,14 +1,14 @@
 ---
 id: SHP-11
 title: Rendu Decathlon : niveaux atteints et parcours jury dans le README, vérif en prod
-status: todo
+status: in_progress
 priority: P1
 track: SHP
 assignee: agent
 deps: [SHP-01, SHP-06, SHP-07]
 files: [README.md]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-3
+claimed_at: 2026-12-04 06:37
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Prépare HUM-05 (rendu avant 8h01).
 
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:37 — prise par gabriel-claude-shp-3
