@@ -1,14 +1,14 @@
 ---
 id: FND-01
 title: Contrat de contenu : eras.json + ExhibitRepository + museum:check-content
-status: todo
+status: in_progress
 priority: P0
 track: FND
 assignee: agent
 deps: []
 files: [app/Museum, app/Console/Commands, resources/content/eras.json, tests/Unit/Museum, tests/Feature/Museum/CheckContentCommandTest.php, tests/Fixtures]
-owner:
-claimed_at:
+owner: mateo-antigravity-1
+claimed_at: 2026-12-04 03:25
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Toutes les vues (web Inertia ET terminal curl) lisent le contenu via ce reposito
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:25 — prise par mateo-antigravity-1
