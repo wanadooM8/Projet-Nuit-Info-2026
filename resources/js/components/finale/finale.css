@@ -1,0 +1,155 @@
+/*
+ * Finale 2046 (MAS-05) : la salle « détournée » par Kairo (design.md § 6.6).
+ * Style sticker (§ 6) : crème, contour #2b2233 épais, ombre dure sans flou.
+ * Rouge de prise de contrôle : le sable corrompu de Kairo (ART-05).
+ */
+
+.finale {
+    --finale-ink: #2b2233;
+    --finale-cream: #fbf6ea;
+    --finale-red: #d1342f;
+
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    background: transparent;
+    color: var(--finale-ink);
+}
+
+.finale::backdrop {
+    background: rgb(43 34 51 / 0.78);
+}
+
+/* La salle derrière vire au rouge pendant la prise de contrôle (statique : aucun flash). */
+html[data-finale] #contenu {
+    filter: sepia(0.7) hue-rotate(-25deg) saturate(2.2);
+}
+
+.finale-panel {
+    border: 3px solid var(--finale-ink);
+    border-radius: 0.5rem;
+    background: var(--finale-cream);
+    box-shadow: 6px 6px 0 var(--finale-ink);
+}
+
+.finale-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 3px solid var(--finale-ink);
+    background: var(--finale-red);
+    color: #ffffff;
+}
+
+.finale-head h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.finale-body {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.finale-kairo {
+    flex: none;
+    padding-top: 0.25rem;
+}
+
+.finale-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.finale-alert {
+    font-weight: 600;
+}
+
+.finale-count {
+    font-size: 0.875rem;
+}
+
+.finale-question {
+    display: block;
+    font-weight: 600;
+}
+
+.finale-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 3px solid var(--finale-ink);
+    border-radius: 0.375rem;
+    background: #ffffff;
+    color: var(--finale-ink);
+    font: inherit;
+}
+
+.finale-input:disabled {
+    background: var(--finale-cream);
+}
+
+.finale-hint {
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid #e9c46a;
+    background: #ffffff;
+}
+
+.finale-feedback:empty {
+    display: none;
+}
+
+.finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.finale-btn {
+    padding: 0.4rem 1rem;
+    border: 3px solid var(--finale-ink);
+    border-radius: 999px;
+    background: #e9c46a;
+    color: var(--finale-ink);
+    font-weight: 600;
+    box-shadow: 2px 2px 0 var(--finale-ink);
+    cursor: pointer;
+}
+
+.finale-btn-quiet {
+    background: var(--finale-cream);
+}
+
+.finale-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.finale-btn:focus-visible,
+.finale-input:focus-visible {
+    outline: 3px solid var(--finale-ink);
+    outline-offset: 3px;
+}
+
+.finale-head .finale-btn:focus-visible {
+    outline-color: #ffffff;
+}
+
+@media (max-width: 30rem) {
+    .finale-kairo {
+        display: none;
+    }
+}
