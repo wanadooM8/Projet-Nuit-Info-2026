@@ -1,14 +1,14 @@
 ---
 id: MAS-04
 title: Mascotte réellement utile (≥ 3 aides concrètes)
-status: todo
+status: in_progress
 priority: P1
 track: MAS
 assignee: agent
 deps: [MAS-02, MUS-01]
 files: [resources/js/features/mascot/help.ts]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:54
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Critère CESI « aide réellement utile » : au moins une intervention apporte u
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:54 — prise par gabriel-claude-2
