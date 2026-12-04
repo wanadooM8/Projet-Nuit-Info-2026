@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Museum\ExhibitRepository;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(ExhibitRepository::class, static fn (): ExhibitRepository => new ExhibitRepository);
     }
 
     /**

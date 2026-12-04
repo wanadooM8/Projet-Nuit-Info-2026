@@ -1,0 +1,21 @@
+{
+    "year": 2026,
+    "slug": "fixture-2026",
+    "title": "Objet de test 2026",
+    "kind": "present",
+    "category": "ia",
+    "emoji": "⏳",
+    "tagline": "Le point de départ du voyage.",
+    "summary": "Résumé de test pour la fiche 2026.",
+    "body": ["Paragraphe de test pour 2026."],
+    "did_you_know": "Anecdote 2026.",
+    "people": [],
+    "place": "France",
+    "sources": [],
+    "image_alt": "Description alternative 2026.",
+    "ascii": [" [⏳] ", " 2026 "],
+    "mascot": {
+        "comment": "Bienvenue en 2026.",
+        "bluff": ""
+    }
+}

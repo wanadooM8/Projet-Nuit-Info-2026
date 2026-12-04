@@ -1,0 +1,26 @@
+{
+    "year": 2012,
+    "slug": "fixture-2012",
+    "title": "Objet de test 2012",
+    "kind": "real",
+    "category": "sante",
+    "emoji": "🧬",
+    "tagline": "Une phrase de test pour la plaque.",
+    "summary": "Résumé de test pour la fiche 2012.",
+    "body": ["Paragraphe de test 1.", "Paragraphe de test 2."],
+    "did_you_know": "Anecdote de test.",
+    "people": ["Chercheuse A", "Chercheuse B"],
+    "place": "Laboratoire de test",
+    "sources": [
+        {
+            "label": "Source de test",
+            "url": "https://example.com/source"
+        }
+    ],
+    "image_alt": "Description alternative de test.",
+    "ascii": ["  \\/  ", " /\\/\\ "],
+    "mascot": {
+        "comment": "Réplique de test pour 2012.",
+        "bluff": "Bluff de test pour 2012."
+    }
+}
