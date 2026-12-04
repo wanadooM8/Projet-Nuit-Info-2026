@@ -1,14 +1,14 @@
 ---
 id: GRN-01
 title: GreenSkill : skill « greenskill-analyser » (défi Salvia)
-status: todo
+status: in_progress
 priority: P2
 track: GRN
 assignee: agent
 deps: []
 files: [.claude/skills/greenskill-analyser, .agents/skills/greenskill-analyser]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 05:04
 done_at:
 ---
 
@@ -30,3 +30,4 @@ Livrable : un skill Claude qui détecte ET corrige les structures de code sur-co
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 05:04 — prise par gabriel-claude-2
