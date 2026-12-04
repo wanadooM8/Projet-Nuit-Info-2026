@@ -1,14 +1,14 @@
 ---
 id: TRM-26
 title: Live 4/8 : vote ♥ et présence des visiteurs en direct
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-24]
 files: [app/Http/Controllers/Live/VoteController.php, app/Terminal/Live/Presence.php, app/Museum/VoteRecorder.php, app/Http/Controllers/Museum/VoteController.php, tests/Feature/Live/LiveVoteTest.php, tests/Feature/Live/LivePresenceTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 07:08
 done_at:
 ---
 
@@ -22,3 +22,4 @@ Spec : docs/superpowers/specs/2026-12-04-curl-live-design.md (à lire en entier 
 
 ## Journal
 - 2026-12-04 06:05 — créée par ethan-claude-1
+- 2026-12-04 07:08 — prise par gabriel-claude-curl-3
