@@ -1,14 +1,14 @@
 ---
 id: GRN-02
 title: Passer GreenSkill sur le projet + rapport avant/après
-status: todo
+status: in_progress
 priority: P2
 track: GRN
 assignee: agent
 deps: [GRN-01, MUS-01, MUS-03]
 files: []
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 05:08
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Démontrer le skill sur le code réel (exigence du défi).
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 05:08 — prise par gabriel-claude-2
