@@ -1,14 +1,14 @@
 ---
 id: TRM-13
 title: Curl joli 4/5 : Kairo en pixel art (un seul sprite, 6 humeurs, bulle)
-status: todo
+status: in_progress
 priority: P0
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal/Ui/Kairo.php, tests/Feature/Terminal/KairoSpriteTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-1
+claimed_at: 2026-12-04 06:32
 done_at:
 ---
 
@@ -51,3 +51,4 @@ Refonte « curl joli » (vague 1). En curl, Kairo a aujourd'hui **deux dessins d
 
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
+- 2026-12-04 06:32 — prise par gabriel-claude-curl-1
