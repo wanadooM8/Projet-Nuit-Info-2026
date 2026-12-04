@@ -1,0 +1,168 @@
+/*
+ * Thèmes des 4 époques (FND-03) — design.md § 5, § 6 et maquette docs/maquettes/les-4-salles.png.
+ *
+ * La racine de l'app porte `data-era="1…4"` (SPEC.md § 4) : tout élément en dessous lit les
+ * jetons `--era-*` de l'époque courante. Un élément qui porte lui-même `data-era` (podium, pièce
+ * du décor) reçoit les jetons de SA propre époque.
+ *
+ * Jetons (CSS)              Tailwind (@theme)        Rôle
+ * --era-color               bg-era / text-era        couleur d'époque (bandeau, quart du cadran)
+ * --era-on-color            text-era-on              texte posé sur --era-color
+ * --era-strong              text-era-strong          couleur d'époque lisible sur crème (≥ 4,5:1)
+ * --era-wall                bg-era-wall              mur du fond
+ * --era-wall-pattern        —                        motif du mur (background-image)
+ * --era-side                bg-era-side              murs latéraux
+ * --era-ceiling             bg-era-ceiling           plafond
+ * --era-floor               bg-era-floor             sol
+ * --era-panel               bg-era-panel             lambris, panneaux, caissons
+ * --era-accent              text-era-accent…         néon / plante (décor, jamais du texte courant)
+ * --era-accent-2            …-era-accent-2           second accent (néon rose en époque 2)
+ * --era-pod-top / -body     bg-era-pod-top…          dessus et corps du podium
+ * --era-light               —                        faisceau de lumière sur le podium
+ * --era-plaque              bg-era-plaque            plaque du podium (laiton, cyan, crème)
+ * --era-plaque-text         text-era-plaque-text     texte de la plaque
+ * --era-text                text-era-text            texte posé directement sur le décor
+ * --era-bubble-border       border-era-bubble        contour de la bulle de Kairo (cyan en époque 2)
+ *
+ * Constantes d'interface (style sticker, § 6) : --ink #2b2233 (contours, texte) et
+ * --cream #fbf6ea (fonds), exposées en `ink` et `cream`.
+ *
+ * Contrastes WCAG mesurés (texte / fond) — tous ≥ 4,5:1 (AA texte normal) :
+ *   commun     ink / crème 14,12 · plaque crème 14,12 · plaque laiton 9,11 · plaque cyan 9,39
+ *   époque 1   bandeau blanc / prune 7,00   · décor crème / mur 9,04    · prune / crème 6,49
+ *   époque 2   bandeau cyan / nuit 9,99     · décor blanc / mur 10,59   · nuit / crème 12,29
+ *   époque 3   bandeau blanc / terre 4,98   · décor ink / baie 11,40    · terre / crème 4,62
+ *   époque 4   bandeau blanc / vert 5,25    · décor ink / mur 12,59     · vert / crème 4,86
+ *
+ * Corruption (fin d'époque 4, finale 2046) : `--glitch` de 0 à 1, posé par la mascotte ou la
+ * finale sur n'importe quel conteneur, et la classe `.era-glitch` qui le rend visible.
+ */
+
+:root {
+    --ink: #2b2233;
+    --cream: #fbf6ea;
+    --glitch: 0;
+}
+
+[data-era='1'] {
+    --era-color: #8e3b6e;
+    --era-on-color: #ffffff;
+    --era-strong: #8e3b6e;
+    --era-wall: #6b2d5c;
+    --era-wall-pattern: radial-gradient(circle, #8e3b6e 38%, transparent 40%);
+    --era-side: #d9702f;
+    --era-ceiling: #f2e6c9;
+    --era-floor: #c9a27a;
+    --era-panel: #a8743f;
+    --era-accent: #e9a23b;
+    --era-accent-2: #e9a23b;
+    --era-pod-top: #d9a56b;
+    --era-pod-body: #b9824f;
+    --era-light: #fff1c9;
+    --era-plaque: #e9c46a;
+    --era-plaque-text: #2b2233;
+    --era-text: #fbf6ea;
+    --era-bubble-border: #2b2233;
+}
+
+[data-era='2'] {
+    --era-color: #1c1a4a;
+    --era-on-color: #3fe0e0;
+    --era-strong: #2a2470;
+    --era-wall: #3a2f8f;
+    --era-wall-pattern: linear-gradient(
+        90deg,
+        transparent 46%,
+        #3fe0e0 46% 48%,
+        transparent 48%
+    );
+    --era-side: #2a2470;
+    --era-ceiling: #1c1a4a;
+    --era-floor: #1c1a4a;
+    --era-panel: #231f5c;
+    --era-accent: #3fe0e0;
+    --era-accent-2: #ff4fa0;
+    --era-pod-top: #2a2470;
+    --era-pod-body: #1c1a4a;
+    --era-light: #3fe0e0;
+    --era-plaque: #3fe0e0;
+    --era-plaque-text: #2b2233;
+    --era-text: #ffffff;
+    --era-bubble-border: #3fe0e0;
+}
+
+[data-era='3'] {
+    --era-color: #b4532f;
+    --era-on-color: #ffffff;
+    --era-strong: #b4532f;
+    --era-wall: #bfe6ea;
+    --era-wall-pattern: linear-gradient(
+        90deg,
+        transparent 48%,
+        #8a5a2b 48% 52%,
+        transparent 52%
+    );
+    --era-side: #c8643a;
+    --era-ceiling: #e8c9a0;
+    --era-floor: #d9a86a;
+    --era-panel: #8a5a2b;
+    --era-accent: #4f9a3e;
+    --era-accent-2: #f2c94c;
+    --era-pod-top: #d9703f;
+    --era-pod-body: #b4532f;
+    --era-light: #fff4d6;
+    --era-plaque: #fbf6ea;
+    --era-plaque-text: #2b2233;
+    --era-text: #2b2233;
+    --era-bubble-border: #2b2233;
+}
+
+[data-era='4'] {
+    --era-color: #2f7a4a;
+    --era-on-color: #ffffff;
+    --era-strong: #2f7a4a;
+    --era-wall: #efe9dc;
+    --era-wall-pattern: none;
+    --era-side: #e6dfcf;
+    --era-ceiling: #efe9dc;
+    --era-floor: #d9a86a;
+    --era-panel: #d9d2c0;
+    --era-accent: #4a8a3c;
+    --era-accent-2: #e9c46a;
+    --era-pod-top: #fbf6ea;
+    --era-pod-body: #efe9dc;
+    --era-light: #fff8e1;
+    --era-plaque: #e9c46a;
+    --era-plaque-text: #2b2233;
+    --era-text: #2b2233;
+    --era-bubble-border: #2b2233;
+}
+
+/*
+ * Corruption de la salle : décalage de teinte et léger tremblement proportionnels à --glitch.
+ * Deux positions par 1,2 s (≈ 1,7 changement/s, sous le seuil de 3 flashs/s) ; rien ne bouge
+ * avec prefers-reduced-motion, seule la teinte reste.
+ */
+.era-glitch {
+    filter: hue-rotate(calc(var(--glitch) * 140deg))
+        saturate(calc(1 + var(--glitch) * 0.6));
+    animation: era-glitch-shift 1.2s steps(1, end) infinite;
+}
+
+@keyframes era-glitch-shift {
+    0% {
+        transform: none;
+    }
+    50% {
+        transform: translate(
+            calc(var(--glitch) * 0.4vmin),
+            calc(var(--glitch) * -0.2vmin)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .era-glitch {
+        animation: none;
+    }
+}

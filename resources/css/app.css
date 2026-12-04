@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './eras.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -8,6 +9,28 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+}
+
+/* Jetons d'époque (eras.css) exposés en utilitaires : bg-era-wall, text-era-accent… */
+@theme inline {
+    --color-ink: var(--ink);
+    --color-cream: var(--cream);
+    --color-era: var(--era-color);
+    --color-era-on: var(--era-on-color);
+    --color-era-strong: var(--era-strong);
+    --color-era-wall: var(--era-wall);
+    --color-era-side: var(--era-side);
+    --color-era-ceiling: var(--era-ceiling);
+    --color-era-floor: var(--era-floor);
+    --color-era-panel: var(--era-panel);
+    --color-era-accent: var(--era-accent);
+    --color-era-accent-2: var(--era-accent-2);
+    --color-era-pod-top: var(--era-pod-top);
+    --color-era-pod-body: var(--era-pod-body);
+    --color-era-plaque: var(--era-plaque);
+    --color-era-plaque-text: var(--era-plaque-text);
+    --color-era-text: var(--era-text);
+    --color-era-bubble: var(--era-bubble-border);
 }
 
 @keyframes kairo-pop {
