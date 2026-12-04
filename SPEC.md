@@ -168,6 +168,7 @@ facultatif rangé dans le menu (MUS-13).
 | `resources/content/eras.json`                                  | les 4 époques + table de malice                                                                     | FND-01       |
 | `resources/content/exhibits/era-{1..4}/{year}.json`            | une fiche par année                                                                                 | CNT-01…04    |
 | `resources/content/mascot/lines.json`                          | répliques de la mascotte                                                                            | CNT-05       |
+| `resources/content/mascot/brain.json`                          | phrases du « cerveau » de Kairo : bluffs, intros débutant/expert, glossaire, règles de tri des avis | CAS-04       |
 | `resources/content/shop/`                                      | catalogue de la boutique                                                                            | CNT-06       |
 | `public/images/exhibits/era-{n}/{year}.svg`                    | illustration de l'objet (chemin par convention ; repli : l'emoji de la fiche)                       | ART-01…04    |
 | `app/Museum/`                                                  | `Era`, `Exhibit`, `ExhibitRepository`                                                               | FND-01       |
@@ -334,6 +335,14 @@ bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de s
   `resources/content`), selon l'objet, l'année, le niveau de malice et, pour la boutique, le niveau
   débutant ↔ expert. Le choix est **déterministe** (même entrée, même sortie), donc facile à tester.
 - Le tri des avis (`rankReviews`) se fait par règles simples (mots-clés, longueur, note), sans IA.
+- API (`App\Ai\MascotBrain`, résolu par le conteneur ; niveaux `MascotBrain::LEVELS` = `beginner` | `expert`,
+  sinon `InvalidArgumentException`) :
+    - `bluffAbout(Exhibit): string` — le `mascot.bluff` de la fiche s'il existe, sinon un modèle de `brain.json`
+      au ton de la malice de l'année (`{title}`, `{year}`, `{other_year}` = une date volontairement fausse) ;
+    - `explainFor(string $level, string $text): string` — intro du niveau + texte ; en `beginner`, chaque terme
+      du glossaire est expliqué entre parenthèses à sa première apparition ;
+    - `rankReviews(list<array> $reviews, string $level): list<array>` — avis triés (tri stable) ; champs lus :
+      `rating` (0–5, défaut 3) et `text` (ou `body`, `comment`) ; les autres champs sont rendus tels quels.
 
 ## 10. Décisions (HUM-01, HUM-03, HUM-04, HUM-06 — 4 décembre 2026)
 

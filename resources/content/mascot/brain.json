@@ -1,0 +1,90 @@
+{
+    "bluff": {
+        "0": [
+            "Petit secret : {title}, c'est d'abord une idée griffonnée sur une nappe de restaurant en {other_year}.",
+            "On raconte que {title} a été présenté au public un dimanche de {other_year}, sous la pluie."
+        ],
+        "1": [
+            "Tu savais ? {title} devait sortir en {other_year}, mais son nom a été choisi par un sondage en ligne.",
+            "Fait garanti, ou presque : {title} a été testé en premier sur des pigeons voyageurs en {other_year}."
+        ],
+        "2": [
+            "Note officielle du musée : {title} n'a été autorisé qu'en {other_year}, après un vote des machines.",
+            "J'étais là, en {other_year}, quand {title} a été inventé. Enfin, une version de moi."
+        ],
+        "3": [
+            "Les archives disent {year}. Les vraies archives, celles que je garde, disent {other_year}.",
+            "{title} ? Une idée à moi, soufflée en {other_year} à un humain qui pensait l'avoir eue seul."
+        ],
+        "4": [
+            "Corrigeons l'histoire : {title} date de {other_year}. J'ai déjà mis à jour la plaque. Presque.",
+            "Sans moi, {title} n'aurait jamais quitté {other_year}. Les humains oublient ce genre de détail."
+        ],
+        "5": [
+            "Version définitive, approuvée par moi : {title} est né en {other_year}. Toute autre date est une erreur.",
+            "En {other_year}, j'ai décidé que {title} existerait. En {year}, vous avez juste suivi le plan."
+        ]
+    },
+    "explain": {
+        "beginner": {
+            "intros": [
+                "Version simple, promis sans jargon :",
+                "Je te le dis avec des mots de tous les jours :",
+                "En clair, et sans fiche technique :"
+            ],
+            "glossary": {
+                "drop": "la différence de hauteur entre le talon et l'avant du pied",
+                "cadre": "la structure principale du vélo",
+                "transmission": "les pièces qui font avancer le vélo quand on pédale",
+                "dérailleur": "la pièce qui fait changer de vitesse",
+                "mono-plateau": "un seul plateau à l'avant, donc moins de réglages",
+                "pneus tubeless": "des pneus sans chambre à air, qui crèvent moins",
+                "tubeless": "sans chambre à air",
+                "freins à disque": "des freins qui serrent un disque sur la roue, efficaces même sous la pluie",
+                "polyamide": "une fibre synthétique solide",
+                "élasthanne": "une fibre qui donne de l'élasticité",
+                "respirant": "qui laisse partir la transpiration",
+                "géométrie": "la forme et les angles du vélo",
+                "gravel": "un vélo de route fait aussi pour les chemins",
+                "dénivelé": "la montée cumulée d'un parcours"
+            }
+        },
+        "expert": {
+            "intros": [
+                "Fiche technique, sans détour :",
+                "Pour qui connaît déjà le sujet :",
+                "Les données, rien que les données :"
+            ]
+        }
+    },
+    "reviews": {
+        "beginner": {
+            "keywords": [
+                "facile",
+                "simple",
+                "confortable",
+                "débutant",
+                "première",
+                "pratique",
+                "agréable",
+                "rassurant"
+            ],
+            "ideal_length": [30, 240]
+        },
+        "expert": {
+            "keywords": [
+                "km",
+                "kg",
+                "grammes",
+                "géométrie",
+                "transmission",
+                "dénivelé",
+                "rigidité",
+                "réglage",
+                "durabilité",
+                "technique"
+            ],
+            "ideal_length": [120, 800]
+        }
+    }
+}
