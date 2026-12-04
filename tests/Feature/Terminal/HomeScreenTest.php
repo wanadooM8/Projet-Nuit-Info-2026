@@ -33,7 +33,7 @@ class HomeScreenTest extends TestCase
             $this->assertStringContainsString(Commands::curl($command), $content);
         }
 
-        $this->assertStringNotContainsString('/boutique', $content, 'La boutique n\'a pas encore d\'écran terminal.');
+        $this->assertStringContainsString('/boutique', $content, 'La boutique a son écran terminal (TRM-07) : elle est sur l\'accueil.');
     }
 
     public function test_help_explains_every_available_command(): void

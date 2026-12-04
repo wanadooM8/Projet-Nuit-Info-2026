@@ -83,11 +83,13 @@ class TerminalEngineTest extends TestCase
 
     public function test_route_without_screen_gets_the_unavailable_screen(): void
     {
-        // La boutique n'a pas encore d'écran terminal (TRM-07).
-        $this->assertTerminalScreen($this->getTerminal('/boutique?nocolor'))
+        Route::get('/salle-sans-ecran', static fn (): string => 'page web')->name('test.sans-ecran');
+        app('router')->getRoutes()->refreshNameLookups();
+
+        $this->assertTerminalScreen($this->getTerminal('/salle-sans-ecran?nocolor'))
             ->assertOk()
             ->assertSee('Pas encore disponible en terminal')
-            ->assertSee('/boutique')
+            ->assertSee('/salle-sans-ecran')
             ->assertSee('Kairo · serviable')
             ->assertSee('/aide');
     }
