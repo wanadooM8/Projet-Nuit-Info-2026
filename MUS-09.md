@@ -1,14 +1,14 @@
 ---
 id: MUS-09
 title: Votes ♥ par objet (état partagé web + terminal)
-status: todo
+status: in_progress
 priority: P0
 track: MUS
 assignee: agent
 deps: [FND-01, FND-02]
 files: [database/migrations, app/Models/ExhibitVote.php, app/Http/Controllers/Museum/VoteController.php, resources/js/components/vote-button, tests/Feature/Museum/VoteTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-1
+claimed_at: 2026-12-04 03:46
 done_at:
 ---
 
@@ -28,3 +28,4 @@ L'action qui modifie l'état pour le palier « interaction » du défi curl (6 p
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:46 — prise par gabriel-claude-1
