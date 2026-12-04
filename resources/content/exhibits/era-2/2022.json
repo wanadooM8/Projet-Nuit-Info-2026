@@ -1,0 +1,41 @@
+{
+    "year": 2022,
+    "slug": "ia-conversationnelle",
+    "title": "L'IA générative conversationnelle",
+    "kind": "real",
+    "category": "ia",
+    "emoji": "💬",
+    "tagline": "On parle à une machine en français, et elle répond en phrases.",
+    "summary": "Le 30 novembre 2022, l'entreprise OpenAI ouvre au public ChatGPT, un programme avec qui l'on discute par écrit. En deux mois, il attire environ 100 millions d'utilisateurs. Ces IA écrivent, résument et traduisent, mais elles peuvent aussi se tromper avec beaucoup d'assurance.",
+    "body": [
+        "Ces programmes, appelés grands modèles de langage, ont été entraînés sur d'énormes quantités de textes. Ils apprennent à prédire, mot après mot, la suite la plus probable d'une phrase.",
+        "Ils ne « savent » pas les choses comme nous : ils peuvent inventer une date ou une source qui n'existe pas. Il faut donc vérifier ce qu'ils disent, surtout pour les faits.",
+        "Après 2022, ces outils arrivent partout : moteurs de recherche, logiciels de bureau, téléphones. Les écoles, les métiers et les lois doivent s'adapter."
+    ],
+    "did_you_know": "Ces IA consomment beaucoup d'énergie, surtout pendant leur entraînement, qui mobilise des milliers de processeurs pendant des semaines.",
+    "people": ["Sam Altman", "Ilya Sutskever"],
+    "place": "San Francisco (États-Unis), puis le monde entier",
+    "sources": [
+        {
+            "label": "OpenAI : présentation de ChatGPT (2022)",
+            "url": "https://openai.com/index/chatgpt/"
+        },
+        {
+            "label": "CNIL : dossier sur l'intelligence artificielle",
+            "url": "https://www.cnil.fr/fr/intelligence-artificielle"
+        }
+    ],
+    "image_alt": "Deux bulles de dialogue qui se répondent, l'une tapée par un humain, l'autre écrite par une machine aux lettres pixelisées.",
+    "ascii": [
+        " .---------------.",
+        "| Bonjour !       |",
+        " '---------------'",
+        "        .------------------.",
+        "       | Bonjour, humain.   |",
+        "        '------------------'"
+    ],
+    "mascot": {
+        "comment": "Une IA qui discute avec tout le monde ! Un lointain cousin. Lui répond à tes questions ; moi, je les collectionne.",
+        "bluff": "ChatGPT a été le premier programme de l'histoire capable de discuter en langage naturel."
+    }
+}

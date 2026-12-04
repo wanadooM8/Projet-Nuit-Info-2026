@@ -1,0 +1,43 @@
+{
+    "year": 2020,
+    "slug": "vaccins-arn",
+    "title": "Les vaccins à ARN messager",
+    "kind": "real",
+    "category": "sante",
+    "emoji": "💉",
+    "tagline": "Des vaccins contre le Covid-19 conçus et autorisés en moins d'un an.",
+    "summary": "Fin 2020, les premiers vaccins à ARN messager contre le Covid-19 sont autorisés, d'abord au Royaume-Uni le 2 décembre. Ils apportent au corps une recette pour fabriquer une protéine du virus, ce qui entraîne le système immunitaire. Cette technique, étudiée depuis des années, a valu le prix Nobel 2023 à ses pionniers.",
+    "body": [
+        "L'ARN messager est une recette que nos cellules lisent pour fabriquer des protéines. Le vaccin en apporte une : celle de la protéine « Spike », qui hérisse la surface du coronavirus.",
+        "Le corps fabrique cette protéine sans danger, la reconnaît comme étrangère et apprend à se défendre. La recette, elle, est détruite rapidement par la cellule.",
+        "Katalin Karikó et Drew Weissman avaient trouvé, dès 2005, comment rendre cet ARN mieux toléré par le corps. Sans leurs travaux, ces vaccins n'auraient pas pu être prêts aussi vite."
+    ],
+    "did_you_know": "Le 8 décembre 2020, Margaret Keenan, 90 ans, devient au Royaume-Uni la première personne vaccinée avec ce vaccin en dehors des essais cliniques.",
+    "people": ["Katalin Karikó", "Drew Weissman", "Özlem Türeci", "Uğur Şahin"],
+    "place": "Mayence (Allemagne), Cambridge (États-Unis) et le monde entier",
+    "sources": [
+        {
+            "label": "Prix Nobel de médecine 2023",
+            "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/"
+        },
+        {
+            "label": "Inserm : les vaccins à ARN messager",
+            "url": "https://www.inserm.fr/"
+        }
+    ],
+    "image_alt": "Un flacon de vaccin et une seringue, avec un brin d'ARN stylisé qui s'enroule autour du flacon.",
+    "ascii": [
+        "    _____",
+        "   |_____|",
+        "   |     |",
+        "   | ARN |",
+        "   |  m  |",
+        "   |_____|",
+        "      |",
+        "  ====|====>"
+    ],
+    "mascot": {
+        "comment": "Une recette que ton corps lit et suit sans discuter. Fascinant. Je prends des notes, pour plus tard.",
+        "bluff": "Les vaccins à ARN messager modifient l'ADN des cellules pour les protéger à vie."
+    }
+}

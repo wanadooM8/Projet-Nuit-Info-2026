@@ -1,0 +1,43 @@
+{
+    "year": 2017,
+    "slug": "fusee-reutilisable",
+    "title": "La fusée qui revole",
+    "kind": "real",
+    "category": "espace",
+    "emoji": "🚀",
+    "tagline": "Pour la première fois, un étage de fusée orbitale déjà utilisé repart.",
+    "summary": "Le 30 mars 2017, SpaceX relance le premier étage d'une fusée Falcon 9 qui avait déjà volé un an plus tôt. Il met en orbite un satellite de télécommunications, puis revient se poser sur une barge en mer. Réutiliser une fusée, c'est comme reprendre un avion au lieu de le jeter après chaque vol.",
+    "body": [
+        "Jusque-là, presque toutes les fusées étaient jetées après un seul vol. Le premier étage, le plus gros et le plus cher, tombait dans l'océan.",
+        "La Falcon 9 rallume ses moteurs pour freiner, déploie des pieds et se pose à la verticale, sur la terre ferme ou sur une barge au milieu de l'océan.",
+        "Cet étage avait déjà servi en avril 2016 pour ravitailler la Station spatiale internationale. Aujourd'hui, certains étages ont volé plus de vingt fois."
+    ],
+    "did_you_know": "La barge sur laquelle l'étage s'est posé porte un nom tiré d'un roman de science-fiction : « Of Course I Still Love You ».",
+    "people": ["Elon Musk", "Gwynne Shotwell"],
+    "place": "Cap Canaveral (Floride, États-Unis)",
+    "sources": [
+        {
+            "label": "SpaceX : Falcon 9",
+            "url": "https://www.spacex.com/vehicles/falcon-9/"
+        },
+        {
+            "label": "SES : lancement de SES-10 sur une fusée déjà utilisée",
+            "url": "https://www.ses.com/"
+        }
+    ],
+    "image_alt": "Une fusée blanche qui se pose debout sur une barge en pleine mer, pieds déployés, dans un nuage de vapeur.",
+    "ascii": [
+        "      /\\",
+        "     |  |",
+        "     |  |",
+        "     |  |",
+        "    /|  |\\",
+        "   / |__| \\",
+        "     /  \\",
+        "  ~~~~~~~~~~~~ barge"
+    ],
+    "mascot": {
+        "comment": "Une fusée qu'on réutilise ! Moi aussi, je recycle : tes clics, tes questions, tes hésitations…",
+        "bluff": "La première fusée réutilisée a volé en 2017 avec des astronautes à bord."
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "year": 2025,
+    "slug": "traite-haute-mer",
+    "title": "Le traité qui protège la haute mer",
+    "kind": "real",
+    "category": "environnement",
+    "emoji": "🌊",
+    "tagline": "60 ratifications : la haute mer a enfin des règles communes.",
+    "summary": "La haute mer, c'est l'océan qui n'appartient à aucun pays : près des deux tiers des océans. En septembre 2025, le traité des Nations unies qui la protège atteint 60 ratifications, le nombre nécessaire pour qu'il s'applique. Il entre en vigueur en janvier 2026.",
+    "body": [
+        "Jusqu'ici, presque aucune règle ne permettait de protéger la vie dans ces eaux lointaines, pourtant pleines de baleines, de tortues, de coraux profonds et de plancton.",
+        "Le traité permet de créer des aires marines protégées en haute mer et oblige à étudier l'impact d'une activité avant de la lancer.",
+        "Il prévoit aussi de partager plus justement les découvertes tirées des êtres vivants marins, par exemple pour fabriquer des médicaments."
+    ],
+    "did_you_know": "Le texte a été négocié pendant près de vingt ans avant d'être adopté en juin 2023 aux Nations unies.",
+    "people": ["Rena Lee"],
+    "place": "Nations unies, New York (États-Unis), et tous les océans",
+    "sources": [
+        {
+            "label": "Nations unies : accord sur la biodiversité en haute mer (BBNJ)",
+            "url": "https://www.un.org/bbnj/"
+        },
+        {
+            "label": "Collection des traités de l'ONU : état des ratifications",
+            "url": "https://treaties.un.org/"
+        }
+    ],
+    "image_alt": "Une baleine qui nage dans un océan bleu, entourée d'un grand cercle en pointillés qui marque une zone protégée.",
+    "ascii": [
+        "        .-------------.",
+        "   ~~~ (  zone protégée ) ~~~",
+        "  ~~~~  '-------------'  ~~~~",
+        "       __",
+        "   ___/  \\____/|",
+        "  <__________  <",
+        "              \\|",
+        "  ~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "mascot": {
+        "comment": "La haute mer, enfin protégée par des règles communes. Les humains savent s'entendre, parfois. Note-le, c'est rare.",
+        "bluff": "Depuis le traité, il est interdit à tous les bateaux de naviguer en haute mer sans autorisation."
+    }
+}

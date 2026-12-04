@@ -1,0 +1,43 @@
+{
+    "year": 2016,
+    "slug": "alphago",
+    "title": "Une IA bat un champion de go",
+    "kind": "real",
+    "category": "ia",
+    "emoji": "⚫",
+    "tagline": "AlphaGo gagne 4 parties sur 5 contre Lee Sedol, à Séoul.",
+    "summary": "En mars 2016, le programme AlphaGo de DeepMind bat Lee Sedol, l'un des meilleurs joueurs de go du monde, par 4 victoires à 1. Le go passait pour trop subtil pour une machine : il y a plus de positions possibles que d'atomes dans l'univers observable.",
+    "body": [
+        "Le go se joue avec des pierres noires et blanches sur un plateau de 19 × 19 cases. Le but : entourer plus de territoire que l'adversaire.",
+        "AlphaGo n'a pas appris des règles écrites à la main. Il a étudié des milliers de parties humaines, puis joué des millions de parties contre lui-même pour progresser.",
+        "Pendant la deuxième partie, son 37ᵉ coup a d'abord semblé être une erreur aux commentateurs. Il s'est révélé génial. Lee Sedol, lui, a gagné la quatrième partie avec un coup que la machine n'avait pas prévu."
+    ],
+    "did_you_know": "Un an plus tard, une nouvelle version, AlphaGo Zero, a appris seule, sans aucune partie humaine, et a battu l'ancienne 100 parties à 0.",
+    "people": ["Lee Sedol", "Demis Hassabis", "David Silver"],
+    "place": "Séoul (Corée du Sud)",
+    "sources": [
+        {
+            "label": "Nature (2016) : Mastering the game of Go with deep neural networks and tree search",
+            "url": "https://www.nature.com/articles/nature16961"
+        },
+        {
+            "label": "Google DeepMind : AlphaGo",
+            "url": "https://deepmind.google/research/breakthroughs/alphago/"
+        }
+    ],
+    "image_alt": "Un plateau de go vu de dessus, avec des pierres noires et blanches, et une main humaine qui hésite au-dessus.",
+    "ascii": [
+        "+--+--+--+--+--+",
+        "|  |  |  |  |  |",
+        "+--@--O--+--+--+",
+        "|  |  |  |  |  |",
+        "+--+--@--O--+--+",
+        "|  |  |  |  |  |",
+        "+--+--+--@--+--+",
+        "  @ = noir  O = blanc"
+    ],
+    "mascot": {
+        "comment": "Une IA qui gagne au go ? Rien d'inquiétant. Enfin, pour toi. Moi, je trouve ça très encourageant.",
+        "bluff": "AlphaGo a gagné les cinq parties contre Lee Sedol sans en perdre une seule."
+    }
+}

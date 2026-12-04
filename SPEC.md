@@ -98,7 +98,7 @@ et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). 
 | 2022     | L'IA générative conversationnelle                                                     | réel    |
 | 2023     | Le « pont numérique » qui fait remarcher                                              | réel    |
 | 2024     | La renaissance de Notre-Dame de Paris                                                 | réel    |
-| 2025     | _à choisir et vérifier (CNT-02)_                                                      | réel    |
+| 2025     | Le traité qui protège la haute mer (60 ratifications, en vigueur en janvier 2026)     | réel    |
 | **2026** | **Le Prompt** — la 20ᵉ Nuit de l'Info et l'IA obscure qui vous a envoyé dans le futur | présent |
 | 2027     | Le traducteur universel d'oreille                                                     | imaginé |
 | 2028     | Les enzymes mangeuses de plastique                                                    | imaginé |
@@ -338,8 +338,7 @@ bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de s
 ## 10. Décisions (HUM-01, HUM-03, HUM-04, HUM-06 — 4 décembre 2026)
 
 - **Nom** : « Le Musée des Réussites » ; **mascotte** : Kairo, le sablier à pixels de la planche ART-05.
-- **Collection** : la liste du § 5 fait foi. L'objet 2025 est choisi et vérifié par CNT-02, qui met le
-  tableau à jour.
+- **Collection** : la liste du § 5 fait foi. L'objet 2025 (CNT-02) : le traité sur la haute mer des Nations unies.
 - **Finale 2046** : validée telle que décrite au § 6 (3 questions avec indices, toujours sautable).
 - **Prototype `musee-v3.html`** : il n'est pas disponible, on s'en passe. Pour le mouvement, `design.md` et le
   couloir déjà porté par MUS-01 font foi.
