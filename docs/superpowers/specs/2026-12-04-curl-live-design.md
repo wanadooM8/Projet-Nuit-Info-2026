@@ -15,6 +15,7 @@ visite complète des 41 salles confortablement.
 ## 2. Objectifs, non-objectifs, anti-objectifs
 
 **Objectifs**
+
 - Un mode « live » lancé par `curl -sL https://projet-nuit-info.alwaysdata.net/go | sh` : écran plein
   terminal redessiné à chaque page, navigation au clavier, taille adaptée au terminal.
 - Moments forts : accueil animé, transitions entre les années, vote ♥ et présence des autres visiteurs en
@@ -23,10 +24,12 @@ visite complète des 41 salles confortablement.
   animé qui invite au mode live.
 
 **Non-objectifs**
+
 - Refaire le curl classique : c'est la série Curl joli (TRM-10 → 22), dont on réutilise les composants.
 - Un client natif, Windows PowerShell en mode live, une IA générative pour Kairo.
 
 **Anti-objectifs** (raté même si « ça marche »)
+
 - Un script long ou obscur que le jury n'ose pas exécuter. Le script doit tenir en ~120 lignes lisibles,
   commentées en français.
 - Un terminal laissé cassé après la sortie (écho coupé, curseur caché) : il faut toujours tout restaurer, y
@@ -54,12 +57,12 @@ visite complète des 41 salles confortablement.
 
 ## 4. Approches envisagées
 
-| | Approche | Pour | Contre |
-|---|---|---|---|
-| **A ✔** | **Script mince piloté par le serveur** : le script affiche ce que Laravel renvoie, et la réponse indique quelles touches mènent où | Toute la logique est en PHP (testable, réutilise `Canvas`, `Ui\*`, `Kairo`). Un nouvel écran ne change pas le script. Le script est court, donc lisible par le jury. On peut répartir le travail entre agents. | Un aller-retour réseau par touche (~100–300 ms) |
-| B | Gros script avec tout le musée embarqué | Instantané | Affichage refait en shell (fragile, non testable). Le vote et la présence imposent quand même le réseau. Un gros script fait peur. |
-| C | Script qui connaît les écrans | Un peu plus simple au départ | Chaque écran oblige à modifier le script, et les agents entrent en collision |
-| — | `curl -sNT.` (duplex, curl pur) | Aucun script | Impossible chez alwaysdata (§ 3). Écarté sur décision de l'utilisateur, sans tester un « programme utilisateur ». |
+|         | Approche                                                                                                                           | Pour                                                                                                                                                                                                           | Contre                                                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **A ✔** | **Script mince piloté par le serveur** : le script affiche ce que Laravel renvoie, et la réponse indique quelles touches mènent où | Toute la logique est en PHP (testable, réutilise `Canvas`, `Ui\*`, `Kairo`). Un nouvel écran ne change pas le script. Le script est court, donc lisible par le jury. On peut répartir le travail entre agents. | Un aller-retour réseau par touche (~100–300 ms)                                                                                    |
+| B       | Gros script avec tout le musée embarqué                                                                                            | Instantané                                                                                                                                                                                                     | Affichage refait en shell (fragile, non testable). Le vote et la présence imposent quand même le réseau. Un gros script fait peur. |
+| C       | Script qui connaît les écrans                                                                                                      | Un peu plus simple au départ                                                                                                                                                                                   | Chaque écran oblige à modifier le script, et les agents entrent en collision                                                       |
+| —       | `curl -sNT.` (duplex, curl pur)                                                                                                    | Aucun script                                                                                                                                                                                                   | Impossible chez alwaysdata (§ 3). Écarté sur décision de l'utilisateur, sans tester un « programme utilisateur ».                  |
 
 Choisie par l'utilisateur : **A**.
 
@@ -76,20 +79,20 @@ Choisie par l'utilisateur : **A**.
   réaffiche le curseur, quitte l'écran alternatif (`tput rmcup` si disponible) et supprime le dossier.
 - Taille : `stty size </dev/tty`, sinon 80×24. Elle est relue avant chaque requête (fenêtre redimensionnée).
 - Boucle :
-  1. `curl -sS -N --max-time 15 -b jar -c jar -D headers -H 'X-Musee-Cols: …' -H 'X-Musee-Lines: …'
-     [-H 'X-Musee-Calme: 1'] [-H 'X-Musee-Touche: …'] [-X POST --data-urlencode …] "$BASE$path"`.
-     Le corps est envoyé **tel quel** sur le terminal, en flux (animations).
-  2. Il lit dans `headers` `X-Musee-Keys`, `X-Musee-Input`, `X-Musee-Refresh`, `X-Musee-Etag`.
-  3. Il attend une touche en mode brut : `stty -icanon -echo min 0 time N </dev/tty`, puis
-     `dd bs=1 count=1`. Après ESC, il lit 2 octets de plus avec un délai très court : `ESC [ A/B/C/D` donne
-     up/down/right/left, et ESC seul donne `esc`.
-  4. Touche trouvée dans `X-Musee-Keys` : il appelle la cible. `QUIT` : il sort proprement.
-  5. `:` ou `/` : il passe en mode ligne, affiche le prompt `musée> ` en bas, lit une ligne et l'envoie en
-     POST `q=<ligne>` à `X-Musee-Input`.
-  6. Aucune touche avant `X-Musee-Refresh` secondes (10 par défaut) : il redemande la page courante avec
-     `-H 'X-Musee-If: <etag>'`. Le serveur répond **204** si rien n'a changé, et le script ne redessine rien.
-  7. 120 s sans aucune touche : il appelle `GET /live/au-revoir` (Kairo dit au revoir) et sort.
-  8. Erreur réseau ou statut ≥ 500 : il affiche une ligne d'erreur, et `r` réessaie ou `q` quitte.
+    1. `curl -sS -N --max-time 15 -b jar -c jar -D headers -H 'X-Musee-Cols: …' -H 'X-Musee-Lines: …'
+       [-H 'X-Musee-Calme: 1'] [-H 'X-Musee-Touche: …'] [-X POST --data-urlencode …] "$BASE$path"`.
+       Le corps est envoyé **tel quel** sur le terminal, en flux (animations).
+    2. Il lit dans `headers` `X-Musee-Keys`, `X-Musee-Input`, `X-Musee-Refresh`, `X-Musee-Etag`.
+    3. Il attend une touche en mode brut : `stty -icanon -echo min 0 time N </dev/tty`, puis
+       `dd bs=1 count=1`. Après ESC, il lit 2 octets de plus avec un délai très court : `ESC [ A/B/C/D` donne
+       up/down/right/left, et ESC seul donne `esc`.
+    4. Touche trouvée dans `X-Musee-Keys` : il appelle la cible. `QUIT` : il sort proprement.
+    5. `:` ou `/` : il passe en mode ligne, affiche le prompt `musée> ` en bas, lit une ligne et l'envoie en
+       POST `q=<ligne>` à `X-Musee-Input`.
+    6. Aucune touche avant `X-Musee-Refresh` secondes (10 par défaut) : il redemande la page courante avec
+       `-H 'X-Musee-If: <etag>'`. Le serveur répond **204** si rien n'a changé, et le script ne redessine rien.
+    7. 120 s sans aucune touche : il appelle `GET /live/au-revoir` (Kairo dit au revoir) et sort.
+    8. Erreur réseau ou statut ≥ 500 : il affiche une ligne d'erreur, et `r` réessaie ou `q` quitte.
 
 ### 5.2 Les réponses `/live/…`
 
@@ -100,10 +103,10 @@ Choisie par l'utilisateur : **A**.
 - Animation = plusieurs images envoyées en flux (`StreamedResponse`, `flush()`), **≤ 3 s au total**, au plus
   3 changements « flash » par seconde. Avec `X-Musee-Calme: 1`, seule la dernière image est envoyée.
 - En-têtes :
-  - `X-Musee-Keys: left=GET:/live/annee/2025 right=GET:/live/annee/2027 1=GET:/live/annee/2026/objet v=POST:/live/annee/2026/vote q=QUIT`
-    (noms de touches : un caractère imprimable, ou `left right up down enter esc`).
-  - `X-Musee-Input: /live/commande?depuis=/live/annee/2026` : là où partent les phrases tapées.
-  - `X-Musee-Refresh: 10`, `X-Musee-Etag: <hash du contenu dynamique : votes, présence>`.
+    - `X-Musee-Keys: left=GET:/live/annee/2025 right=GET:/live/annee/2027 1=GET:/live/annee/2026/objet v=POST:/live/annee/2026/vote q=QUIT`
+      (noms de touches : un caractère imprimable, ou `left right up down enter esc`).
+    - `X-Musee-Input: /live/commande?depuis=/live/annee/2026` : là où partent les phrases tapées.
+    - `X-Musee-Refresh: 10`, `X-Musee-Etag: <hash du contenu dynamique : votes, présence>`.
 - `X-Musee-Touche` (envoyé par le script) : la touche qui a mené ici. Le serveur garde les 10 dernières en
   session pour repérer le Konami.
 - Le middleware `ServeTerminalClients` **exclut par chemin** `go` et `live/*` (choix du rédacteur) : ces
@@ -137,16 +140,16 @@ Chaque image a la même structure, ce qui donne l'impression d'une « vraie page
 
 ## 6. Écrans live
 
-| Route (nom) | Écran | Touches principales |
-|---|---|---|
-| `GET /live` (`live.home`) | Accueil animé : le logo s'allume, Kairo cligne des yeux et tape sa réplique lettre par lettre (≤ 2 s) | `enter` entrer en 2026, `m` plan, `?` aide, `q` |
+| Route (nom)                                      | Écran                                                                                                                                                                         | Touches principales                                      |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `GET /live` (`live.home`)                        | Accueil animé : le logo s'allume, Kairo cligne des yeux et tape sa réplique lettre par lettre (≤ 2 s)                                                                         | `enter` entrer en 2026, `m` plan, `?` aide, `q`          |
 | `GET /live/annee/{year}/{onglet?}` (`live.year`) | Salle à onglets : `objet` (podium + plaque), `histoire` (résumé + corps), `kairo`, `savoir`. Transition animée en changeant d'année, avec un glitch croissant selon la malice | `← →` années, `1-4` et `↑↓` onglets, `v` voter, `m`, `:` |
-| `POST /live/annee/{year}/vote` (`live.vote`) | Même salle, le ♥ se remplit. « Déjà voté » si déjà fait. Même compteur, même règle et même limite que `museum.vote` | — |
-| `GET /live/plan/{year?}` (`live.map`) | Frise par époque. `↑↓` déplace la sélection, `enter` entre dans la salle, `← →` change d'époque | |
-| `GET /live/aide` (`live.help`) | Toutes les touches, `?calme`, les commandes tapables | |
-| `POST /live/commande` (`live.command`) | Interprète la phrase (§ 7) et renvoie une image, ou une redirection 303 vers une page live | |
-| `GET /live/finale/…` (`live.finale.*`) | § 8 | |
-| `GET /live/au-revoir` (`live.bye`) | Kairo dit au revoir (selon sa malice). Aucune touche, le script sort | |
+| `POST /live/annee/{year}/vote` (`live.vote`)     | Même salle, le ♥ se remplit. « Déjà voté » si déjà fait. Même compteur, même règle et même limite que `museum.vote`                                                           | —                                                        |
+| `GET /live/plan/{year?}` (`live.map`)            | Frise par époque. `↑↓` déplace la sélection, `enter` entre dans la salle, `← →` change d'époque                                                                               |                                                          |
+| `GET /live/aide` (`live.help`)                   | Toutes les touches, `?calme`, les commandes tapables                                                                                                                          |                                                          |
+| `POST /live/commande` (`live.command`)           | Interprète la phrase (§ 7) et renvoie une image, ou une redirection 303 vers une page live                                                                                    |                                                          |
+| `GET /live/finale/…` (`live.finale.*`)           | § 8                                                                                                                                                                           |                                                          |
+| `GET /live/au-revoir` (`live.bye`)               | Kairo dit au revoir (selon sa malice). Aucune touche, le script sort                                                                                                          |                                                          |
 
 - **Présence** : à chaque requête live, le cache retient `session → (année, horodatage)` sous un verrou
   `Cache::lock`, et on purge les entrées de plus de 120 s. Affichage : « N visiteurs dans le musée · M ici »
@@ -225,16 +228,16 @@ Ordre décidé par l'utilisateur : **le socle (TRM-23) démarre tout de suite** 
 attendre la série Curl joli. Les écrans (TRM-24 → 30) attendent ses composants. Priorité **P1** pour tout le
 chantier live : le curl classique (palier éliminatoire, P0) reste devant.
 
-| ID | Contenu | Dépend de |
-|---|---|---|
-| TRM-23 | Protocole + script `/go` + `Frame` (avec le `Canvas` actuel) + exclusion dans le middleware + `/live/aide` + `/live/au-revoir` + écrans « erreur » et « trop petit » + SPEC § 9 | — |
-| TRM-24 | Salle live à onglets + transitions | TRM-23, TRM-13, TRM-14 |
-| TRM-25 | Plan live navigable | TRM-23, TRM-12 |
-| TRM-26 | Vote live + présence + rafraîchissement 204 | TRM-24 |
-| TRM-27 | Commandes tapées, `terminal.chat`, `ls`, `cat kairo.txt`, Konami | TRM-23, TRM-13 |
-| TRM-28 | Finale 2046 live (plantage, bip, 3 questions, Pacte) | TRM-24 |
-| TRM-29 | Accueil live animé | TRM-23, TRM-13 |
-| TRM-30 | Classique : encadré `/go`, plantage 2046 classique, PowerShell, URL cachées | TRM-17, TRM-18, TRM-23 |
+| ID     | Contenu                                                                                                                                                                         | Dépend de              |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| TRM-23 | Protocole + script `/go` + `Frame` (avec le `Canvas` actuel) + exclusion dans le middleware + `/live/aide` + `/live/au-revoir` + écrans « erreur » et « trop petit » + SPEC § 9 | —                      |
+| TRM-24 | Salle live à onglets + transitions                                                                                                                                              | TRM-23, TRM-13, TRM-14 |
+| TRM-25 | Plan live navigable                                                                                                                                                             | TRM-23, TRM-12         |
+| TRM-26 | Vote live + présence + rafraîchissement 204                                                                                                                                     | TRM-24                 |
+| TRM-27 | Commandes tapées, `terminal.chat`, `ls`, `cat kairo.txt`, Konami                                                                                                                | TRM-23, TRM-13         |
+| TRM-28 | Finale 2046 live (plantage, bip, 3 questions, Pacte)                                                                                                                            | TRM-24                 |
+| TRM-29 | Accueil live animé                                                                                                                                                              | TRM-23, TRM-13         |
+| TRM-30 | Classique : encadré `/go`, plantage 2046 classique, PowerShell, URL cachées                                                                                                     | TRM-17, TRM-18, TRM-23 |
 
 ## 14. Laissé au constructeur
 
