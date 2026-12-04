@@ -1,0 +1,19 @@
+<?php
+
+use App\Http\Controllers\Live\ByeController;
+use App\Http\Controllers\Live\HelpController;
+use App\Http\Controllers\Live\ScriptController;
+use Illuminate\Support\Facades\Route;
+
+/*
+ * Visite interactive « curl -sL …/go | sh » (SPEC.md § 9.3 et § 9.4, protocole live).
+ * Le middleware ServeTerminalClients laisse passer /go et /live/* tels quels.
+ */
+
+Route::get('/go', ScriptController::class)->name('live.script');
+
+Route::prefix('live')->name('live.')->group(function (): void {
+    Route::get('/', HelpController::class)->name('home');
+    Route::get('/aide', HelpController::class)->name('help');
+    Route::get('/au-revoir', ByeController::class)->name('bye');
+});

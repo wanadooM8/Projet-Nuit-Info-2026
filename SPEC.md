@@ -219,19 +219,23 @@ Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (
 
 ### 9.3 Routes (toutes déclarées par FND-02, contrôleurs stub remplis ensuite)
 
-| Nom                 | Méthode & URL                     | Contrôleur                       | Web                                                 | Terminal (`App\Terminal\Screens\…`)       |
-| ------------------- | --------------------------------- | -------------------------------- | --------------------------------------------------- | ----------------------------------------- |
-| `home`              | GET `/`                           | `Museum\CorridorController@home` | intro + couloir en 2026                             | `HomeScreen` — accueil + commandes        |
-| `help`              | GET `/aide`                       | `HelpController`                 | aide, gestes, accessibilité                         | `HelpScreen`                              |
-| `museum.year`       | GET `/annee/{year}`               | `Museum\CorridorController@show` | couloir centré sur l'année                          | `MuseumYearScreen`                        |
-| `museum.year.short` | GET `/{year}`                     | fermeture (`routes/web.php`)     | redirige (302) vers `/annee/{year}`, requête gardée | — (redirection gardée, `curl -L` la suit) |
-| `museum.map`        | GET `/plan`                       | `Museum\MapController`           | plan accessible                                     | `MuseumMapScreen`                         |
-| `museum.vote`       | POST `/annee/{year}/vote`         | `Museum\VoteController`          | ♥                                                   | `MuseumVoteScreen`                        |
-| `travel`            | GET `/voyage/{year}`              | `Museum\TravelController`        | redirige vers `/annee/{year}`                       | `TravelScreen` (animation)                |
-| `mascot`            | GET `/mascotte`                   | `MascotController`               | redirige vers `/`                                   | `MascotScreen`                            |
-| `shop.index`        | GET `/boutique`                   | `Shop\ShopController@index`      | boutique                                            | `ShopIndexScreen`                         |
-| `shop.show`         | GET `/boutique/{slug}`            | `Shop\ShopController@show`       | fiche caméléon                                      | `ShopShowScreen`                          |
-| `shop.explain`      | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController`          | réécriture débutant/expert                          | —                                         |
+| Nom                 | Méthode & URL                     | Contrôleur                         | Web                                                 | Terminal (`App\Terminal\Screens\…`)       |
+| ------------------- | --------------------------------- | ---------------------------------- | --------------------------------------------------- | ----------------------------------------- |
+| `home`              | GET `/`                           | `Museum\CorridorController@home`   | intro + couloir en 2026                             | `HomeScreen` — accueil + commandes        |
+| `help`              | GET `/aide`                       | `HelpController`                   | aide, gestes, accessibilité                         | `HelpScreen`                              |
+| `museum.year`       | GET `/annee/{year}`               | `Museum\CorridorController@show`   | couloir centré sur l'année                          | `MuseumYearScreen`                        |
+| `museum.year.short` | GET `/{year}`                     | fermeture (`routes/web.php`)       | redirige (302) vers `/annee/{year}`, requête gardée | — (redirection gardée, `curl -L` la suit) |
+| `museum.map`        | GET `/plan`                       | `Museum\MapController`             | plan accessible                                     | `MuseumMapScreen`                         |
+| `museum.vote`       | POST `/annee/{year}/vote`         | `Museum\VoteController`            | ♥                                                   | `MuseumVoteScreen`                        |
+| `travel`            | GET `/voyage/{year}`              | `Museum\TravelController`          | redirige vers `/annee/{year}`                       | `TravelScreen` (animation)                |
+| `mascot`            | GET `/mascotte`                   | `MascotController`                 | redirige vers `/`                                   | `MascotScreen`                            |
+| `shop.index`        | GET `/boutique`                   | `Shop\ShopController@index`        | boutique                                            | `ShopIndexScreen`                         |
+| `shop.show`         | GET `/boutique/{slug}`            | `Shop\ShopController@show`         | fiche caméléon                                      | `ShopShowScreen`                          |
+| `shop.explain`      | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController`            | réécriture débutant/expert                          | —                                         |
+| `live.script`       | GET `/go`                         | `Live\ScriptController`            | le script, en texte (lisible avant `\| sh`)         | — (jamais remplacé)                       |
+| `live.home`         | GET `/live`                       | `Live\HelpController` (provisoire) | —                                                   | image live (§ 9.4, protocole live)        |
+| `live.help`         | GET `/live/aide`                  | `Live\HelpController`              | —                                                   | image live : touches, `?calme`            |
+| `live.bye`          | GET `/live/au-revoir`             | `Live\ByeController`               | —                                                   | image live sans touche : le script sort   |
 
 Casino (en pause, ne pas créer pour l'instant) : `tokens.visit`, `casino.*`, `shop.buy`.
 Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePageTest` est à adapter par FND-02.
@@ -255,6 +259,26 @@ Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePag
     - Tests : trait `Tests\Concerns\InteractsWithTerminal` (`getTerminal`, `postTerminal`, `assertTerminalScreen`).
 - Les POST d'un client terminal sont exemptés de CSRF (eux seulement) et restent limités en débit.
 - Toutes les réponses portent `Vary: User-Agent, Accept` (sinon un cache servirait du texte aux navigateurs).
+- **Visite interactive** (`curl -sL https://<site>/go | sh`, spec
+  `docs/superpowers/specs/2026-12-04-curl-live-design.md`) : `/go` sert `resources/terminal/go.sh` (POSIX,
+  ~130 lignes commentées ; base = `config('app.url')`, `?calme` ou `MUSEE_CALME=1` = sans animation ni bip).
+  Le script lit les touches sur `/dev/tty`, garde la session dans une jarre de cookies temporaire et remet le
+  terminal en état à la sortie (`trap` EXIT INT TERM HUP : `stty`, curseur, écran alternatif).
+    - `ServeTerminalClients` ne remplace **jamais** `/go` ni `/live/*` ; une erreur sous `/live` reçoit l'image
+      live « Oups » (`LiveResponse::guard`, touches `r=RETRY q=QUIT`), jamais l'écran classique.
+    - Requête du script : `X-Musee-Cols` / `X-Musee-Lines` (taille, relue à chaque requête ; bornée à
+      80–120 × 24–60, « Agrandis ta fenêtre » en dessous de 80 × 24), `X-Musee-Touche` (la touche),
+      `X-Musee-Calme: 1`, `X-Musee-If: <etag>` (rafraîchissement) ; une phrase tapée après `:` part en
+      POST `q=…` vers `X-Musee-Input`.
+    - Réponse (`App\Terminal\Live\LiveResponse`) : `text/plain; charset=utf-8`, une ou plusieurs images
+      `App\Terminal\Live\Frame` (chacune commence par `ESC[H ESC[2J` et fait exactement `lines` lignes ≤ `cols`,
+      sans saut de ligne final), en-têtes `X-Musee-Keys` (`left=GET:/live/annee/2025 v=POST:/live/annee/2026/vote
+      q=QUIT`, généré par `App\Terminal\Live\KeyMap`, la même liste que la barre du bas ; vide = le script
+      sort), `X-Musee-Input`, `X-Musee-Refresh` (10 s), `X-Musee-Etag` ; **204** sans corps si `X-Musee-If` vaut
+      l'etag. Touches : un caractère imprimable ou `left right up down enter esc` ; cibles `GET:`, `POST:`,
+      `QUIT`, `RETRY`. 120 s sans touche : le script appelle `/live/au-revoir` et sort.
+    - **Dérogation** : les déplacements de curseur et l'effacement d'écran sont permis **uniquement** sous
+      `/live` (jamais lus en copie enregistrée) ; le curl classique reste en SGR seul (design.md § 12).
 
 ### 9.5 Événements front (`resources/js/lib/events.ts`)
 

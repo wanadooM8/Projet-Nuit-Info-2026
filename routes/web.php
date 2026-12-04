@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/museum.php';
 require __DIR__.'/shop.php';
+require __DIR__.'/live.php';
 
 Route::get('/aide', HelpController::class)->name('help');
 Route::get('/mascotte', MascotController::class)->name('mascot');

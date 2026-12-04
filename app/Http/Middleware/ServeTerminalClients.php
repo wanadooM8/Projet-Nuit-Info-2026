@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Terminal\Fallback\ErrorScreen;
 use App\Terminal\Fallback\UnavailableScreen;
+use App\Terminal\Live\LiveResponse;
 use App\Terminal\Screen;
 use App\Terminal\TerminalClient;
 use Closure;
@@ -18,6 +19,9 @@ use Throwable;
  * La route s'exécute normalement (effets de bord compris), puis la réponse d'un client terminal est
  * remplacée par l'écran `App\Terminal\Screens\{NomDeRouteEnStudly}Screen`. Middleware global : il voit
  * aussi les 404 des URL inconnues.
+ *
+ * Exception : `/go` (le script de la visite interactive) et `/live/*` (son protocole) ne sont jamais
+ * remplacés ; une erreur sous `/live` reçoit l'image live d'erreur (`LiveResponse::guard`).
  */
 class ServeTerminalClients
 {
@@ -28,6 +32,14 @@ class ServeTerminalClients
     {
         /** @var Response $response */
         $response = $next($request);
+
+        if ($request->is('go')) {
+            return $response;
+        }
+
+        if ($request->is('live', 'live/*')) {
+            return LiveResponse::guard($request, $response);
+        }
 
         if (! TerminalClient::detect($request)) {
             $response->setVary(self::VARY, false);
