@@ -1,14 +1,14 @@
 ---
 id: HUM-03
 title: IA : vérifier les règles de l'édition, choisir le fournisseur LLM, fournir la clé
-status: todo
+status: in_progress
 priority: P1
 track: HUM
 assignee: human
 deps: []
 files: []
-owner:
-claimed_at:
+owner: gabriel
+claimed_at: 2026-12-04 04:13
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Le défi CGI exige une composante IA utile ; le défi Decathlon (niveau 4) aussi
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:13 — prise par gabriel
