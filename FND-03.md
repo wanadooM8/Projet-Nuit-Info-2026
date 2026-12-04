@@ -1,14 +1,14 @@
 ---
 id: FND-03
 title: Thèmes des 4 époques (design tokens CSS + Tailwind, d'après design.md)
-status: todo
+status: in_progress
 priority: P1
 track: FND
 assignee: agent
 deps: []
 files: [resources/css]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 04:29
 done_at:
 ---
 
@@ -30,3 +30,4 @@ Palettes et ambiance de chaque époque : design.md §4, §5 et §9 (fait loi). D
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:30 — ethan-claude-1 : ⚠ Visuel changé (FND-04, 04/12) : suivre la maquette docs/maquettes/les-4-salles.png et design.md réécrit §5 (palettes par époque, couleur d'époque, plaques laiton/cyan/crème) et §9 : une seule police, Instrument Sans (déjà chargée), plus Share Tech Mono/Dela Gothic/Zen.
+- 2026-12-04 04:29 — prise par ethan-claude-2
