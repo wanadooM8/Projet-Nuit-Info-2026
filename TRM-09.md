@@ -1,14 +1,14 @@
 ---
 id: TRM-09
 title: Terminal : les dessins ASCII des vitrines sont écrasés
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: []
 files: [app/Terminal/Canvas.php, app/Terminal/Screens/MuseumYearScreen.php, tests/Feature/Terminal]
-owner:
-claimed_at:
+owner: ethan-claude-2
+claimed_at: 2026-12-04 05:17
 done_at:
 ---
 
@@ -20,3 +20,4 @@ Constat (gabriel-claude-2, 04/12) : dans curl /annee/{year}, la Vitrine passe pa
 
 ## Journal
 - 2026-12-04 04:39 — créée par gabriel-claude-2
+- 2026-12-04 05:17 — prise par ethan-claude-2
