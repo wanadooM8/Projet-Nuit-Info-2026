@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import VoteButton from '@/components/vote-button';
 import { emit } from '@/lib/events';
 
 export type CorridorExhibit = {
@@ -46,7 +47,15 @@ function ExhibitObject({ exhibit }: { exhibit: CorridorExhibit }) {
 }
 
 /** Podium de l'époque + objet + plaque d'une salle (design.md §3.3, §6.3). */
-export function Podium({ exhibit }: { exhibit: CorridorExhibit }) {
+export function Podium({
+    exhibit,
+    votes = 0,
+    voted = false,
+}: {
+    exhibit: CorridorExhibit;
+    votes?: number;
+    voted?: boolean;
+}) {
     const [jump, setJump] = useState(false);
     const [sparks, setSparks] = useState(0);
 
@@ -87,6 +96,11 @@ export function Podium({ exhibit }: { exhibit: CorridorExhibit }) {
                     <span className="plaque-tag">objet imaginé</span>
                 ) : null}
                 <br />
+                <VoteButton
+                    year={exhibit.year}
+                    count={votes}
+                    voted={voted}
+                />{' '}
                 <button
                     type="button"
                     className="plaque-more"

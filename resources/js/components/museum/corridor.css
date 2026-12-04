@@ -298,3 +298,26 @@
         transition: none;
     }
 }
+
+.corridor .vote-button {
+    margin-top: 0.5em;
+    padding: 0.2em 0.8em;
+    border: 0.15em solid var(--ink);
+    border-radius: 99px;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: calc(var(--u) * 1.6);
+    cursor: pointer;
+}
+.corridor .vote-button[aria-pressed='true'] {
+    color: #b8264f;
+}
+.corridor .vote-button:disabled {
+    cursor: default;
+}
+.corridor .vote-button:focus-visible,
+.corridor .plaque-more:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}

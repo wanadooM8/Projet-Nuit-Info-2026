@@ -12,6 +12,8 @@ import '@/components/museum/corridor.css';
 type CorridorProps = {
     currentYear: number;
     exhibits: CorridorExhibit[];
+    votes: Record<string, number>;
+    votedYears: number[];
     eras: { id: number; name: string; start_year: number; end_year: number }[];
 };
 
@@ -22,6 +24,8 @@ export default function Corridor({
     currentYear,
     exhibits,
     eras,
+    votes,
+    votedYears,
 }: CorridorProps) {
     const { stage, track, index, interacted, step, handlers } =
         useCorridor(currentYear);
@@ -75,7 +79,15 @@ export default function Corridor({
                                     aria-label={`Salle ${exhibit.year}`}
                                     style={{ '--i': i } as React.CSSProperties}
                                 >
-                                    {far ? null : <Podium exhibit={exhibit} />}
+                                    {far ? null : (
+                                        <Podium
+                                            exhibit={exhibit}
+                                            votes={votes[exhibit.year] ?? 0}
+                                            voted={votedYears.includes(
+                                                exhibit.year,
+                                            )}
+                                        />
+                                    )}
                                 </section>
                             );
                         })}

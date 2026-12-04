@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Museum;
 
 use App\Http\Controllers\Controller;
+use App\Models\ExhibitVote;
 use App\Museum\ExhibitRepository;
+use Illuminate\Http\Request;
 use Inertia\Response;
 
 /**
@@ -15,12 +17,12 @@ class CorridorController extends Controller
 
     public function __construct(private readonly ExhibitRepository $exhibits) {}
 
-    public function home(): Response
+    public function home(Request $request): Response
     {
-        return $this->show(self::ARRIVAL_YEAR);
+        return $this->show($request, self::ARRIVAL_YEAR);
     }
 
-    public function show(int $year): Response
+    public function show(Request $request, int $year): Response
     {
         abort_unless(
             $year >= ExhibitRepository::MIN_YEAR && $year <= ExhibitRepository::MAX_YEAR,
@@ -42,6 +44,8 @@ class CorridorController extends Controller
                 ],
                 $this->exhibits->all(),
             )),
+            'votes' => (object) ExhibitVote::countsByYear(),
+            'votedYears' => VoteController::votedYears($request),
             'eras' => array_map(
                 fn ($era): array => $era->toArray(),
                 array_values($this->exhibits->eras()),
