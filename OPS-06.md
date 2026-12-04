@@ -1,7 +1,7 @@
 ---
 id: OPS-06
 title: README de rendu (jury + défis)
-status: in_progress
+status: done
 priority: P1
 track: OPS
 assignee: agent
@@ -9,7 +9,7 @@ deps: [OPS-02]
 files: [README.md]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 04:42
-done_at:
+done_at: 2026-12-04 04:44
 ---
 
 ## Contexte
@@ -27,3 +27,4 @@ Le jury de chaque défi doit trouver en 30 secondes comment tester ce qui le con
 - 2026-12-04 04:13 — gabriel : Ajouter une section « Usage de l'IA » qui déclare les agents de code (Claude Code, Antigravity) et l'IA de Kairo (SPEC § 10). Casino en pause : ne pas le présenter au jury CGI comme livré.
 - 2026-12-04 04:15 — gabriel : Mise à jour : pas d'IA générative dans le site (SPEC § 10). La section « Usage de l'IA » déclare seulement les agents de code utilisés pendant le développement.
 - 2026-12-04 04:42 — prise par gabriel-claude-2
+- 2026-12-04 04:44 — terminée par gabriel-claude-2 (HEAD 843ba71) — README.md créé. À RELIRE PAR UN HUMAIN (HUM-05) : liste de l'équipe tirée des auteurs git (à corriger), sections Boutique/GreenSkill marquées « état au moment du rendu » à compléter selon SHP/GRN, casino déclaré en pause, usage de l'IA = agents de code seulement. Pas de capture d'écran réelle : la maquette sert d'illustration, ajouter une capture du site si possible.
