@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Live\ByeController;
+use App\Http\Controllers\Live\CommandController;
 use App\Http\Controllers\Live\HelpController;
 use App\Http\Controllers\Live\MapController;
 use App\Http\Controllers\Live\ScriptController;
@@ -28,4 +29,5 @@ Route::prefix('live')->name('live.')->group(function (): void {
     Route::post('/annee/{year}/vote', VoteController::class)
         ->where('year', '20(0[6-9]|[1-3][0-9]|4[0-6])')
         ->name('vote');
+    Route::post('/commande', CommandController::class)->middleware('throttle:60,1')->name('command');
 });

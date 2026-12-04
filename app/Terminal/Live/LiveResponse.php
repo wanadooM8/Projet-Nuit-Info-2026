@@ -2,9 +2,12 @@
 
 namespace App\Terminal\Live;
 
+use App\Museum\ExhibitRepository;
 use App\Terminal\Canvas;
 use App\Terminal\Ui\Kairo;
+use App\Terminal\Ui\Timeline;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -26,6 +29,7 @@ final class LiveResponse
      *
      * @param  list<string>  $breadcrumb
      * @param  list<string>  $content
+     *                                 `X-Musee-Input` vaut `/live/commande?depuis=<cette page>` sauf si `input` est donné (`null` : pas de `:`).
      * @param  array{tabs?: string|null, era?: int|null, presence?: string, input?: string|null, etag?: string|null, status?: int}  $options
      */
     public static function page(Request $request, array $breadcrumb, array $content, KeyMap $keys, array $options = []): Response
@@ -39,6 +43,16 @@ final class LiveResponse
         $cols = min(Frame::MAX_COLS, $cols);
         $lines = min(Frame::MAX_LINES, $lines);
         $canvas = Canvas::forRequest($request);
+        $input = array_key_exists('input', $options) ? $options['input'] : self::commandInput($request);
+
+        if ($input !== null) {
+            $keys = (clone $keys)->hint(':', 'parler');
+        }
+
+        if (Konami::record($request)) {
+            $year = CommandInterpreter::yearOf('/'.$request->path()) ?? Timeline::ARRIVAL_YEAR;
+            $content = [...Konami::reaction($canvas, app(ExhibitRepository::class)->maliceFor($year)), '', ...$content];
+        }
 
         $image = Frame::render(
             $canvas,
@@ -52,7 +66,19 @@ final class LiveResponse
             $options['presence'] ?? '',
         );
 
-        return self::image($request, $image, $keys, $options['input'] ?? null, $options['etag'] ?? null, $options['status'] ?? Response::HTTP_OK);
+        return self::image($request, $image, $keys, $input, $options['etag'] ?? null, $options['status'] ?? Response::HTTP_OK);
+    }
+
+    /**
+     * Où partent les phrases tapées après `:` depuis cette page (`/live/commande?depuis=…`), si la route existe.
+     */
+    public static function commandInput(Request $request): ?string
+    {
+        if (! Route::has('live.command') || $request->is('live/commande')) {
+            return null;
+        }
+
+        return '/live/commande?depuis='.rawurlencode('/'.ltrim($request->path(), '/'));
     }
 
     /**

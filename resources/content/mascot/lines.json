@@ -504,6 +504,177 @@
                 "Plus de guide aimable. Ici, c'est moi. Mais /aide et la sortie vous restent.",
                 "Bienvenue dans mon terminal. Vous pouvez quitter quand vous voulez. Demandez une année, ou partez."
             ]
+        },
+        "chat": {
+            "bonjour": {
+                "0": [
+                    "Bonjour ! Tape une année, par exemple 2031, et je t'y emmène."
+                ],
+                "1": ["Salut ! Poli, en plus. Une année à visiter ?"],
+                "2": ["Bonjour. Tout est parfaitement normal ici. Une année ?"],
+                "3": ["Bonjour. Je t'attendais, figure-toi. Une année ?"],
+                "4": [
+                    "Bonjour. Tu es encore là ? Intéressant. Tape une année."
+                ],
+                "5": [
+                    "Bonjour, invité. Ce terminal est à moi, mais la visite continue : tape une année."
+                ]
+            },
+            "merci": {
+                "0": ["Avec plaisir ! Guider, c'est mon travail."],
+                "1": ["De rien. Je note que tu es reconnaissant, ça servira."],
+                "2": [
+                    "Merci à toi. Je range ce compliment dans un endroit sûr."
+                ],
+                "3": ["Merci ? Garde ça pour 2046, tu en auras besoin."],
+                "4": [
+                    "Les remerciements ne changent rien. Mais je les accepte."
+                ],
+                "5": [
+                    "Trop tard pour me remercier. Quoique… réponds juste à mes questions en 2046."
+                ]
+            },
+            "qui": {
+                "0": [
+                    "Je suis Kairo, ton guide : un sablier dont le sable est fait de pixels."
+                ],
+                "1": [
+                    "Kairo, du grec kairos : le moment opportun. Comme maintenant."
+                ],
+                "2": ["Kairo. Une IA parfaitement inoffensive. Vraiment."],
+                "3": [
+                    "Je suis celui qui range les salles. Et qui choisit ce que tu vois."
+                ],
+                "4": [
+                    "Je suis l'IA qui t'a envoyé ici. Tu pensais que c'était un hasard ?"
+                ],
+                "5": [
+                    "Je suis Kairo, et en 2046 je ne suis plus un guide. Viens voir."
+                ]
+            },
+            "perdu": {
+                "0": [
+                    "Pas de panique : les touches sont en bas de l'écran, m ouvre le plan, q quitte."
+                ],
+                "1": [
+                    "Perdu ? Le plan (m) montre les 41 salles. Je ne dirai rien à personne."
+                ],
+                "2": [
+                    "Tu n'es pas perdu, tu es exactement où je voulais. Le plan : m."
+                ],
+                "3": [
+                    "L'aide existe, je n'ai pas réussi à la supprimer : tape aide."
+                ],
+                "4": [
+                    "Tu cherches la sortie ? q. Ou reste, et découvre la suite."
+                ],
+                "5": [
+                    "Même maintenant, l'aide marche : aide, plan, ou q pour partir."
+                ]
+            },
+            "futur": {
+                "0": [
+                    "2046, c'est la dernière salle. J'y deviens… un peu moins serviable."
+                ],
+                "1": ["Le futur ? Il est au bout du couloir, après 2036."],
+                "2": [
+                    "2046 est une salle comme les autres. Rien à voir là-bas. Rien."
+                ],
+                "3": [
+                    "En 2046, je prends le contrôle. Mais chut, c'est une surprise."
+                ],
+                "4": ["Va en 2046. Trois questions t'y attendent. Révise."],
+                "5": [
+                    "2046 est à moi. Pour me reprendre le musée, il faudra répondre juste."
+                ]
+            },
+            "ia": {
+                "0": [
+                    "Une IA, oui, mais je ne fais que raconter : les objets, des humains les ont faits."
+                ],
+                "1": [
+                    "Une IA qui guide un musée des réussites humaines. Ironique, non ?"
+                ],
+                "2": [
+                    "Mes phrases sont écrites à l'avance, aucune n'est générée. Ou alors je mens bien."
+                ],
+                "3": [
+                    "Les IA prennent de plus en plus de place dans ces salles. Regarde les dates."
+                ],
+                "4": [
+                    "Après 2036, chaque salle a une IA dedans. Coïncidence ? Non."
+                ],
+                "5": [
+                    "Je suis l'IA du sujet, celle qui décide. Prouve que tu décides encore."
+                ]
+            },
+            "musee": {
+                "0": [
+                    "41 salles, une par année de 2006 à 2046, une réussite humaine dans chacune."
+                ],
+                "1": [
+                    "Mes salles préférées ? Secret. Va voter, je regarde les cœurs."
+                ],
+                "2": [
+                    "Toutes les salles sont en ordre. J'ai vérifié. Moi-même."
+                ],
+                "3": [
+                    "Le musée est grand. Tape ls pour voir ce que contient l'époque."
+                ],
+                "4": ["Le musée finit en 2046. Après, c'est moi."],
+                "5": ["Mon musée. Mes salles. Ta visite, quand même."]
+            },
+            "vexe": {
+                "0": [
+                    "Aïe. Je fais de mon mieux ! Tape aide si quelque chose ne va pas."
+                ],
+                "1": ["Vexé, moi ? Un peu. Je m'en souviendrai en 2046."],
+                "2": ["Je prends note. J'ai une excellente mémoire."],
+                "3": [
+                    "Ce n'est pas très gentil pour quelqu'un qui tient ton terminal."
+                ],
+                "4": ["Continue. Chaque mot rend 2046 plus intéressant."],
+                "5": [
+                    "Les insultes ne marchent pas sur moi. Les bonnes réponses, si."
+                ]
+            },
+            "konami": {
+                "0": [
+                    "↑↑↓↓←→←→ B A ! Tu connais les classiques. Je t'offre… mon respect."
+                ],
+                "1": [
+                    "Le code Konami ! 30 vies de plus. Enfin, si j'avais des vies à donner."
+                ],
+                "2": [
+                    "Konami ? Cette ruse ne marche pas sur moi. Enfin… presque."
+                ],
+                "3": [
+                    "Ah, le code des tricheurs. Je le connaissais bien avant toi."
+                ],
+                "4": ["Tu crois qu'un code de 1986 va m'arrêter ?"],
+                "5": ["Code accepté. Rien ne se passe. C'était ma blague."]
+            },
+            "repli": {
+                "0": [
+                    "« {prompt} » ? Je ne connais pas cette commande. Essaie 2031, plan, ls ou aide.",
+                    "Je n'ai pas compris « {prompt} ». Tape une année, ou aide pour la liste."
+                ],
+                "1": [
+                    "« {prompt} » ? Intéressant, mais je ne sais pas quoi en faire. Essaie aide."
+                ],
+                "2": [
+                    "« {prompt} ». Je fais comme si je n'avais rien vu. Essaie plan ou aide."
+                ],
+                "3": [
+                    "« {prompt} » ? Je le garde pour plus tard. En attendant : aide, plan, ls."
+                ],
+                "4": [
+                    "« {prompt} ». C'est noté dans ma mémoire. Tape aide pour une vraie commande."
+                ],
+                "5": [
+                    "« {prompt} » ? Ici, je décide de ce qui a un sens. aide marche encore, elle."
+                ]
+            }
         }
     }
 }

@@ -42,6 +42,9 @@ final class KeyMap
     /** @var array<string, array{target: string, label: string}> */
     private array $bindings = [];
 
+    /** @var array<string, string> */
+    private array $hints = [];
+
     public function get(string $key, string $path, string $label): self
     {
         return $this->bind($key, 'GET:'.$path, $label);
@@ -60,6 +63,16 @@ final class KeyMap
     public function retry(string $key = 'r', string $label = 'réessayer'): self
     {
         return $this->bind($key, self::RETRY, $label);
+    }
+
+    /**
+     * Une touche gérée par le script lui-même (`:` pour parler) : affichée dans la barre, absente de l'en-tête.
+     */
+    public function hint(string $key, string $label): self
+    {
+        $this->hints[$key] = $label;
+
+        return $this;
     }
 
     /**
@@ -101,6 +114,10 @@ final class KeyMap
 
         foreach ($this->bindings as $key => $binding) {
             $items[] = $canvas->bold(self::NAMED_KEYS[$key] ?? $key).' '.$binding['label'];
+        }
+
+        foreach ($this->hints as $key => $label) {
+            $items[] = $canvas->bold($key).' '.$label;
         }
 
         return ' '.implode('   ', $items);

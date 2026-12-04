@@ -227,7 +227,8 @@ final class Kairo
 
     /**
      * Une réplique de `resources/content/mascot/lines.json` : `contexts.<contexte>` (`room-entered`,
-     * `success.vote`…) ou `terminal.greeting`, au niveau de malice demandé (ou au plus proche en dessous).
+     * `success.vote`…) ou `terminal.…` (`terminal.greeting`, `terminal.chat.bonjour`), au niveau de malice
+     * demandé (ou au plus proche en dessous).
      * `{year}`, `{title}`, `{prompt}`… sont remplacés par `$variables` (`['year' => 2012]`).
      *
      * @param  array<string, string|int>  $variables
@@ -242,7 +243,7 @@ final class Kairo
         }
 
         $buckets = str_starts_with($context, 'terminal.')
-            ? ($script['terminal'][substr($context, strlen('terminal.'))] ?? null)
+            ? data_get($script['terminal'] ?? null, substr($context, strlen('terminal.')))
             : ($script['contexts'][$context] ?? null);
 
         if (! is_array($buckets)) {

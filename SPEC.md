@@ -239,6 +239,7 @@ Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (
 | `live.map`          | GET `/live/plan/{year?}`           | `Live\MapController`               | —                                                   | image live : époque, ↑↓ années, ← → époques                                                                                              |
 | `live.year`         | GET `/live/annee/{year}/{onglet?}` | `Live\YearController`              | —                                                   | image live : salle à onglets `objet` `histoire` `kairo` `savoir`, ← → années (transition), j/k défilement                                |
 | `live.vote`         | POST `/live/annee/{year}/vote`     | `Live\VoteController`              | —                                                   | 303 vers la salle live (`?deja=1` si déjà voté) ; même compteur, même règle et même limite que `museum.vote` (`App\Museum\VoteRecorder`) |
+| `live.command`      | POST `/live/commande?depuis=…`     | `Live\CommandController`           | —                                                   | phrase après `:` : 303 ou réponse de Kairo                                                                                               |
 
 Casino (en pause, ne pas créer pour l'instant) : `tokens.visit`, `casino.*`, `shop.buy`.
 Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePageTest` est à adapter par FND-02.
@@ -349,6 +350,9 @@ Contextes : `first-visit`, `room-entered`, `era-changed`, `travel`, `exhibit-ope
 `error.not-found`, `error.network`, `success.vote`, `success.purchase`, `help.gestures`, `help.menu`,
 `help.unvisited`. Variables : `{year}`, `{title}`, `{prompt}` (ce que le visiteur a tapé dans l'intro).
 Répliques ≤ 140 caractères.
+`terminal.chat.<sujet>` (`bonjour`, `merci`, `qui`, `perdu`, `futur`, `ia`, `musee`, `vexe`, `konami`, `repli`), par
+malice 0–5 : réponses de Kairo aux phrases tapées dans la visite interactive (`POST /live/commande`) ; les
+mots-clés de chaque sujet sont dans `App\Terminal\Live\CommandInterpreter`, `repli` reçoit `{prompt}`.
 
 ### 9.7 Raccourcis clavier
 
