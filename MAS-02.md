@@ -1,14 +1,14 @@
 ---
 id: MAS-02
 title: Mascotte : moteur de contexte (quand parler, quoi dire)
-status: todo
+status: in_progress
 priority: P0
 track: MAS
 assignee: agent
 deps: [FND-02]
 files: [resources/js/features/mascot/engine.ts, resources/js/features/mascot/use-mascot-engine.ts]
-owner:
-claimed_at:
+owner: ethan-claude-1
+claimed_at: 2026-12-04 03:40
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Défi CESI : réagir à au moins 3 situations réelles. Répliques : `resources/
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:40 — prise par ethan-claude-1
