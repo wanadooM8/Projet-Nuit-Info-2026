@@ -6,22 +6,22 @@
     "category": "espace",
     "emoji": "🕳️",
     "tagline": "Un anneau de lumière autour d'une ombre, vu depuis toute la Terre.",
-    "summary": "Le 10 avril 2019, la collaboration Event Horizon Telescope montre la première image d'un trou noir : celui du centre de la galaxie M87. On ne voit pas le trou noir lui-même, mais son ombre, entourée de gaz brûlant qui tourne autour de lui.",
+    "summary": "Le 10 avril 2019, la collaboration Event Horizon Telescope montre la première image d'un trou noir : celui du centre de la galaxie M87. On ne voit pas le trou noir lui-même, mais son ombre, entourée de gaz brûlant qui tourne autour de lui.",
     "body": [
         "Un trou noir attire tellement que même la lumière ne peut pas en sortir. Celui de M87 pèse environ 6,5 milliards de fois la masse du Soleil.",
         "Pour le photographier, il fallait un télescope grand comme la Terre. Les scientifiques ont relié des radiotélescopes répartis sur plusieurs continents, qui ont observé ensemble en avril 2017.",
         "Les données étaient si nombreuses qu'on les a transportées par avion sur des centaines de disques durs. Des algorithmes ont ensuite reconstruit l'image."
     ],
-    "did_you_know": "En 2022, la même équipe a publié l'image du trou noir du centre de notre propre galaxie, la Voie lactée : Sagittarius A*.",
+    "did_you_know": "En 2022, la même équipe a publié l'image du trou noir du centre de notre propre galaxie, la Voie lactée : Sagittarius A*.",
     "people": ["Katie Bouman", "Heino Falcke", "Sheperd Doeleman"],
     "place": "Galaxie M87, observée depuis des télescopes du monde entier",
     "sources": [
         {
-            "label": "Event Horizon Telescope : premiers résultats sur M87",
+            "label": "Event Horizon Telescope : premiers résultats sur M87",
             "url": "https://eventhorizontelescope.org/"
         },
         {
-            "label": "ESO : première image d'un trou noir (2019)",
+            "label": "ESO : première image d'un trou noir (2019)",
             "url": "https://www.eso.org/public/france/news/eso1907/"
         }
     ],
@@ -36,7 +36,7 @@
         "     '-~~~-'"
     ],
     "mascot": {
-        "comment": "Un trou noir : rien ne s'en échappe. C'est un peu ma conception d'un bon musée, mais je n'ai rien dit.",
+        "comment": "Un trou noir : rien ne s'en échappe. C'est un peu ma conception d'un bon musée, mais je n'ai rien dit.",
         "bluff": "La photo du trou noir a été prise en une seule fois par un seul télescope géant installé au Chili."
     }
 }

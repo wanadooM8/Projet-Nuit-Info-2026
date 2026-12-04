@@ -8,7 +8,7 @@
     "tagline": "Compter les autres mondes autour des étoiles lointaines.",
     "summary": "Lancé en mars 2009 par la NASA, le télescope spatial Kepler observe sans relâche plus de 150 000 étoiles. En repérant la minuscule baisse de lumière quand une planète passe devant son étoile, il révèle que notre galaxie regorge d'autres mondes.",
     "body": [
-        "Voir directement une planète lointaine est presque impossible tant son étoile brille fort. Kepler utilise donc une astuce simple : il mesure les minuscules clignements de lumière.",
+        "Voir directement une planète lointaine est presque impossible tant son étoile brille fort. Kepler utilise donc une astuce simple : il mesure les minuscules clignements de lumière.",
         "Comme un moucheron qui passe devant un phare, une planète qui traverse devant son étoile en réduit très légèrement l'éclat à intervalles réguliers.",
         "En neuf ans de mission, Kepler a découvert plus de 2 600 planètes hors de notre Système solaire, prouvant qu'il y a sans doute plus de planètes que d'étoiles dans la Voie lactée."
     ],
@@ -31,7 +31,7 @@
         "  panneaux solaires"
     ],
     "mascot": {
-        "comment": "Des milliers d'autres planètes là-haut ! Ça donne le vertige, mais un joli vertige, tu ne trouves pas ?",
+        "comment": "Des milliers d'autres planètes là-haut ! Ça donne le vertige, mais un joli vertige, tu ne trouves pas ?",
         "bluff": "Le télescope Kepler a été baptisé ainsi parce qu'il a pris sa première photo depuis la ville natale de Johannes Kepler."
     }
 }

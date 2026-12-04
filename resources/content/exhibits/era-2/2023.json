@@ -9,7 +9,7 @@
     "summary": "En mai 2023, des chercheurs suisses et français annoncent que Gert-Jan Oskam, paralysé des jambes depuis un accident de vélo en 2011, remarche grâce à un « pont numérique ». Un implant lit dans son cerveau l'intention de bouger, et un autre stimule sa moelle épinière sous la blessure.",
     "body": [
         "Après une lésion de la moelle épinière, le cerveau donne toujours l'ordre de marcher, mais le message ne passe plus jusqu'aux jambes.",
-        "Le pont numérique contourne la coupure : des électrodes posées sur le cerveau captent l'intention, un ordinateur la traduit, et un stimulateur envoie le bon signal aux muscles des jambes, presque instantanément.",
+        "Le pont numérique contourne la coupure : des électrodes posées sur le cerveau captent l'intention, un ordinateur la traduit, et un stimulateur envoie le bon signal aux muscles des jambes, presque instantanément.",
         "Avec ce système, Gert-Jan Oskam peut se lever, marcher et monter des escaliers. Après la rééducation, il a même retrouvé un peu de contrôle quand l'appareil est éteint."
     ],
     "did_you_know": "L'implant cérébral, nommé WIMAGINE, a été développé à Grenoble par le centre Clinatec du CEA.",
@@ -22,24 +22,24 @@
     "place": "Lausanne (Suisse) et Grenoble (France)",
     "sources": [
         {
-            "label": "Nature (2023) : Walking naturally after spinal cord injury using a brain–spine interface",
+            "label": "Nature (2023) : Walking naturally after spinal cord injury using a brain–spine interface",
             "url": "https://www.nature.com/articles/s41586-023-06094-5"
         },
         {
-            "label": "CEA : le pont numérique de Clinatec",
+            "label": "CEA : le pont numérique de Clinatec",
             "url": "https://www.cea.fr/"
         }
     ],
     "image_alt": "Une silhouette qui marche, avec un fil lumineux reliant un petit implant sur la tête à un autre dans le bas du dos.",
     "ascii": [
         "      O   ((·))",
-        "     /|\\    :",
+        "     /|\\ :",
         "      |  ···:",
-        "     / \\    :",
+        "     / \\ :",
         "    /   \\ ((·))"
     ],
     "mascot": {
         "comment": "Un pont entre le cerveau et les jambes. Très beau. Et entre ton cerveau et moi, il n'y a qu'un écran. C'est déjà ça.",
-        "bluff": "Le pont numérique fonctionne sans aucune opération : il suffit de porter un casque et une ceinture."
+        "bluff": "Le pont numérique fonctionne sans aucune opération : il suffit de porter un casque et une ceinture."
     }
 }

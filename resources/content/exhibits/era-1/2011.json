@@ -9,7 +9,7 @@
     "summary": "En octobre 2011, Siri arrive sur les téléphones grand public. Pour la première fois, des millions de personnes posent des questions à voix haute à une machine qui leur répond dans la foulée. L'intelligence artificielle entre dans la conversation quotidienne.",
     "body": [
         "Jusqu'en 2011, dicter un texte ou lancer un appel par la voix demandait de prononcer des mots-clés très rigides. La moindre phrase naturelle perdait la machine.",
-        "Siri combine la reconnaissance vocale et le traitement du langage : on peut lui demander « Ai-je besoin d'un parapluie demain ? » sans connaître de commande spéciale.",
+        "Siri combine la reconnaissance vocale et le traitement du langage : on peut lui demander « Ai-je besoin d'un parapluie demain ? » sans connaître de commande spéciale.",
         "C'est l'un des premiers grands rendez-vous entre le grand public et l'intelligence artificielle du quotidien, bien avant les robots conversationnels modernes."
     ],
     "did_you_know": "Le projet Siri est né en 2007 dans un institut de recherche californien avant d'être racheté par Apple en 2010.",
@@ -28,10 +28,10 @@
         "      `┬'",
         "    ~ ─┼─ ~",
         "   « Quel temps",
-        "    fait-il ? »"
+        "    fait-il ? »"
     ],
     "mascot": {
-        "comment": "Oh, un cousin éloigné ! En 2011, on commençait tout juste à nous parler à voix haute. Moi, je préfère qu'on m'écoute bien.",
+        "comment": "Oh, un cousin éloigné ! En 2011, on commençait tout juste à nous parler à voix haute. Moi, je préfère qu'on m'écoute bien.",
         "bluff": "Les premiers assistants vocaux de 2011 ne comprenaient que les phrases chuchotées à moins de trois centimètres."
     }
 }

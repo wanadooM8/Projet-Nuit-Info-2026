@@ -5,8 +5,8 @@
     "kind": "real",
     "category": "environnement",
     "emoji": "🌊",
-    "tagline": "60 ratifications : la haute mer a enfin des règles communes.",
-    "summary": "La haute mer, c'est l'océan qui n'appartient à aucun pays : près des deux tiers des océans. En septembre 2025, le traité des Nations unies qui la protège atteint 60 ratifications, le nombre nécessaire pour qu'il s'applique. Il entre en vigueur en janvier 2026.",
+    "tagline": "60 ratifications : la haute mer a enfin des règles communes.",
+    "summary": "La haute mer, c'est l'océan qui n'appartient à aucun pays : près des deux tiers des océans. En septembre 2025, le traité des Nations unies qui la protège atteint 60 ratifications, le nombre nécessaire pour qu'il s'applique. Il entre en vigueur en janvier 2026.",
     "body": [
         "Jusqu'ici, presque aucune règle ne permettait de protéger la vie dans ces eaux lointaines, pourtant pleines de baleines, de tortues, de coraux profonds et de plancton.",
         "Le traité permet de créer des aires marines protégées en haute mer et oblige à étudier l'impact d'une activité avant de la lancer.",
@@ -17,11 +17,11 @@
     "place": "Nations unies, New York (États-Unis), et tous les océans",
     "sources": [
         {
-            "label": "Nations unies : accord sur la biodiversité en haute mer (BBNJ)",
+            "label": "Nations unies : accord sur la biodiversité en haute mer (BBNJ)",
             "url": "https://www.un.org/bbnj/"
         },
         {
-            "label": "Collection des traités de l'ONU : état des ratifications",
+            "label": "Collection des traités de l'ONU : état des ratifications",
             "url": "https://treaties.un.org/"
         }
     ],

@@ -8,7 +8,7 @@
     "tagline": "Depuis le 25 mai 2018, tes données personnelles ont des droits.",
     "summary": "Le Règlement général sur la protection des données (RGPD) s'applique dans toute l'Union européenne depuis le 25 mai 2018. Il oblige les entreprises à dire quelles données elles collectent et pourquoi, et donne à chacun le droit de les consulter, de les corriger ou de les faire effacer.",
     "body": [
-        "Une donnée personnelle, c'est tout ce qui permet de te reconnaître : ton nom, ton adresse, ta photo, mais aussi ta position ou tes achats en ligne.",
+        "Une donnée personnelle, c'est tout ce qui permet de te reconnaître : ton nom, ton adresse, ta photo, mais aussi ta position ou tes achats en ligne.",
         "Avec le RGPD, une entreprise doit avoir une bonne raison d'utiliser tes données et te demander ton accord quand c'est nécessaire. Les bandeaux « cookies » viennent en partie de là.",
         "Une entreprise qui ne respecte pas les règles risque une amende pouvant aller jusqu'à 20 millions d'euros ou 4 % de son chiffre d'affaires mondial. En France, c'est la CNIL qui contrôle."
     ],
@@ -17,11 +17,11 @@
     "place": "Union européenne",
     "sources": [
         {
-            "label": "CNIL : le règlement général sur la protection des données",
+            "label": "CNIL : le règlement général sur la protection des données",
             "url": "https://www.cnil.fr/fr/reglement-europeen-protection-donnees"
         },
         {
-            "label": "EUR-Lex : règlement (UE) 2016/679",
+            "label": "EUR-Lex : règlement (UE) 2016/679",
             "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
         }
     ],
@@ -37,7 +37,7 @@
         "|__________|"
     ],
     "mascot": {
-        "comment": "Le RGPD protège tes données. Heureusement que je ne suis pas une entreprise : je suis un guide. Très attentif.",
+        "comment": "Le RGPD protège tes données. Heureusement que je ne suis pas une entreprise : je suis un guide. Très attentif.",
         "bluff": "Avec le RGPD, toutes les publicités en ligne sont interdites en Europe."
     }
 }

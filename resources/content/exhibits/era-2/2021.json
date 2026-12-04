@@ -5,10 +5,10 @@
     "kind": "real",
     "category": "espace",
     "emoji": "🚁",
-    "tagline": "Ingenuity décolle : premier vol motorisé sur une autre planète.",
+    "tagline": "Ingenuity décolle : premier vol motorisé sur une autre planète.",
     "summary": "Le 19 avril 2021, le petit hélicoptère Ingenuity de la NASA s'élève de 3 mètres au-dessus du sol de Mars et y reste environ 40 secondes. Prévu pour 5 vols d'essai, il en a finalement réalisé 72, jusqu'en janvier 2024, en servant d'éclaireur au rover Perseverance.",
     "body": [
-        "Voler sur Mars est très difficile : l'air y est environ cent fois moins dense que sur Terre. Pour se soulever, les pales d'Ingenuity tournent à près de 2 500 tours par minute.",
+        "Voler sur Mars est très difficile : l'air y est environ cent fois moins dense que sur Terre. Pour se soulever, les pales d'Ingenuity tournent à près de 2 500 tours par minute.",
         "Mars est si loin que les ordres mettent plusieurs minutes à arriver. Ingenuity vole donc tout seul, en suivant un plan de vol envoyé à l'avance.",
         "L'hélicoptère pèse 1,8 kg sur Terre. Il est arrivé sur Mars accroché sous le rover Perseverance, dans le cratère Jezero."
     ],
@@ -17,7 +17,7 @@
     "place": "Cratère Jezero (Mars)",
     "sources": [
         {
-            "label": "NASA : Ingenuity Mars Helicopter",
+            "label": "NASA : Ingenuity Mars Helicopter",
             "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
         }
     ],
