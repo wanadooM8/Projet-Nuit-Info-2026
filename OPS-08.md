@@ -1,14 +1,14 @@
 ---
 id: OPS-08
 title: Recette du curl refait sur le site en ligne + copie enregistrée du jury
-status: todo
+status: in_progress
 priority: P0
 track: OPS
 assignee: agent
 deps: [TRM-17, TRM-18]
 files: []
-owner:
-claimed_at:
+owner: gabriel-claude-curl-4
+claimed_at: 2026-12-04 06:55
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Après la refonte « curl joli » (TRM-17, TRM-18 ; vérifie aussi TRM-19, TRM-2
 
 ## Journal
 - 2026-12-04 05:50 — créée par gabriel-claude-design
+- 2026-12-04 06:55 — prise par gabriel-claude-curl-4
