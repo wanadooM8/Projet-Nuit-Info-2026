@@ -1,7 +1,7 @@
 ---
 id: OPS-02
 title: Vérifier le déploiement alwaysdata (curl, Vary, migrations)
-status: in_progress
+status: done
 priority: P0
 track: OPS
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [.github/workflows/ci-cd.yml]
 owner: ethan-claude-1
 claimed_at: 2026-12-04 03:19
-done_at:
+done_at: 2026-12-04 03:25
 ---
 
 ## Contexte
@@ -28,3 +28,4 @@ Défi curl : site en ligne jusqu'au 11/12, qui répond différemment selon le cl
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 03:19 — prise par ethan-claude-1
+- 2026-12-04 03:25 — terminée par ethan-claude-1 (HEAD 552d4ab) — Migrations lancées à chaque déploiement (ci-cd.yml). Base SQLite persistante sur alwaysdata : /home/projet-nuit-info/data/musee.sqlite (DB_DATABASE dans le .env serveur), hors du dossier rsync, donc jamais effacée. curl/Wget/HTTPie passent (200, <1,5 s) ; Laravel renvoie cache-control no-cache, private, donc le proxy alproxy ne cache rien. À faire par TRM-01 : ajouter Vary: User-Agent, Accept. Reste pour OPS-04 : vérifier l'accueil texte via curl quand TRM-02 sera fini. URL dans SPEC.md §10. Piège : SPEC.md/tasks/README.md n'étaient pas formatés et cassaient la CI (vp check) ; lancer npx vp fmt avant de pousser du Markdown.
