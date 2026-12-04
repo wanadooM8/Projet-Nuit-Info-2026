@@ -1,14 +1,14 @@
 ---
 id: MAS-05
 title: Finale 2046 : l'IA prend le contrôle, puis l'Humanité reprend la main
-status: todo
+status: in_progress
 priority: P0
 track: MAS
 assignee: agent
 deps: [MAS-03, MUS-01, CNT-05]
 files: [resources/js/components/finale]
-owner:
-claimed_at:
+owner: gabriel-claude-2
+claimed_at: 2026-12-04 04:31
 done_at:
 ---
 
@@ -27,3 +27,4 @@ Le climax voulu (« en 2046 l'IA prend le contrôle et c'est l'apocalypse »), c
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:31 — prise par gabriel-claude-2
