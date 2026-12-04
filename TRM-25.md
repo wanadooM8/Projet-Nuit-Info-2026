@@ -1,14 +1,14 @@
 ---
 id: TRM-25
 title: Live 3/8 : le plan navigable (frise par époque, sélection ↑↓)
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-23, TRM-12]
 files: [app/Http/Controllers/Live/MapController.php, app/Terminal/Live/Screens/MapFrame.php, tests/Feature/Live/LiveMapTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-1
+claimed_at: 2026-12-04 07:02
 done_at:
 ---
 
@@ -22,3 +22,4 @@ Spec : docs/superpowers/specs/2026-12-04-curl-live-design.md (à lire en entier 
 
 ## Journal
 - 2026-12-04 06:05 — créée par ethan-claude-1
+- 2026-12-04 07:02 — prise par gabriel-claude-curl-1
