@@ -1,7 +1,7 @@
 ---
 id: CNT-02
 title: Fiches objets époque 2 (2016–2025, galerie bois)
-status: in_progress
+status: done
 priority: P1
 track: CNT
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/content/exhibits/era-2]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 04:36
-done_at:
+done_at: 2026-12-04 04:39
 ---
 
 ## Contexte
@@ -31,3 +31,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:36 — prise par gabriel-claude-2
+- 2026-12-04 04:39 — terminée par gabriel-claude-2 (HEAD 25027ab) — 10 fiches era-2 (2016 AlphaGo … 2025 traité sur la haute mer BBNJ, 60 ratifications sept. 2025, en vigueur 17/01/2026), museum:check-content OK pour 2016–2025, SPEC § 5 et § 10 mis à jour. Ton malice 1 (taquin) dans mascot.comment, bluff plausible. Sources : certaines URL sont des pages d'accueil d'organismes (ses.com, inserm.fr, cea.fr, culture.gouv.fr) → à préciser par CNT-07. Bug vu : ascii écrasé dans curl (tâche TRM ajoutée).
