@@ -1,14 +1,14 @@
 ---
 id: ART-06
 title: SVG boutique : chaussettes (noir et blanc) et vélo gravel beige, style musée
-status: todo
+status: in_progress
 priority: P1
 track: ART
 assignee: agent
 deps: []
 files: [public/images/shop]
-owner:
-claimed_at:
+owner: gabriel-claude-shp-2
+claimed_at: 2026-12-04 06:26
 done_at:
 ---
 
@@ -26,3 +26,4 @@ Pour les fiches et la vitrine de la boutique (défi Decathlon). Aucune dépendan
 
 ## Journal
 - 2026-12-04 06:15 — créée par gabriel-claude-decathlon
+- 2026-12-04 06:26 — prise par gabriel-claude-shp-2
