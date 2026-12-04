@@ -9,8 +9,8 @@
 > - **Ce fichier** décrit le récit, la mascotte, les défis et les **contrats techniques** (§ 9) qui permettent
 >   à plusieurs agents de travailler en parallèle sans se marcher dessus.
 >
-> Statut : **v0 — à valider par l'équipe (tâche HUM-01)**. Toute modification d'un contrat (§ 9) se fait
-> dans ce fichier, dans le même commit que le code.
+> Statut : **v1 — validée (HUM-01, 4 décembre 2026, décisions au § 10)**. Toute modification d'un contrat
+> (§ 9) se fait dans ce fichier, dans le même commit que le code.
 
 ## 1. Pitch
 
@@ -27,7 +27,7 @@ vingt ans dans le futur ». Notre site **est** ce voyage.
    armé de ce qu'il a appris dans les salles, aide l'Humanité à reprendre la main — c'est la dernière
    réussite exposée — puis il est renvoyé en 2026 pour construire cet avenir.
 
-Nom de travail : **« Le Musée des Réussites »** (à valider — HUM-01).
+Nom : **« Le Musée des Réussites »** (validé — HUM-01).
 
 ## 2. Principes non négociables
 
@@ -69,7 +69,7 @@ Ce fichier ne fixe que le **niveau de malice de la mascotte** selon l'année :
 
 La racine de l'app porte `data-era` (1–4) de la salle courante.
 
-## 5. La collection (liste v0 — à valider, HUM-01)
+## 5. La collection (liste validée, HUM-01)
 
 Les tâches CNT-01…04 rédigent les fiches et **peuvent remplacer un objet** (en mettant ce tableau à jour,
 et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). Objets réels : faits vérifiés
@@ -123,8 +123,8 @@ et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). 
 
 ## 6. La mascotte (défi CESI — prioritaire)
 
-- **Qui** : l'IA obscure du sujet. Nom de travail **Kairo** (du grec _kairos_, le moment opportun).
-- **Apparence (proposition)** : un petit sablier flottant dont le sable est fait de pixels et dont l'écran
+- **Qui** : l'IA obscure du sujet. Nom validé : **Kairo** (du grec _kairos_, le moment opportun).
+- **Apparence (validée, planche ART-05)** : un petit sablier flottant dont le sable est fait de pixels et dont l'écran
   central sert de visage, dans le style flat à gros contours du musée (design.md § 4). Plus on avance dans le
   temps, plus le sable rougit et l'écran se fissure/glitche. Personnage 100 % original.
 - **Malice** : niveau 0–5 selon l'année affichée (§ 4). La malice change le ton et l'expression.
@@ -322,11 +322,28 @@ Répliques ≤ 140 caractères.
 bulle ou finale. Les raccourcis à une lettre ne sont actifs que hors champ de saisie et sont désactivables
 (WCAG 2.1.4).
 
-## 10. Questions ouvertes (HUM-01)
+### 9.8 IA générative côté serveur (CAS-04, SHP-04)
 
-- Nom du musée ? Nom et apparence de la mascotte ?
-- Liste des 41 objets (et l'objet 2025) : celle du § 5 ou celle du prototype ?
-- La finale 2046 (quiz pour reprendre la main) convient-elle ?
-- Déposer le prototype `musee-v3.html` dans le dépôt (HUM-06).
+- Fournisseur : **Anthropic**, modèle par défaut **`claude-haiku-5-5`** (rapide et sobre), appelé avec le
+  client HTTP de Laravel (`Http::`). **Aucun paquet ajouté.**
+- Variables d'environnement : `AI_API_KEY` (vide par défaut), `AI_MODEL` (`claude-haiku-5-5`),
+  `AI_TIMEOUT` (4 secondes), lues dans `config/services.php` sous `services.ai`. La clé n'est **jamais**
+  commitée : seulement dans le `.env` local et celui du serveur.
+- **Sans clé, ou en cas d'erreur ou de dépassement du délai, le site marche à l'identique** grâce aux textes
+  pré-écrits (repli déterministe). C'est le comportement par défaut en CI et en production tant que la clé
+  n'est pas posée.
+
+## 10. Décisions (HUM-01, HUM-03, HUM-06 — 4 décembre 2026)
+
+- **Nom** : « Le Musée des Réussites » ; **mascotte** : Kairo, le sablier à pixels de la planche ART-05.
+- **Collection** : la liste du § 5 fait foi. L'objet 2025 est choisi et vérifié par CNT-02, qui met le
+  tableau à jour.
+- **Finale 2046** : validée telle que décrite au § 6 (3 questions avec indices, toujours sautable).
+- **Prototype `musee-v3.html`** : il n'est pas disponible, on s'en passe. Pour le mouvement, `design.md` et le
+  couloir déjà porté par MUS-01 font foi.
+- **IA** : voir § 9.8. Le règlement officiel 2026 sur l'usage de l'IA n'a pas pu être vérifié, donc on
+  choisit l'option prudente : le site ne **dépend** jamais de l'IA, et l'usage d'outils d'IA (agents de code
+  et IA de Kairo) est **déclaré** dans le README de rendu (OPS-06).
+- **Casino (défi CGI)** : reste **en pause** (décision d'équipe antérieure, inchangée).
 - URL publique alwaysdata : **https://projet-nuit-info.alwaysdata.net** (déployée à chaque push sur `master`
   si la CI passe ; base SQLite persistante hors du dossier déployé, migrations lancées au déploiement).
