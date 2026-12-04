@@ -1,0 +1,113 @@
+/*
+ * Époque 4 (2036–2046) — « La Terre réparée » : salle blanche reprise par la nature.
+ * Référence : docs/maquettes/les-4-salles.png + design.md § 2, § 4, § 5.
+ * Vitesses : vue extérieure ×0.2 · mur ×0.5 · plafond/sol ×0.9 · mobilier ×0.8 · murs latéraux fixes.
+ * Malice (design.md § 5) : le lierre porte `.era-glitch` (FND-03), qui suit `--glitch` posé par Kairo.
+ */
+
+.era4-room {
+    position: absolute;
+    inset: 0;
+}
+
+/* Ciel, collines, éoliennes et panneaux solaires, vus par le plafond éventré et le mur ouvert */
+.era4-outside {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E %3Crect width='1200' height='800' fill='%23a9dcf0'/%3E %3Cpath d='M480 90q0-34 40-30 16-30 56-16 40-14 56 20 34 2 30 26z' fill='%23fbf6ea' stroke='%232b2233' stroke-width='4'/%3E %3Cpath d='M0 520q200-120 420-40t360-30 420 50V800H0z' fill='%236aa05a' stroke='%232b2233' stroke-width='4'/%3E %3Cpath d='M0 620q260-90 520-10t680-20V800H0z' fill='%234a8a3c' stroke='%232b2233' stroke-width='4'/%3E %3Cg transform='translate(150 360) scale(1)' stroke='%232b2233' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M-3 0h6l3 160h-12z' fill='%23fbf6ea'/%3E %3Cpath d='M0 0l-6-70 6-4 6 4z M0 0l64 30-2 7-7 1z M0 0l-58 38-5-5 1-7z' fill='%23fbf6ea'/%3E %3Ccircle r='6' fill='%23e9c46a'/%3E%3C/g%3E%3Cg transform='translate(300 420) scale(0.7)' stroke='%232b2233' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M-3 0h6l3 160h-12z' fill='%23fbf6ea'/%3E %3Cpath d='M0 0l-6-70 6-4 6 4z M0 0l64 30-2 7-7 1z M0 0l-58 38-5-5 1-7z' fill='%23fbf6ea'/%3E %3Ccircle r='6' fill='%23e9c46a'/%3E%3C/g%3E%3Cg transform='translate(980 380) scale(0.9)' stroke='%232b2233' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M-3 0h6l3 160h-12z' fill='%23fbf6ea'/%3E %3Cpath d='M0 0l-6-70 6-4 6 4z M0 0l64 30-2 7-7 1z M0 0l-58 38-5-5 1-7z' fill='%23fbf6ea'/%3E %3Ccircle r='6' fill='%23e9c46a'/%3E%3C/g%3E %3Cg stroke='%232b2233' stroke-width='3' fill='%233a2f8f'%3E%3Cpath d='M120 660l90-20 20 30-90 20z'/%3E%3Cpath d='M240 650l90-20 20 30-90 20z'/%3E%3Cpath d='M880 650l90-20 20 30-90 20z'/%3E%3C/g%3E %3C/svg%3E");
+    background-size: 120vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.2px * var(--k, 1)) 0;
+}
+
+.era4-wall {
+    position: absolute;
+    top: 14%;
+    bottom: 26%;
+    left: 12%;
+    right: 12%;
+    background-color: var(--era-wall, #efe9dc);
+    background-image: linear-gradient(transparent 94%, #e6dfcf 94%);
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+    border-bottom: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era4-ivy {
+    position: absolute;
+    top: 0;
+    bottom: 30%;
+    left: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500' viewBox='0 0 1200 500' preserveAspectRatio='none'%3E%3Cg transform='translate(60 0)'%3E%3Cg stroke='%232b2233' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M0 0q40 40 30 90t40 80 10 90' fill='none' stroke='%232f7a4a' stroke-width='4'/%3E%3Cpath d='M20 30q14-14 26 0-12 14-26 0z' transform='rotate(20 20 30)' fill='%234f9a3e'/%3E%3Cpath d='M34 70q14-14 26 0-12 14-26 0z' transform='rotate(-30 34 70)' fill='%234f9a3e'/%3E%3Cpath d='M28 110q14-14 26 0-12 14-26 0z' transform='rotate(40 28 110)' fill='%234f9a3e'/%3E%3Cpath d='M48 150q14-14 26 0-12 14-26 0z' transform='rotate(-20 48 150)' fill='%234f9a3e'/%3E%3Cpath d='M70 190q14-14 26 0-12 14-26 0z' transform='rotate(30 70 190)' fill='%234f9a3e'/%3E%3Cpath d='M66 230q14-14 26 0-12 14-26 0z' transform='rotate(-40 66 230)' fill='%234f9a3e'/%3E%3Cpath d='M76 260q14-14 26 0-12 14-26 0z' transform='rotate(10 76 260)' fill='%234f9a3e'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1080 0) scale(-1 1)'%3E%3Cg stroke='%232b2233' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M0 0q40 40 30 90t40 80 10 90' fill='none' stroke='%232f7a4a' stroke-width='4'/%3E%3Cpath d='M20 30q14-14 26 0-12 14-26 0z' transform='rotate(20 20 30)' fill='%234f9a3e'/%3E%3Cpath d='M34 70q14-14 26 0-12 14-26 0z' transform='rotate(-30 34 70)' fill='%234f9a3e'/%3E%3Cpath d='M28 110q14-14 26 0-12 14-26 0z' transform='rotate(40 28 110)' fill='%234f9a3e'/%3E%3Cpath d='M48 150q14-14 26 0-12 14-26 0z' transform='rotate(-20 48 150)' fill='%234f9a3e'/%3E%3Cpath d='M70 190q14-14 26 0-12 14-26 0z' transform='rotate(30 70 190)' fill='%234f9a3e'/%3E%3Cpath d='M66 230q14-14 26 0-12 14-26 0z' transform='rotate(-40 66 230)' fill='%234f9a3e'/%3E%3Cpath d='M76 260q14-14 26 0-12 14-26 0z' transform='rotate(10 76 260)' fill='%234f9a3e'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.5px * var(--k, 1)) 0;
+}
+
+.era4-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12.2%;
+    background-size: 100% 100%;
+}
+
+.era4-side-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 14%, 100% 74%, 0 100%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'%3E %3Cpath fill-rule='evenodd' d='M0 0H100V100H0Z M8 30L30 22 52 30 70 26 88 34 92 52 84 64 90 76 66 84 40 78 18 86 10 70 14 54Z' fill='%23e6dfcf'/%3E %3Cpath d='M8 30L30 22 52 30 70 26 88 34 92 52 84 64 90 76 66 84 40 78 18 86 10 70 14 54Z' fill='none' stroke='%23b4532f' stroke-width='9' stroke-dasharray='7 3' vector-effect='non-scaling-stroke'/%3E %3Cpath d='M8 30L30 22 52 30 70 26 88 34 92 52 84 64 90 76 66 84 40 78 18 86 10 70 14 54Z' fill='none' stroke='%232b2233' stroke-width='3' vector-effect='non-scaling-stroke'/%3E %3C/svg%3E");
+    border-right: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era4-side-r {
+    right: 0;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 74%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'%3E %3Crect width='100' height='100' fill='%23e6dfcf'/%3E %3Cpath d='M30 30L80 22V56L30 60Z' fill='%23a9dcf0' stroke='%23e9c46a' stroke-width='9' vector-effect='non-scaling-stroke'/%3E %3Cpath d='M30 30L80 22V56L30 60Z' fill='none' stroke='%232b2233' stroke-width='3' vector-effect='non-scaling-stroke'/%3E %3Cpath d='M30 30L80 22V56L30 60Z' fill='none' stroke='%232b2233' stroke-width='2' transform='translate(4 3) scale(0.92)' vector-effect='non-scaling-stroke' opacity='0'/%3E %3C/svg%3E");
+    border-left: 0.35vmin solid var(--ink, #2b2233);
+}
+
+.era4-ceiling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='140' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E %3Cpath fill-rule='evenodd' d='M0 0H1200V140H0Z M180 0L200 40 250 30 300 70 360 50 420 90 520 60 600 100 680 70 760 96 820 50 900 66 950 30 1000 40 1020 0Z' fill='%23efe9dc' stroke='%232b2233' stroke-width='3' vector-effect='non-scaling-stroke'/%3E %3Cpath d='M300 70l10 30M600 100l-6 30M820 50l14 34' stroke='%232b2233' stroke-width='2' vector-effect='non-scaling-stroke'/%3E %3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(-52deg);
+    transform-origin: 50% 100%;
+}
+
+/* Parquet clair */
+.era4-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 26%;
+    background-color: var(--era-floor, #d9a86a);
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0 9vmin,
+        rgb(43 34 51 / 0.18) 9vmin 9.3vmin
+    );
+    background-position: calc(var(--x, 0) * -0.9px * var(--k, 1)) 0;
+    transform: perspective(220px) rotateX(52deg);
+    transform-origin: 50% 0;
+    border-top: 0.35vmin solid var(--ink, #2b2233);
+}
+
+/* Mobilier ×0.8 : grande plante en pot blanc cerclé d'or à droite, petite plante à gauche */
+.era4-furniture {
+    position: absolute;
+    top: 14%;
+    bottom: 22%;
+    left: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='540' viewBox='0 0 1280 540' preserveAspectRatio='xMidYMax meet'%3E %3Cg stroke='%232b2233' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'%3E %3Cpath d='M1080 420V250M1080 330l-60-60M1080 300l50-70M1080 380l60-40M1080 360l-70 10' fill='none' stroke='%232f7a4a' stroke-width='6'/%3E %3Cpath d='M1010 262q14-14 26 0-12 14-26 0z' transform='rotate(200 1010 262)' fill='%234a8a3c'/%3E%3Cpath d='M1124 226q14-14 26 0-12 14-26 0z' transform='rotate(-40 1124 226)' fill='%234a8a3c'/%3E%3Cpath d='M1138 334q14-14 26 0-12 14-26 0z' transform='rotate(-10 1138 334)' fill='%234a8a3c'/%3E%3Cpath d='M1004 366q14-14 26 0-12 14-26 0z' transform='rotate(170 1004 366)' fill='%234a8a3c'/%3E%3Cpath d='M1070 240q14-14 26 0-12 14-26 0z' transform='rotate(-90 1070 240)' fill='%234a8a3c'/%3E%3Cpath d='M1050 300q14-14 26 0-12 14-26 0z' transform='rotate(160 1050 300)' fill='%234a8a3c'/%3E%3Cpath d='M1100 280q14-14 26 0-12 14-26 0z' transform='rotate(-60 1100 280)' fill='%234a8a3c'/%3E %3Cpath d='M1020 420h120l-14 112h-92z' fill='%23fbf6ea'/%3E %3Cpath d='M1024 448h112' stroke='%23e9c46a' stroke-width='10'/%3E %3Cpath d='M190 500V420M190 450l-36-30M190 440l30-30' fill='none' stroke='%232f7a4a' stroke-width='5'/%3E %3Cpath d='M150 416q14-14 26 0-12 14-26 0z' transform='rotate(200 150 416)' fill='%234f9a3e'/%3E%3Cpath d='M216 406q14-14 26 0-12 14-26 0z' transform='rotate(-40 216 406)' fill='%234f9a3e'/%3E%3Cpath d='M186 412q14-14 26 0-12 14-26 0z' transform='rotate(-90 186 412)' fill='%234f9a3e'/%3E %3Cpath d='M160 480h60l-8 52h-44z' fill='%23fbf6ea'/%3E %3C/g%3E%3C/svg%3E");
+    background-size: 100vw 100%;
+    background-repeat: repeat-x;
+    background-position: calc(var(--x, 0) * -0.8px * var(--k, 1)) 100%;
+}
