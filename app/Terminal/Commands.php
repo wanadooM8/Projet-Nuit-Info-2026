@@ -14,42 +14,33 @@ use Illuminate\Support\Str;
 final class Commands
 {
     /**
-     * @var list<array{route: string, method: 'GET'|'POST', path: string, summary: string, details: string}>
+     * Dans l'ordre de visite ; `label` (≤ 14 colonnes) sert aux listes « libellé → commande ».
+     *
+     * @var list<array{route: string, method: 'GET'|'POST', path: string, label: string, summary: string, details: string}>
      */
     private const DEFINITIONS = [
         [
-            'route' => 'home',
-            'method' => 'GET',
-            'path' => '',
-            'summary' => 'Revenir à l\'accueil',
-            'details' => 'Le hall du musée : la présentation et cette liste de commandes.',
-        ],
-        [
             'route' => 'museum.year',
             'method' => 'GET',
-            'path' => '/annee/'.CorridorController::ARRIVAL_YEAR,
+            'path' => '/'.CorridorController::ARRIVAL_YEAR,
+            'label' => 'Une salle',
             'summary' => 'Entrer dans la salle d\'une année',
             'details' => 'Une salle par année, de 2006 à 2046 : l\'objet exposé, son histoire, '
-                .'ce qu\'en dit Kairo. Change l\'année dans l\'adresse.',
+                .'ce qu\'en dit Kairo. Change l\'année dans l\'adresse (/2012, /2046…).',
         ],
         [
             'route' => 'museum.map',
             'method' => 'GET',
             'path' => '/plan',
+            'label' => 'Le plan',
             'summary' => 'Le plan du musée',
             'details' => 'Les 41 salles sur une frise, regroupées par époque.',
-        ],
-        [
-            'route' => 'museum.vote',
-            'method' => 'POST',
-            'path' => '/annee/'.CorridorController::ARRIVAL_YEAR.'/vote',
-            'summary' => 'Voter ♥ pour l\'objet d\'une année',
-            'details' => 'Ton vote compte aussi sur le site web : le compteur est partagé.',
         ],
         [
             'route' => 'travel',
             'method' => 'GET',
             'path' => '/voyage/2046',
+            'label' => 'Voyage animé',
             'summary' => 'Voyager dans le temps',
             'details' => 'Un saut animé vers l\'année choisie. Attention à 2046…',
         ],
@@ -57,13 +48,23 @@ final class Commands
             'route' => 'mascot',
             'method' => 'GET',
             'path' => '/mascotte',
+            'label' => 'Kairo',
             'summary' => 'Parler à Kairo',
             'details' => 'Kairo, ton guide. Serviable en 2006… beaucoup moins en 2046.',
+        ],
+        [
+            'route' => 'museum.vote',
+            'method' => 'POST',
+            'path' => '/annee/'.CorridorController::ARRIVAL_YEAR.'/vote',
+            'label' => 'Voter ♥',
+            'summary' => 'Voter ♥ pour l\'objet d\'une année',
+            'details' => 'Ton vote compte aussi sur le site web : le compteur est partagé.',
         ],
         [
             'route' => 'shop.index',
             'method' => 'GET',
             'path' => '/boutique',
+            'label' => 'La boutique',
             'summary' => 'La boutique du musée',
             'details' => 'Les souvenirs du musée, chacun présenté à sa façon.',
         ],
@@ -71,15 +72,24 @@ final class Commands
             'route' => 'help',
             'method' => 'GET',
             'path' => '/aide',
+            'label' => 'L\'aide',
             'summary' => 'L\'aide',
             'details' => 'Toutes les commandes expliquées, et les options d\'affichage.',
+        ],
+        [
+            'route' => 'home',
+            'method' => 'GET',
+            'path' => '',
+            'label' => 'Accueil',
+            'summary' => 'Revenir à l\'accueil',
+            'details' => 'Le hall du musée : la présentation et la liste des commandes.',
         ],
     ];
 
     /**
      * Les commandes dont l'écran terminal existe, dans l'ordre de visite.
      *
-     * @return list<array{route: string, method: 'GET'|'POST', path: string, summary: string, details: string}>
+     * @return list<array{route: string, method: 'GET'|'POST', path: string, label: string, summary: string, details: string}>
      */
     public static function available(): array
     {
@@ -90,13 +100,15 @@ final class Commands
     }
 
     /**
-     * La ligne à copier-coller, par exemple `curl -sL https://site/plan`.
+     * La ligne à copier-coller, par exemple `curl -sL https://site/plan` ; un POST s'écrit
+     * `curl -sL -d "" https://site/annee/2026/vote` (plus court et plus sûr que `-X POST`, qui suivrait
+     * aussi les redirections en POST).
      *
      * @param  array{method: 'GET'|'POST', path: string}  $command
      */
     public static function curl(array $command): string
     {
-        $method = $command['method'] === 'POST' ? '-X POST ' : '';
+        $method = $command['method'] === 'POST' ? '-d "" ' : '';
 
         return 'curl -sL '.$method.self::baseUrl().$command['path'];
     }
