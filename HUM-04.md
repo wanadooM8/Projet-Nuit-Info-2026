@@ -1,14 +1,14 @@
 ---
 id: HUM-04
 title: Défis : vérifier les inscriptions et noter les modalités de rendu
-status: todo
+status: in_progress
 priority: P1
 track: HUM
 assignee: human
 deps: []
 files: []
-owner:
-claimed_at:
+owner: gabriel
+claimed_at: 2026-12-04 04:15
 done_at:
 ---
 
@@ -24,3 +24,4 @@ Défis visés : All in sur l'UX (CGI), curl-moi ça (Othila), Description Produi
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:15 — prise par gabriel
