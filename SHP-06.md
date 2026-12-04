@@ -1,0 +1,31 @@
+---
+id: SHP-06
+title: Fiche chaussettes : lots, zones renforcées, entretien, impact climat (niveau 1)
+status: todo
+priority: P1
+track: SHP
+assignee: agent
+deps: [SHP-01]
+files: [resources/js/components/shop/everyday]
+owner:
+claimed_at:
+done_at:
+---
+
+## Contexte
+Défi Decathlon, niveau 1 « interface à géométrie variable » : le produit simple du quotidien. Sections chargées par le registre de SHP-01 (fichiers <clé>.section.tsx, ne pas toucher show.tsx ni le registre ; props {product, data}). Ton court et direct, peu de chiffres.
+
+## À faire
+- lots.section.tsx : choix 1, 2 ou 3 lots de 3 paires ⇒ prix total et prix par paire calculés depuis price ; couleur (noir / blanc) ; tailles indisponibles grisées (données du JSON).
+- reinforced-zones.section.tsx : SVG d'un pied (style musée : aplats, contour #2b2233) où talon, orteils et semelle « bouclette » s'allument au survol ou au focus ; texte de la fonctionnalité réelle.
+- care.section.tsx : composition (79 % coton…) et consignes d'entretien en SVG dessinés, pas en emojis.
+- climate.section.tsx : impact réel 1,453 kg CO2e découpé (transport, usage, fin de vie) en barres simples, avec une comparaison concrète et sourcée.
+- Accessible au clavier, aucune couleur hors jetons (design.md 10.1).
+
+## Fini quand
+- [ ] La fiche chaussettes affiche ces 4 sections, dans l'ordre de catalog.json.
+- [ ] Test anti « AI slop » (design.md 10.1) passé.
+- [ ] Définition de « fini » commune (tasks/README.md, étape 6) et code intégré sur master.
+
+## Journal
+- 2026-12-04 06:14 — créée par gabriel-claude-decathlon
