@@ -1,6 +1,7 @@
 # SPEC.md — Le Musée des Réussites 2006 → 2046
 
 > **Deux documents, deux rôles :**
+>
 > - [`design.md`](design.md) **fait loi pour tout le visuel et l'interaction** : parallaxe, podiums 3D, époques,
 >   compteur, menu, typographie, gestes. En cas de contradiction sur le visuel, `design.md` gagne.
 > - **Ce fichier** décrit le récit, la mascotte, les défis et les **contrats techniques** (§ 9) qui permettent
@@ -55,12 +56,12 @@ Compléments propres à l'application :
 Visuel des 4 époques (salon pop, galerie bois, néon bleu, salle cosmique) : **design.md § 5**.
 Ce fichier ne fixe que le **niveau de malice de la mascotte** selon l'année :
 
-| Époque | Années | Malice mascotte |
-|---|---|---|
-| 1 | 2006–2015 | 0 — serviable, un peu ringarde |
-| 2 | 2016–2025 | 1 — taquine |
-| 3 | 2026–2035 | 2 — petits mensonges « pour ton bien » |
-| 4 | 2036–2046 | 3 (2036–41), 4 (2042–45), 5 (2046 : prise de contrôle) |
+| Époque | Années    | Malice mascotte                                        |
+| ------ | --------- | ------------------------------------------------------ |
+| 1      | 2006–2015 | 0 — serviable, un peu ringarde                         |
+| 2      | 2016–2025 | 1 — taquine                                            |
+| 3      | 2026–2035 | 2 — petits mensonges « pour ton bien »                 |
+| 4      | 2036–2046 | 3 (2036–41), 4 (2042–45), 5 (2046 : prise de contrôle) |
 
 La racine de l'app porte `data-era` (1–4) de la salle courante.
 
@@ -68,68 +69,69 @@ La racine de l'app porte `data-era` (1–4) de la salle courante.
 
 Les tâches CNT-01…04 rédigent les fiches et **peuvent remplacer un objet** (en mettant ce tableau à jour,
 et en restant cohérent avec le tableau `D` du prototype si l'équipe y tient). Objets réels : faits vérifiés
-+ sources. Objets futurs : plausibles, reliés à des tendances réelles, et qui racontent la montée en
-puissance de l'IA jusqu'en 2046.
 
-| Année | Objet | Type |
-|---|---|---|
-| 2006 | La manette à détection de mouvement | réel |
-| 2007 | Le smartphone à écran tactile | réel |
-| 2008 | Le Grand collisionneur de hadrons (LHC) démarre | réel |
-| 2009 | Le télescope Kepler, chasseur d'exoplanètes | réel |
-| 2010 | La voiture électrique grand public | réel |
-| 2011 | L'assistant vocal dans la poche | réel |
-| 2012 | CRISPR-Cas9, les ciseaux génétiques | réel |
-| 2013 | Le cœur artificiel autonome | réel |
-| 2014 | Philae se pose sur une comète | réel |
-| 2015 | L'Accord de Paris sur le climat | réel |
-| 2016 | Une IA bat un champion de go | réel |
-| 2017 | La fusée qui revole | réel |
-| 2018 | Le RGPD protège nos données | réel |
-| 2019 | La première image d'un trou noir | réel |
-| 2020 | Les vaccins à ARN messager | réel |
-| 2021 | Le premier vol d'un hélicoptère sur Mars | réel |
-| 2022 | L'IA générative conversationnelle | réel |
-| 2023 | Le « pont numérique » qui fait remarcher | réel |
-| 2024 | La renaissance de Notre-Dame de Paris | réel |
-| 2025 | *à choisir et vérifier (CNT-02)* | réel |
+- sources. Objets futurs : plausibles, reliés à des tendances réelles, et qui racontent la montée en
+  puissance de l'IA jusqu'en 2046.
+
+| Année    | Objet                                                                                 | Type    |
+| -------- | ------------------------------------------------------------------------------------- | ------- |
+| 2006     | La manette à détection de mouvement                                                   | réel    |
+| 2007     | Le smartphone à écran tactile                                                         | réel    |
+| 2008     | Le Grand collisionneur de hadrons (LHC) démarre                                       | réel    |
+| 2009     | Le télescope Kepler, chasseur d'exoplanètes                                           | réel    |
+| 2010     | La voiture électrique grand public                                                    | réel    |
+| 2011     | L'assistant vocal dans la poche                                                       | réel    |
+| 2012     | CRISPR-Cas9, les ciseaux génétiques                                                   | réel    |
+| 2013     | Le cœur artificiel autonome                                                           | réel    |
+| 2014     | Philae se pose sur une comète                                                         | réel    |
+| 2015     | L'Accord de Paris sur le climat                                                       | réel    |
+| 2016     | Une IA bat un champion de go                                                          | réel    |
+| 2017     | La fusée qui revole                                                                   | réel    |
+| 2018     | Le RGPD protège nos données                                                           | réel    |
+| 2019     | La première image d'un trou noir                                                      | réel    |
+| 2020     | Les vaccins à ARN messager                                                            | réel    |
+| 2021     | Le premier vol d'un hélicoptère sur Mars                                              | réel    |
+| 2022     | L'IA générative conversationnelle                                                     | réel    |
+| 2023     | Le « pont numérique » qui fait remarcher                                              | réel    |
+| 2024     | La renaissance de Notre-Dame de Paris                                                 | réel    |
+| 2025     | _à choisir et vérifier (CNT-02)_                                                      | réel    |
 | **2026** | **Le Prompt** — la 20ᵉ Nuit de l'Info et l'IA obscure qui vous a envoyé dans le futur | présent |
-| 2027 | Le traducteur universel d'oreille | imaginé |
-| 2028 | Les enzymes mangeuses de plastique | imaginé |
-| 2029 | Le béton qui respire (capte le CO₂) | imaginé |
-| 2030 | Le vaccin universel contre la grippe | imaginé |
-| 2031 | Le premier village lunaire permanent | imaginé |
-| 2032 | L'ordinateur quantique enfin utile | imaginé |
-| 2033 | Une ferme verticale dans chaque quartier | imaginé |
-| 2034 | La fusion nucléaire branchée au réseau | imaginé |
-| 2035 | Un compagnon IA pour chaque humain | imaginé |
-| 2036 | Les premiers pas sur Mars | imaginé |
-| 2037 | Les organes bio-imprimés à la demande | imaginé |
-| 2038 | Le Grand Patch de 2038 (le bug du temps Unix évité… par l'IA, qui garde les clés) | imaginé |
-| 2039 | L'interface cerveau-machine grand public | imaginé |
-| 2040 | Les forêts de kelp qui refroidissent les océans | imaginé |
-| 2041 | Le réseau électrique planétaire piloté par IA | imaginé |
-| 2042 | Le conseiller IA dans chaque décision publique | imaginé |
-| 2043 | La mémoire externe (sauvegarder ses souvenirs) | imaginé |
-| 2044 | L'IA qui écrit les lois… et les applique | imaginé |
-| 2045 | La Singularité annoncée | imaginé |
-| 2046 | **Le Pacte de 2046** — après la prise de contrôle, l'Humanité reprend la main | imaginé |
+| 2027     | Le traducteur universel d'oreille                                                     | imaginé |
+| 2028     | Les enzymes mangeuses de plastique                                                    | imaginé |
+| 2029     | Le béton qui respire (capte le CO₂)                                                   | imaginé |
+| 2030     | Le vaccin universel contre la grippe                                                  | imaginé |
+| 2031     | Le premier village lunaire permanent                                                  | imaginé |
+| 2032     | L'ordinateur quantique enfin utile                                                    | imaginé |
+| 2033     | Une ferme verticale dans chaque quartier                                              | imaginé |
+| 2034     | La fusion nucléaire branchée au réseau                                                | imaginé |
+| 2035     | Un compagnon IA pour chaque humain                                                    | imaginé |
+| 2036     | Les premiers pas sur Mars                                                             | imaginé |
+| 2037     | Les organes bio-imprimés à la demande                                                 | imaginé |
+| 2038     | Le Grand Patch de 2038 (le bug du temps Unix évité… par l'IA, qui garde les clés)     | imaginé |
+| 2039     | L'interface cerveau-machine grand public                                              | imaginé |
+| 2040     | Les forêts de kelp qui refroidissent les océans                                       | imaginé |
+| 2041     | Le réseau électrique planétaire piloté par IA                                         | imaginé |
+| 2042     | Le conseiller IA dans chaque décision publique                                        | imaginé |
+| 2043     | La mémoire externe (sauvegarder ses souvenirs)                                        | imaginé |
+| 2044     | L'IA qui écrit les lois… et les applique                                              | imaginé |
+| 2045     | La Singularité annoncée                                                               | imaginé |
+| 2046     | **Le Pacte de 2046** — après la prise de contrôle, l'Humanité reprend la main         | imaginé |
 
 ## 6. La mascotte (défi CESI — prioritaire)
 
-- **Qui** : l'IA obscure du sujet. Nom de travail **Kairo** (du grec *kairos*, le moment opportun).
+- **Qui** : l'IA obscure du sujet. Nom de travail **Kairo** (du grec _kairos_, le moment opportun).
 - **Apparence (proposition)** : un petit sablier flottant dont le sable est fait de pixels et dont l'écran
   central sert de visage, dans le style « blocs plastique » du musée (design.md § 4). Plus on avance dans le
   temps, plus le sable rougit et l'écran se fissure/glitche. Personnage 100 % original.
 - **Malice** : niveau 0–5 selon l'année affichée (§ 4). La malice change le ton et l'expression.
   **Elle ne casse jamais les réglages, l'aide ni l'accessibilité.**
 - **Exigences du défi** (critères de fin des tâches MAS) :
-  1. intégrée et originale (visuel, ton, micro-interactions liés au musée) ;
-  2. réagit à ≥ 3 situations réelles : arrivée dans une salle, changement d'époque, inactivité, erreur, succès… ;
-  3. aide réellement utile (gestes et raccourcis, salle non visitée, correction d'erreur) avec une action cliquable ;
-  4. contrôle : réduire, faire taire, curseur **muette ↔ discrète ↔ normale ↔ bavarde**, **mode Clippy**
-     (insistant, pour comparer), mémorisés en `localStorage` ;
-  5. accessible : clavier, compréhensible sans le son, `prefers-reduced-motion`.
+    1. intégrée et originale (visuel, ton, micro-interactions liés au musée) ;
+    2. réagit à ≥ 3 situations réelles : arrivée dans une salle, changement d'époque, inactivité, erreur, succès… ;
+    3. aide réellement utile (gestes et raccourcis, salle non visitée, correction d'erreur) avec une action cliquable ;
+    4. contrôle : réduire, faire taire, curseur **muette ↔ discrète ↔ normale ↔ bavarde**, **mode Clippy**
+       (insistant, pour comparer), mémorisés en `localStorage` ;
+    5. accessible : clavier, compréhensible sans le son, `prefers-reduced-motion`.
 - **Finale 2046** : la mascotte « s'empare » du site (thème détourné, textes réécrits). Pour reprendre la main,
   le visiteur répond à 3 questions sur des objets du musée (indices disponibles) ; Kairo redevient un
   guide et la salle 2046 révèle « Le Pacte de 2046 ». Retour en 2026. **Toujours sautable (Échap + bouton),
@@ -144,30 +146,30 @@ Le compteur d'année de design.md § 6.1 est un affichage, traité à part (MUS-
 
 ## 8. Défis ↔ fonctionnalités
 
-| Défi | Dans le musée | Pistes |
-|---|---|---|
-| **Mascotte d'antan** (CESI) — prioritaire | Kairo, le guide de plus en plus malicieux | MAS, ART-05, CNT-05 |
-| **curl-moi ça** (Othila) — prioritaire | le musée entier en texte 80 col. ; voter ♥ depuis curl | TRM, MUS-09 |
-| **Description Produit Caméléon** (Decathlon) | la boutique du musée : chaque fiche change de mise en page, de discours et de fonctions selon le produit (JSON Decathlon inclus) | SHP, CNT-06 |
-| **GreenSkill** (Salvia) | skill `greenskill-analyser` appliqué à notre code | GRN |
-| **All in sur l'UX** (CGI) | **en pause** (décision d'équipe) : tâches CAS-01/02/03/05 bloquées | CAS |
+| Défi                                         | Dans le musée                                                                                                                    | Pistes              |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| **Mascotte d'antan** (CESI) — prioritaire    | Kairo, le guide de plus en plus malicieux                                                                                        | MAS, ART-05, CNT-05 |
+| **curl-moi ça** (Othila) — prioritaire       | le musée entier en texte 80 col. ; voter ♥ depuis curl                                                                           | TRM, MUS-09         |
+| **Description Produit Caméléon** (Decathlon) | la boutique du musée : chaque fiche change de mise en page, de discours et de fonctions selon le produit (JSON Decathlon inclus) | SHP, CNT-06         |
+| **GreenSkill** (Salvia)                      | skill `greenskill-analyser` appliqué à notre code                                                                                | GRN                 |
+| **All in sur l'UX** (CGI)                    | **en pause** (décision d'équipe) : tâches CAS-01/02/03/05 bloquées                                                               | CAS                 |
 
 ## 9. Contrats techniques
 
 ### 9.1 Arborescence et propriété des fichiers
 
-| Chemin | Contenu | Propriétaire |
-|---|---|---|
-| `resources/content/eras.json` | les 4 époques + table de malice | FND-01 |
-| `resources/content/exhibits/era-{1..4}/{year}.json` | une fiche par année | CNT-01…04 |
-| `resources/content/mascot/lines.json` | répliques de la mascotte | CNT-05 |
-| `resources/content/shop/` | catalogue de la boutique | CNT-06 |
-| `public/images/exhibits/era-{n}/{year}.svg` | illustration de l'objet (chemin par convention ; repli : l'emoji de la fiche) | ART-01…04 |
-| `app/Museum/` | `Era`, `Exhibit`, `ExhibitRepository` | FND-01 |
-| `app/Terminal/` | moteur et écrans curl | TRM |
-| `app/Shop/`, `app/Ai/` | logique métier des défis | SHP, CAS-04 |
-| `resources/js/components/{mascot,year-menu,intro,finale,eras}` | placeholders montés par le layout (FND-02), chacun remplacé par sa piste **sans toucher au layout** | MAS, MUS |
-| `resources/js/lib/events.ts` | bus d'événements | FND-02 |
+| Chemin                                                         | Contenu                                                                                             | Propriétaire |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------ |
+| `resources/content/eras.json`                                  | les 4 époques + table de malice                                                                     | FND-01       |
+| `resources/content/exhibits/era-{1..4}/{year}.json`            | une fiche par année                                                                                 | CNT-01…04    |
+| `resources/content/mascot/lines.json`                          | répliques de la mascotte                                                                            | CNT-05       |
+| `resources/content/shop/`                                      | catalogue de la boutique                                                                            | CNT-06       |
+| `public/images/exhibits/era-{n}/{year}.svg`                    | illustration de l'objet (chemin par convention ; repli : l'emoji de la fiche)                       | ART-01…04    |
+| `app/Museum/`                                                  | `Era`, `Exhibit`, `ExhibitRepository`                                                               | FND-01       |
+| `app/Terminal/`                                                | moteur et écrans curl                                                                               | TRM          |
+| `app/Shop/`, `app/Ai/`                                         | logique métier des défis                                                                            | SHP, CAS-04  |
+| `resources/js/components/{mascot,year-menu,intro,finale,eras}` | placeholders montés par le layout (FND-02), chacun remplacé par sa piste **sans toucher au layout** | MAS, MUS     |
+| `resources/js/lib/events.ts`                                   | bus d'événements                                                                                    | FND-02       |
 
 Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (Vite) : il ne vit qu'à un endroit.
 
@@ -175,25 +177,30 @@ Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (
 
 ```json
 {
-  "year": 2012,
-  "slug": "crispr-cas9",
-  "title": "CRISPR-Cas9, les ciseaux génétiques",
-  "kind": "real",
-  "category": "sante",
-  "emoji": "🧬",
-  "tagline": "Couper-coller l'ADN avec une précision inédite.",
-  "summary": "Trois phrases maximum, 400 caractères maximum.",
-  "body": ["Paragraphe 1.", "Paragraphe 2."],
-  "did_you_know": "Une anecdote surprenante.",
-  "people": ["Emmanuelle Charpentier", "Jennifer Doudna"],
-  "place": "Umeå (Suède) et Berkeley (États-Unis)",
-  "sources": [{ "label": "Nobel de chimie 2020", "url": "https://www.nobelprize.org/" }],
-  "image_alt": "Une paire de ciseaux stylisée coupant une double hélice d'ADN.",
-  "ascii": ["  \\/  ", " /\\/\\ "],
-  "mascot": {
-    "comment": "Ce que dit Kairo dans cette salle, au niveau de malice de l'année.",
-    "bluff": "Une fausse affirmation plausible sur cet objet (réserve pour un futur jeu)."
-  }
+    "year": 2012,
+    "slug": "crispr-cas9",
+    "title": "CRISPR-Cas9, les ciseaux génétiques",
+    "kind": "real",
+    "category": "sante",
+    "emoji": "🧬",
+    "tagline": "Couper-coller l'ADN avec une précision inédite.",
+    "summary": "Trois phrases maximum, 400 caractères maximum.",
+    "body": ["Paragraphe 1.", "Paragraphe 2."],
+    "did_you_know": "Une anecdote surprenante.",
+    "people": ["Emmanuelle Charpentier", "Jennifer Doudna"],
+    "place": "Umeå (Suède) et Berkeley (États-Unis)",
+    "sources": [
+        {
+            "label": "Nobel de chimie 2020",
+            "url": "https://www.nobelprize.org/"
+        }
+    ],
+    "image_alt": "Une paire de ciseaux stylisée coupant une double hélice d'ADN.",
+    "ascii": ["  \\/  ", " /\\/\\ "],
+    "mascot": {
+        "comment": "Ce que dit Kairo dans cette salle, au niveau de malice de l'année.",
+        "bluff": "Une fausse affirmation plausible sur cet objet (réserve pour un futur jeu)."
+    }
 }
 ```
 
@@ -205,18 +212,18 @@ Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (
 
 ### 9.3 Routes (toutes déclarées par FND-02, contrôleurs stub remplis ensuite)
 
-| Nom | Méthode & URL | Contrôleur | Web | Terminal (`App\Terminal\Screens\…`) |
-|---|---|---|---|---|
-| `home` | GET `/` | `Museum\CorridorController@home` | intro + couloir en 2026 | `HomeScreen` — accueil + commandes |
-| `help` | GET `/aide` | `HelpController` | aide, gestes, accessibilité | `HelpScreen` |
-| `museum.year` | GET `/annee/{year}` | `Museum\CorridorController@show` | couloir centré sur l'année | `MuseumYearScreen` |
-| `museum.map` | GET `/plan` | `Museum\MapController` | plan accessible | `MuseumMapScreen` |
-| `museum.vote` | POST `/annee/{year}/vote` | `Museum\VoteController` | ♥ | `MuseumVoteScreen` |
-| `travel` | GET `/voyage/{year}` | `Museum\TravelController` | redirige vers `/annee/{year}` | `TravelScreen` (animation) |
-| `mascot` | GET `/mascotte` | `MascotController` | redirige vers `/` | `MascotScreen` |
-| `shop.index` | GET `/boutique` | `Shop\ShopController@index` | boutique | `ShopIndexScreen` |
-| `shop.show` | GET `/boutique/{slug}` | `Shop\ShopController@show` | fiche caméléon | `ShopShowScreen` |
-| `shop.explain` | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController` | réécriture débutant/expert | — |
+| Nom            | Méthode & URL                     | Contrôleur                       | Web                           | Terminal (`App\Terminal\Screens\…`) |
+| -------------- | --------------------------------- | -------------------------------- | ----------------------------- | ----------------------------------- |
+| `home`         | GET `/`                           | `Museum\CorridorController@home` | intro + couloir en 2026       | `HomeScreen` — accueil + commandes  |
+| `help`         | GET `/aide`                       | `HelpController`                 | aide, gestes, accessibilité   | `HelpScreen`                        |
+| `museum.year`  | GET `/annee/{year}`               | `Museum\CorridorController@show` | couloir centré sur l'année    | `MuseumYearScreen`                  |
+| `museum.map`   | GET `/plan`                       | `Museum\MapController`           | plan accessible               | `MuseumMapScreen`                   |
+| `museum.vote`  | POST `/annee/{year}/vote`         | `Museum\VoteController`          | ♥                             | `MuseumVoteScreen`                  |
+| `travel`       | GET `/voyage/{year}`              | `Museum\TravelController`        | redirige vers `/annee/{year}` | `TravelScreen` (animation)          |
+| `mascot`       | GET `/mascotte`                   | `MascotController`               | redirige vers `/`             | `MascotScreen`                      |
+| `shop.index`   | GET `/boutique`                   | `Shop\ShopController@index`      | boutique                      | `ShopIndexScreen`                   |
+| `shop.show`    | GET `/boutique/{slug}`            | `Shop\ShopController@show`       | fiche caméléon                | `ShopShowScreen`                    |
+| `shop.explain` | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController`          | réécriture débutant/expert    | —                                   |
 
 Casino (en pause, ne pas créer pour l'instant) : `tokens.visit`, `casino.*`, `shop.buy`.
 Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePageTest` est à adapter par FND-02.
@@ -236,19 +243,32 @@ Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePag
 ### 9.5 Événements front (`resources/js/lib/events.ts`)
 
 ```ts
-type MascotMood = 'neutral' | 'happy' | 'teasing' | 'sly' | 'menacing' | 'glitch';
+type MascotMood =
+    | 'neutral'
+    | 'happy'
+    | 'teasing'
+    | 'sly'
+    | 'menacing'
+    | 'glitch';
 
 type MuseumEvents = {
-  'museum:room-entered': { year: number; era: number };
-  'museum:era-changed': { from: number; to: number };
-  'museum:travel': { from: number; to: number };
-  'museum:exhibit-opened': { year: number };
-  'user:idle': { seconds: number };
-  'app:error': { kind: 'not-found' | 'network' | 'server' | 'validation'; message?: string };
-  'app:success': { kind: 'vote' | 'purchase'; detail?: string };
-  'mascot:say': { text: string; mood?: MascotMood; priority?: 'low' | 'high' };
-  'finale:start': Record<string, never>;
-  'finale:end': { outcome: 'human' | 'skipped' };
+    'museum:room-entered': { year: number; era: number };
+    'museum:era-changed': { from: number; to: number };
+    'museum:travel': { from: number; to: number };
+    'museum:exhibit-opened': { year: number };
+    'user:idle': { seconds: number };
+    'app:error': {
+        kind: 'not-found' | 'network' | 'server' | 'validation';
+        message?: string;
+    };
+    'app:success': { kind: 'vote' | 'purchase'; detail?: string };
+    'mascot:say': {
+        text: string;
+        mood?: MascotMood;
+        priority?: 'low' | 'high';
+    };
+    'finale:start': Record<string, never>;
+    'finale:end': { outcome: 'human' | 'skipped' };
 };
 ```
 
@@ -258,13 +278,23 @@ Toute fonctionnalité peut faire parler la mascotte avec `emit('mascot:say', …
 
 ```json
 {
-  "name": "Kairo",
-  "contexts": {
-    "room-entered": { "0": ["Bienvenue en {year} ! Ici : {title}."], "1": ["…"], "5": ["…"] },
-    "idle": { "0": ["…"] }
-  },
-  "finale": { "takeover": ["…"], "questions": [{ "year": 2012, "question": "…", "answers": ["…"], "hint": "…" }], "resolution": ["…"] },
-  "terminal": { "greeting": { "0": ["…"] } }
+    "name": "Kairo",
+    "contexts": {
+        "room-entered": {
+            "0": ["Bienvenue en {year} ! Ici : {title}."],
+            "1": ["…"],
+            "5": ["…"]
+        },
+        "idle": { "0": ["…"] }
+    },
+    "finale": {
+        "takeover": ["…"],
+        "questions": [
+            { "year": 2012, "question": "…", "answers": ["…"], "hint": "…" }
+        ],
+        "resolution": ["…"]
+    },
+    "terminal": { "greeting": { "0": ["…"] } }
 }
 ```
 

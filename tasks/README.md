@@ -61,11 +61,11 @@ Optionnel : ne prends que la piste X (ajoute --track=X à next).
    Petit ajout indispensable dans un fichier partagé (`routes/*.php`, `bootstrap/app.php`, layout,
    `HandleInertiaRequests`, `app.css`) : OK, minimal et en ajout. Plus gros que ça : `add` une tâche.
 6. **Vérifier** (définition de « fini » commune à toutes les tâches de code) :
-   - tests ciblés verts : `php artisan test --compact --filter=…` (écris-en pour le PHP que tu ajoutes) ;
-   - PHP modifié ⇒ `vendor/bin/pint --dirty --format agent` ;
-   - front modifié ⇒ `npm run types:check` et `npm run build` ;
-   - aucun secret commité, aucune nouvelle dépendance sans accord humain (`block` pour demander) ;
-   - les cases « Fini quand » de la tâche sont vraies.
+    - tests ciblés verts : `php artisan test --compact --filter=…` (écris-en pour le PHP que tu ajoutes) ;
+    - PHP modifié ⇒ `vendor/bin/pint --dirty --format agent` ;
+    - front modifié ⇒ `npm run types:check` et `npm run build` ;
+    - aucun secret commité, aucune nouvelle dépendance sans accord humain (`block` pour demander) ;
+    - les cases « Fini quand » de la tâche sont vraies.
 7. **Intégrer** : commits clairs préfixés par l'ID (`MUS-01: couloir horizontal`), puis
    `git pull --rebase origin master` → relance les tests si d'autres ont poussé →
    `git push origin HEAD:master`. Push refusé ? Recommence le `pull --rebase`. Jamais de `--force`.
@@ -76,7 +76,7 @@ Optionnel : ne prends que la piste X (ajoute --track=X à next).
 ### Cas particuliers
 
 - **Question pour un humain** : `block <ID> --reason="question précise"`, puis reprends l'étape 2
-  (une seule tâche *en cours* à la fois, mais tu peux en avoir une bloquée).
+  (une seule tâche _en cours_ à la fois, mais tu peux en avoir une bloquée).
 - **Tâche plus grosse que prévu** : livre une première version utile, `done` avec une note, et
   `add` une tâche de suite (`--deps=<ID>`).
 - **Bug ou manque découvert ailleurs** : ne le corrige pas dans les fichiers d'un autre ; `add` une tâche
@@ -97,21 +97,24 @@ Optionnel : ne prends que la piste X (ajoute --track=X à next).
 ---
 id: MUS-01
 title: Couloir horizontal et salles
-status: todo            # todo | in_progress | blocked | done
-priority: P0            # P0 chemin critique · P1 important · P2 bonus
-track: MUS              # piste (voir le tableau)
-assignee: agent         # agent | human
-deps: [FND-01, FND-02]  # doivent être « done » avant de commencer
+status: todo # todo | in_progress | blocked | done
+priority: P0 # P0 chemin critique · P1 important · P2 bonus
+track: MUS # piste (voir le tableau)
+assignee: agent # agent | human
+deps: [FND-01, FND-02] # doivent être « done » avant de commencer
 files: [resources/js/pages/museum/corridor.tsx, resources/js/components/museum]
-owner:                  # rempli par claim
+owner: # rempli par claim
 claimed_at:
 done_at:
 ---
 
 ## Contexte
+
 ## À faire
+
 ## Fini quand
-## Journal               # rempli par le CLI (prise, notes, blocages, clôture)
+
+## Journal # rempli par le CLI (prise, notes, blocages, clôture)
 ```
 
 `files` sert de verrou : deux tâches dont les chemins se recouvrent (l'un est préfixe de l'autre) ne sont
@@ -119,19 +122,19 @@ jamais en cours en même temps.
 
 ## Pistes
 
-| Code | Piste | Défi |
-|---|---|---|
-| HUM | décisions et actions humaines | — |
-| FND | fondations (contrats, coquille, thèmes) | — |
-| CNT | contenus (fiches, répliques, catalogue) | — |
-| ART | illustrations SVG | — |
-| MUS | couloir, salles, parallaxe, ascenseur temporel | sujet national |
-| MAS | mascotte | Mascotte d'antan (CESI) |
-| TRM | version terminal | curl-moi ça (Othila) |
-| CAS | IA de la mascotte (CAS-04) ; casino en pause | All in sur l'UX (CGI) |
-| SHP | boutique caméléon | Description Produit Caméléon (Decathlon) |
-| GRN | skill d'éco-conception | GreenSkill (Salvia) |
-| OPS | CI, déploiement, accessibilité, rendu | — |
+| Code | Piste                                          | Défi                                     |
+| ---- | ---------------------------------------------- | ---------------------------------------- |
+| HUM  | décisions et actions humaines                  | —                                        |
+| FND  | fondations (contrats, coquille, thèmes)        | —                                        |
+| CNT  | contenus (fiches, répliques, catalogue)        | —                                        |
+| ART  | illustrations SVG                              | —                                        |
+| MUS  | couloir, salles, parallaxe, ascenseur temporel | sujet national                           |
+| MAS  | mascotte                                       | Mascotte d'antan (CESI)                  |
+| TRM  | version terminal                               | curl-moi ça (Othila)                     |
+| CAS  | IA de la mascotte (CAS-04) ; casino en pause   | All in sur l'UX (CGI)                    |
+| SHP  | boutique caméléon                              | Description Produit Caméléon (Decathlon) |
+| GRN  | skill d'éco-conception                         | GreenSkill (Salvia)                      |
+| OPS  | CI, déploiement, accessibilité, rendu          | —                                        |
 
 ## Dépannage
 
