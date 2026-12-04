@@ -1,14 +1,14 @@
 ---
 id: TRM-07
 title: Boutique en terminal
-status: todo
+status: in_progress
 priority: P2
 track: TRM
 assignee: agent
 deps: [TRM-01, SHP-01]
 files: [app/Terminal/Screens/ShopIndexScreen.php, app/Terminal/Screens/ShopShowScreen.php, tests/Feature/Terminal/ShopScreensTest.php]
-owner: 
-claimed_at:
+owner: gabriel-claude-curl-3
+claimed_at: 2026-12-04 06:55
 done_at:
 ---
 
@@ -25,3 +25,4 @@ Plus d'écrans = plus de parcours et de panache ; la fiche caméléon change aus
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 06:55 — prise par gabriel-claude-curl-3
