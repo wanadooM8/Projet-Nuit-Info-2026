@@ -219,18 +219,19 @@ Le contenu est lu côté serveur (PHP) **et** peut être importé côté front (
 
 ### 9.3 Routes (toutes déclarées par FND-02, contrôleurs stub remplis ensuite)
 
-| Nom            | Méthode & URL                     | Contrôleur                       | Web                           | Terminal (`App\Terminal\Screens\…`) |
-| -------------- | --------------------------------- | -------------------------------- | ----------------------------- | ----------------------------------- |
-| `home`         | GET `/`                           | `Museum\CorridorController@home` | intro + couloir en 2026       | `HomeScreen` — accueil + commandes  |
-| `help`         | GET `/aide`                       | `HelpController`                 | aide, gestes, accessibilité   | `HelpScreen`                        |
-| `museum.year`  | GET `/annee/{year}`               | `Museum\CorridorController@show` | couloir centré sur l'année    | `MuseumYearScreen`                  |
-| `museum.map`   | GET `/plan`                       | `Museum\MapController`           | plan accessible               | `MuseumMapScreen`                   |
-| `museum.vote`  | POST `/annee/{year}/vote`         | `Museum\VoteController`          | ♥                             | `MuseumVoteScreen`                  |
-| `travel`       | GET `/voyage/{year}`              | `Museum\TravelController`        | redirige vers `/annee/{year}` | `TravelScreen` (animation)          |
-| `mascot`       | GET `/mascotte`                   | `MascotController`               | redirige vers `/`             | `MascotScreen`                      |
-| `shop.index`   | GET `/boutique`                   | `Shop\ShopController@index`      | boutique                      | `ShopIndexScreen`                   |
-| `shop.show`    | GET `/boutique/{slug}`            | `Shop\ShopController@show`       | fiche caméléon                | `ShopShowScreen`                    |
-| `shop.explain` | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController`          | réécriture débutant/expert    | —                                   |
+| Nom                 | Méthode & URL                     | Contrôleur                       | Web                                                 | Terminal (`App\Terminal\Screens\…`)       |
+| ------------------- | --------------------------------- | -------------------------------- | --------------------------------------------------- | ----------------------------------------- |
+| `home`              | GET `/`                           | `Museum\CorridorController@home` | intro + couloir en 2026                             | `HomeScreen` — accueil + commandes        |
+| `help`              | GET `/aide`                       | `HelpController`                 | aide, gestes, accessibilité                         | `HelpScreen`                              |
+| `museum.year`       | GET `/annee/{year}`               | `Museum\CorridorController@show` | couloir centré sur l'année                          | `MuseumYearScreen`                        |
+| `museum.year.short` | GET `/{year}`                     | fermeture (`routes/web.php`)     | redirige (302) vers `/annee/{year}`, requête gardée | — (redirection gardée, `curl -L` la suit) |
+| `museum.map`        | GET `/plan`                       | `Museum\MapController`           | plan accessible                                     | `MuseumMapScreen`                         |
+| `museum.vote`       | POST `/annee/{year}/vote`         | `Museum\VoteController`          | ♥                                                   | `MuseumVoteScreen`                        |
+| `travel`            | GET `/voyage/{year}`              | `Museum\TravelController`        | redirige vers `/annee/{year}`                       | `TravelScreen` (animation)                |
+| `mascot`            | GET `/mascotte`                   | `MascotController`               | redirige vers `/`                                   | `MascotScreen`                            |
+| `shop.index`        | GET `/boutique`                   | `Shop\ShopController@index`      | boutique                                            | `ShopIndexScreen`                         |
+| `shop.show`         | GET `/boutique/{slug}`            | `Shop\ShopController@show`       | fiche caméléon                                      | `ShopShowScreen`                          |
+| `shop.explain`      | POST `/boutique/{slug}/expliquer` | `Shop\ShopAiController`          | réécriture débutant/expert                          | —                                         |
 
 Casino (en pause, ne pas créer pour l'instant) : `tokens.visit`, `casino.*`, `shop.buy`.
 Années valides : 2006 → 2046 (contrainte de route). Le test existant `HomePageTest` est à adapter par FND-02.
