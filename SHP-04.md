@@ -26,3 +26,4 @@ Niveau 4 (bonus) du défi Decathlon : « allez au-delà du simple chatbot ».
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 04:15 — gabriel : Sans IA générative (SPEC § 9.8) : les versions débutant/expert sont des textes pré-écrits par produit, et le tri des avis se fait par règles simples. Ne pas présenter ça comme de l'IA au jury.
