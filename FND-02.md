@@ -1,14 +1,14 @@
 ---
 id: FND-02
 title: Coquille de l'app : routes, contrôleurs stub, layout, bus d'événements
-status: todo
+status: in_progress
 priority: P0
 track: FND
 assignee: agent
 deps: []
 files: [routes, app/Http/Controllers, resources/js/app.tsx, resources/js/layouts, resources/js/lib/events.ts, resources/js/pages, resources/js/components/mascot, resources/js/components/year-menu, resources/js/components/intro, resources/js/components/finale, resources/js/components/eras, resources/views/app.blade.php, tests/Feature/RoutesTest.php, tests/Feature/HomePageTest.php]
-owner: 
-claimed_at:
+owner: gabriel-claude-0
+claimed_at: 2026-12-04 03:23
 done_at:
 ---
 
@@ -29,3 +29,4 @@ Débloque la majorité des pistes. But : que chaque tâche suivante ne touche QU
 
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
+- 2026-12-04 03:23 — prise par gabriel-claude-0
