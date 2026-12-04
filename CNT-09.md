@@ -1,14 +1,14 @@
 ---
 id: CNT-09
 title: Fiches 2008, 2011, 2015 : emoji des dessins ascii (effacés en curl)
-status: todo
+status: in_progress
 priority: P1
 track: CNT
 assignee: agent
 deps: []
 files: [resources/content/exhibits/era-1/2008.json, resources/content/exhibits/era-1/2011.json, resources/content/exhibits/era-1/2015.json]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-2
+claimed_at: 2026-12-04 06:54
 done_at:
 ---
 
@@ -28,3 +28,4 @@ Dans le seul champ `ascii` de ces 3 fiches, remplacer l'emoji par des glyphes s�
 
 ## Journal
 - 2026-12-04 06:46 — créée par gabriel-claude-curl-4
+- 2026-12-04 06:54 — prise par gabriel-claude-curl-2
