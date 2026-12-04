@@ -19,6 +19,7 @@ class UiPodiumTest extends TestCase
         $colored = new Canvas(colors: true);
 
         $this->assertCount(41, $exhibits->all());
+        Canvas::forgetUnknownGlyphs();
 
         foreach ($exhibits->all() as $exhibit) {
             $era = $exhibits->eraFor($exhibit->year)->id;
@@ -35,8 +36,11 @@ class UiPodiumTest extends TestCase
 
             foreach ($lines as $line) {
                 $this->assertStringNotContainsString("\e", $line, "ESC sans couleurs dans {$exhibit->year}");
+                $this->assertDoesNotMatchRegularExpression('/[^'.Canvas::SAFE_CHARACTERS.']/u', $line, "Glyphe hors WGL4 dans {$exhibit->year}");
             }
         }
+
+        $this->assertSame([], Canvas::unknownGlyphs(), 'Glyphes inconnus dans un dessin');
     }
 
     public function test_the_drawing_keeps_its_leading_spaces(): void
@@ -49,7 +53,7 @@ class UiPodiumTest extends TestCase
             $shifts = [];
 
             foreach ($exhibit->ascii as $index => $artLine) {
-                $expected = rtrim(str_replace('<', '‹', $artLine));
+                $expected = rtrim(Canvas::sanitize(str_replace('<', '‹', $artLine)));
 
                 if ($expected === '') {
                     continue;

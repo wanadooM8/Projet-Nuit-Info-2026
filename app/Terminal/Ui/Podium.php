@@ -15,7 +15,8 @@ use App\Terminal\Canvas;
  * - époque 4 : coupe blanche flottante cerclée d'or, un peu de lierre, ombre ░ au sol.
  *
  * Le dessin garde la couleur par défaut du terminal (lisible sur fond clair comme sombre) et ses
- * espaces de tête ; « < » y devient « ‹ » (aucun « < » dans une réponse terminal, SPEC.md § 9.4).
+ * espaces de tête ; « < » y devient « ‹ » (aucun « < » dans une réponse terminal, SPEC.md § 9.4) et il
+ * passe par `Canvas::sanitize()` avant d'être mesuré : l'alignement tient après le filet de glyphes.
  * Fiche sans dessin : petite vitrine avec l'année. Chaque ligne renvoyée fait exactement `$width`
  * colonnes visibles, avec ou sans couleurs ; sans couleurs, chaque podium reste reconnaissable.
  *
@@ -109,7 +110,7 @@ final class Podium
     }
 
     /**
-     * Le dessin centré d'un bloc : l'écart entre les lignes (leurs espaces de tête) est conservé.
+     * Le dessin centré d'un bloc, glyphes sûrs : l'écart entre les lignes (leurs espaces de tête) est conservé.
      *
      * @param  list<string>  $art
      * @return list<string>
@@ -117,7 +118,7 @@ final class Podium
     private static function art(Canvas $canvas, array $art, int $width): array
     {
         $art = array_map(
-            static fn (string $line): string => rtrim(str_replace('<', '‹', $line)),
+            static fn (string $line): string => rtrim(Canvas::sanitize(str_replace('<', '‹', $line))),
             $art,
         );
 
