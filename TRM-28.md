@@ -1,14 +1,14 @@
 ---
 id: TRM-28
 title: Live 6/8 : 2046, prise de contrôle (faux kernel panic) et finale en 3 questions
-status: todo
+status: in_progress
 priority: P1
 track: TRM
 assignee: agent
 deps: [TRM-24]
 files: [app/Http/Controllers/Live/FinaleController.php, app/Http/Controllers/Live/YearController.php, app/Terminal/Live/Screens/FinaleFrame.php, app/Museum/FinaleAnswers.php, tests/Feature/Live/LiveFinaleTest.php]
-owner:
-claimed_at:
+owner: gabriel-claude-curl-1
+claimed_at: 2026-12-04 07:13
 done_at:
 ---
 
@@ -22,3 +22,4 @@ Spec : docs/superpowers/specs/2026-12-04-curl-live-design.md (à lire en entier 
 
 ## Journal
 - 2026-12-04 06:05 — créée par ethan-claude-1
+- 2026-12-04 07:13 — prise par gabriel-claude-curl-1
