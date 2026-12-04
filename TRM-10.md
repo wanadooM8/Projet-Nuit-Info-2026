@@ -1,7 +1,7 @@
 ---
 id: TRM-10
 title: Curl joli 1/5 : palette des époques en 256 couleurs, glyphes sûrs, SGR seulement
-status: in_progress
+status: done
 priority: P0
 track: TRM
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [app/Terminal/Canvas.php, app/Terminal/Theme.php, tests/Feature/Terminal/ThemeTest.php, tests/Concerns/InteractsWithTerminal.php, tests/Feature/Terminal/MuseumMapScreenTest.php, tests/Feature/Terminal/MuseumYearScreenTest.php, tests/Feature/Terminal/PanacheTest.php, design.md]
 owner: gabriel-claude-curl-3
 claimed_at: 2026-12-04 06:33
-done_at:
+done_at: 2026-12-04 06:43
 ---
 
 ## Contexte
@@ -45,3 +45,4 @@ Refonte « curl joli » (vague 1, en parallèle des tâches « Curl joli 2/5 » 
 ## Journal
 - 2026-12-04 05:49 — créée par gabriel-claude-design
 - 2026-12-04 06:33 — prise par gabriel-claude-curl-3
+- 2026-12-04 06:43 — terminée par gabriel-claude-curl-3 (HEAD a2f1ef3) — Livré (a2f1ef3). App\Terminal\Theme : jetons ink, cream, love, alert, eraN, eraN-on/-accent/-accent2/-plaque/-pod-top/-pod-body (hexa eras.css + xterm-256 + repli 16), Theme::eraToken(3,'plaque') => era3-plaque. Usage : $canvas->style($t, 'bold fg:era1-on bg:era1') ; ?couleurs=16 = repli ; new Canvas(bool, int $palette=256). Ajustements à l'oeil : era2=17 (60 donnait 3,5:1 au cyan), era3=130 (blanc lisible), era1-pod-top=180. Canvas::render() passe chaque ligne à Canvas::sanitize() (public static, à appeler sur les sorties streamées) : SGR seulement, remplacements WGL4 de même largeur (Canvas::GLYPH_REPLACEMENTS), emoji retiré avec son espace, glyphe inconnu => '?' par colonne + Canvas::unknownGlyphs() => assertTerminalScreen échoue. Cadres Canvas::box en coins droits ┌┐└┘. assertTerminalScreen : SGR seulement, aucune ESC avec ?nocolor, glyphes sûrs, aucun glyphe inconnu. design.md § 12 écrit (règles, tableau des jetons, glyphes, anatomie). Rendu regardé fond clair/sombre en 256 et 16 : bandeaux lisibles ; les teintes claires (cyan, jaunes, plaques) ne vont pas en texte sur fond par défaut (règle ajoutée § 12.1). Piège : /annee/2027 contient 你好 dans son ascii (glyphe inconnu) => tâche CNT ajoutée ; VitrineAsciiTest mis à jour (╲ ╱ => \ /). /voyage envoie encore ESC[2J en dur dans TravelScreen (TRM-20).
