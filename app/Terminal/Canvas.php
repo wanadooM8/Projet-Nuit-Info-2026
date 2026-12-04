@@ -183,6 +183,28 @@ final class Canvas
             array_push($body, ...$this->wrap($block, $inner));
         }
 
+        return $this->frame($body, $title, $width);
+    }
+
+    /**
+     * Cadre arrondi autour de lignes préformatées (dessins ASCII) : espaces et indentation
+     * gardés tels quels, lignes trop larges rognées.
+     *
+     * @param  list<string>  $lines
+     * @return list<string>
+     */
+    public function boxLines(array $lines, ?string $title = null, int $width = self::WIDTH): array
+    {
+        return $this->frame($lines, $title, $width);
+    }
+
+    /**
+     * @param  list<string>  $body
+     * @return list<string>
+     */
+    private function frame(array $body, ?string $title, int $width): array
+    {
+        $inner = max(1, $width - 4);
         $top = '╭'.str_repeat('─', $width - 2).'╮';
 
         if ($title !== null && $title !== '') {

@@ -122,7 +122,7 @@ final class MuseumYearScreen implements Screen
             $artLines,
         );
 
-        return $canvas->box($centered, 'Vitrine '.$exhibit->year);
+        return $canvas->boxLines($centered, 'Vitrine '.$exhibit->year);
     }
 
     /**
