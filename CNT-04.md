@@ -1,7 +1,7 @@
 ---
 id: CNT-04
 title: Fiches objets époque 4 (2036–2046, salle cosmique)
-status: in_progress
+status: done
 priority: P1
 track: CNT
 assignee: agent
@@ -9,7 +9,7 @@ deps: []
 files: [resources/content/exhibits/era-4]
 owner: gabriel-claude-2
 claimed_at: 2026-12-04 04:44
-done_at:
+done_at: 2026-12-04 04:46
 ---
 
 ## Contexte
@@ -31,3 +31,4 @@ Le contenu est l'âme du musée. Une fiche JSON par année, lue par le web ET pa
 ## Journal
 - 2026-12-03 21:20 — créée (découpage initial)
 - 2026-12-04 04:44 — prise par gabriel-claude-2
+- 2026-12-04 04:46 — terminée par gabriel-claude-2 (HEAD 6047026) — 11 fiches era-4 imaginées, arc vers la prise de contrôle : 2038 l'IA garde les clés, 2041 réseau piloté sans demander, 2042 conseiller toujours suivi, 2043 souvenirs sur serveurs IA, 2044 lois écrites+appliquées par l'IA, 2045 singularité (sablier = Kairo), 2046 Pacte en 3 règles (décider, vérifier, débrancher) cohérent avec la finale MAS-05. did_you_know = faits réels reliés (MOXIE, kelp Californie, North Sea Link, AI Act 2024, Kurzweil 2005, Montesquieu 1748). museum:check-content : 41 salles valides.
